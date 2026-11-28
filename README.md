@@ -63,6 +63,16 @@ tools/
   serial-keys.ps1       turns the board's serial MIDI into key presses (2 3 4 V N 8 9 0) in any program
 ```
 
+## Play online
+
+The latest `main` is published to GitHub Pages on every push (`.github/workflows/pages.yml`):
+
+- https://perkyze.github.io/Handrum/ (landing page)
+- https://perkyze.github.io/Handrum/learn/ (Backbeat)
+- https://perkyze.github.io/Handrum/web/ (Drum Pads)
+
+It's served over https, so Connect MIDI and Connect serial work there in Chrome or Edge.
+
 ## Running the app
 
 Web MIDI and Web Serial need Chrome or Edge, and a page served from `localhost` (or https):

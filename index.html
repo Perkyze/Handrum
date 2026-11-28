@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Handrum</title>
+  <meta name="description" content="Handrum: learn drums with Backbeat, or jam on the Drum Pads app. Works with the Handpad, any MIDI pad, or your keyboard.">
+  <meta name="theme-color" content="#15122b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Cellipse cx='32' cy='40' rx='18' ry='6' fill='%2315122b'/%3E%3Crect x='14' y='26' width='36' height='14' fill='%2315122b'/%3E%3Cellipse cx='32' cy='26' rx='18' ry='6' fill='%23fdf8ec' stroke='%2315122b' stroke-width='3'/%3E%3Cpath d='M20 10 L30 22 M44 10 L34 22' stroke='%2315122b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #15122b; --card: #241f47; --line: #3d3670;
+      --ink: #f6f2ff; --mute: #aaa3d0;
+      --yellow: #ffd23f; --mint: #3ddc97; --sky: #4cc9f0;
+      --display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+      --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.5 var(--body);
+      background: radial-gradient(1200px 600px at 15% -10%, #2d2757 0%, transparent 60%), var(--bg);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 56px 16px 40px;
+    }
+    main { width: 100%; max-width: 860px; }
+    .eyebrow { font: 700 12px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin: 0 0 10px; }
+    h1 { font: 800 clamp(40px, 8vw, 64px)/1 var(--display); letter-spacing: -.02em; margin: 0 0 14px; }
+    h1 span { color: var(--yellow); }
+    .lede { color: var(--mute); max-width: 52ch; margin: 0 0 36px; font-size: 18px; }
+    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .app {
+      display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .app:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .app:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+    .app h2 { font: 800 28px/1.1 var(--display); margin: 0; }
+    .app p { margin: 0; color: var(--mute); }
+    .tag { align-self: flex-start; font: 700 11px var(--body); letter-spacing: .1em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 99px; background: var(--accent); color: var(--bg); }
+    .go { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--accent); }
+    .learn { --accent: var(--yellow); }
+    .pads { --accent: var(--mint); }
+    .note { margin-top: 32px; color: var(--mute); font-size: 14px; }
+    .note a { color: var(--sky); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Handpad</p>
+    <h1>Hand<span>rum</span></h1>
+    <p class="lede">Drums for the Handpad, any MIDI pad, or your computer keyboard. Pick an app to start playing.</p>
+
+    <div class="apps">
+      <a class="app learn" href="learn/">
+        <span class="tag">Learn</span>
+        <h2>Backbeat</h2>
+        <p>Learn drums from zero: short lessons, ear games and a note highway across eight places, from the garage to the festival stage.</p>
+        <span class="go">Start learning →</span>
+      </a>
+      <a class="app pads" href="web/">
+        <span class="tag">Play</span>
+        <h2>Drum Pads</h2>
+        <p>Free play with synth drums or your own samples. MIDI learn, velocity curve and an input monitor for tuning the hardware.</p>
+        <span class="go">Open the pads →</span>
+      </a>
+    </div>
+
+    <p class="note">Keyboard and touch work in any browser. Connecting a pad over MIDI or serial needs Chrome or Edge on a computer. Source on <a href="https://github.com/Perkyze/Handrum">GitHub</a>.</p>
+  </main>
+</body>
+</html>
