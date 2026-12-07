@@ -6,7 +6,7 @@ param([int]$Port = 8140, [string]$Root = '')
 $root = if ($Root) { (Resolve-Path $Root).Path } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 $types = @{
   '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'
-  '.json' = 'application/json'; '.svg' = 'image/svg+xml'; '.png' = 'image/png'; '.ico' = 'image/x-icon'; '.webmanifest' = 'application/manifest+json'
+  '.json' = 'application/json'; '.svg' = 'image/svg+xml'; '.png' = 'image/png'; '.ico' = 'image/x-icon'; '.wav' = 'audio/wav'; '.webmanifest' = 'application/manifest+json'
 }
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$Port/")

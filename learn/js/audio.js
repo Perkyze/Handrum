@@ -1,8 +1,19 @@
-/* Backbeat — the Handpad kit synthesised with Web Audio (same voices as the Handpad web app), a metronome click,
-   and a scheduler that plays patterns on the audio clock. No sample files. */
+/* Backbeat — the Handpad kit (recorded samples in sounds/, same files as the Handpad web app), a metronome click,
+   and a scheduler that plays patterns on the audio clock. Until a sample has loaded, its synthesised voice plays. */
 (function () {
   'use strict';
   let ctx = null, master = null, noiseBuf = null, bus = null;
+  const DRUM_IDS = ['kick', 'snare', 'hat', 'open', 'tom1', 'tom2', 'floor', 'ride'];
+  const kit = {};                 // drumId -> AudioBuffer, from sounds/<id>.wav
+  function loadKit() {
+    DRUM_IDS.forEach((id) => {
+      fetch('sounds/' + id + '.wav')
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then((b) => ctx.decodeAudioData(b))
+        .then((buf) => { kit[id] = buf; })
+        .catch(() => { /* keep the synthesised voice */ });
+    });
+  }
   let vol = 0.8, clickVol = 0.6;
 
   function init() {
@@ -17,6 +28,7 @@
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     newBus();
+    loadKit();
   }
   // everything scheduled goes through a bus, so stop() can silence what is still queued
   function newBus() {
@@ -104,7 +116,17 @@
       if (hatChoke.g) hatChoke.g.gain.setTargetAtTime(0, t, 0.01);
       hatChoke.g = out;
     }
-    VOICES[id](t, Math.pow((vel || 100) / 127, 0.9), out);
+    const a = Math.pow((vel || 100) / 127, 0.9);
+    if (kit[id]) {
+      const src = ctx.createBufferSource();
+      src.buffer = kit[id];
+      const g = ctx.createGain();
+      g.gain.value = a;
+      src.connect(g).connect(out);
+      src.start(t);
+    } else {
+      VOICES[id](t, a, out);
+    }
   }
   function click(accent, when) {
     if (!ctx || clickVol <= 0) return;

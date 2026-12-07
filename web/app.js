@@ -48,10 +48,22 @@ const samples = {};      // padId -> { name, buffer } for user-dropped audio fil
 let learningPadId = null;
 
 // ---------------------------------------------------------------------------
-// Audio engine: synthesized drums with the Web Audio API (no sample files).
+// Audio engine: the Handpad kit's recorded samples (sounds/<pad id>.wav, same
+// files as Backbeat). A synthesized voice plays until its sample has loaded.
 // ---------------------------------------------------------------------------
 let ctx, master, noiseBuf;
 const chokeGroups = {};  // group -> GainNode of the voice currently sounding
+const kit = {};          // padId -> AudioBuffer of the built-in sample
+
+function loadKit() {
+  for (const pad of PADS) {
+    fetch(`sounds/${pad.id}.wav`)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(b => ctx.decodeAudioData(b))
+      .then(buf => { kit[pad.id] = buf; })
+      .catch(() => { /* keep the synthesized voice */ });
+  }
+}
 
 function initAudio() {
   ctx = new AudioContext({ latencyHint: 'interactive' });
@@ -65,6 +77,7 @@ function initAudio() {
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   const data = noiseBuf.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  loadKit();
 }
 
 function env(t, peak, decay) {
@@ -183,10 +196,10 @@ function playPad(pad, vel) {
   }
 
   const a = velocityToGain(vel);
-  const sample = samples[pad.id];
-  if (sample) {
+  const buffer = samples[pad.id]?.buffer || kit[pad.id];   // a dropped file wins over the built-in sample
+  if (buffer) {
     const src = ctx.createBufferSource();
-    src.buffer = sample.buffer;
+    src.buffer = buffer;
     const g = ctx.createGain();
     g.gain.value = a;
     src.connect(g).connect(out);
