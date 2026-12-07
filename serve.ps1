@@ -1,6 +1,6 @@
 # Tiny static file server for local preview — no installs needed.
 # Usage:  powershell -ExecutionPolicy Bypass -File serve.ps1   then open http://localhost:8140
-#         -Root ..\web serves another folder (the Handpad pad app), e.g. -Port 8150 -Root web from the repo root
+#         -Root Test serves one folder only, e.g. -Port 8150 -Root Test (the default root already serves it at /Test/)
 param([int]$Port = 8140, [string]$Root = '')
 
 $root = if ($Root) { (Resolve-Path $Root).Path } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
@@ -20,6 +20,14 @@ try {
       $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart('/')
       if ($rel -eq '') { $rel = 'index.html' }
       $full = [IO.Path]::GetFullPath((Join-Path $root $rel))
+      # a folder serves its index.html, like GitHub Pages (Test/ -> Test/index.html; Test -> redirect to Test/)
+      if ($full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path $full -PathType Container)) {
+        if (-not $ctx.Request.Url.AbsolutePath.EndsWith('/')) {
+          $ctx.Response.Redirect($ctx.Request.Url.AbsolutePath + '/')
+          continue
+        }
+        $full = Join-Path $full 'index.html'
+      }
       if ($full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path $full -PathType Leaf)) {
         $bytes = [IO.File]::ReadAllBytes($full)
         $ext = [IO.Path]::GetExtension($full).ToLower()

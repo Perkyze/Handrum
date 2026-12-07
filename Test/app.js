@@ -137,7 +137,7 @@ function tom(f, len) {
   };
 }
 
-// The Handpad kit. Same voices as Backbeat (learn/js/audio.js): keep them in sync.
+// The Handpad kit. Same voices as Backbeat (js/audio.js at the repo root): keep them in sync.
 const VOICES = {
   kick(t, a, out) {
     const o = osc('sine', 165, t, 0.7);

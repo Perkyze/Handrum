@@ -1,10 +1,10 @@
-# Publishes the Handpad pad app (web/) to GitHub Pages on every push to main that touches it.
+# Publishes Backbeat (the Handpad app, at the repo root) to GitHub Pages on every push to main,
+# with the old pad tester at /Test/. Only the site files go out: no firmware, tools or docs.
 name: Deploy Handpad to Pages
 
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,9 +24,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp -r index.html css js sounds design Test _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

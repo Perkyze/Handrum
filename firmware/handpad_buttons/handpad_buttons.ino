@@ -4,7 +4,7 @@
 // native USB (its USB port goes through a serial chip), so it can't be a USB
 // keyboard on its own. Instead it writes the same 3-byte MIDI messages as
 // drum_pads.ino at 115200 baud. Two ways to use that:
-//   1. The web apps (web/ and learn/): click "Connect serial". Nothing to install.
+//   1. The web apps (Backbeat at the repo root, and Test/): click "Connect serial". Nothing to install.
 //   2. Any program, as keyboard keys: run tools/serial-keys.ps1 on the PC. It
 //      presses 2 3 4 V N 8 9 0 while the matching button is held.
 // Only one program can have the port open at a time: the browser, the bridge,

@@ -50,11 +50,11 @@ The keys also work by position on other keyboard layouts (the key under "2" play
 ## Folder layout
 
 ```
-web/                    the app (plain HTML/JS, no build step)
-  index.html
-  style.css
-  app.js
-learn/                  Backbeat: a game that teaches drums from zero (see learn/README.md)
+index.html              Backbeat, the Handpad app: learn drums from zero (see BACKBEAT.md)
+css/  js/  sounds/      its styles, scripts and the recorded drum kit (plain HTML/JS, no build step)
+design/                 layout mockups for Backbeat
+serve.ps1               tiny local server (no installs)
+Test/                   the old single-page pad tester (index.html, style.css, app.js, sounds/)
 firmware/drum_pads/
   drum_pads.ino         Arduino sketch for the pads
 firmware/handpad_buttons/
@@ -65,13 +65,15 @@ tools/
 
 ## Running the app
 
-Web MIDI and Web Serial need Chrome or Edge, and a page served from `localhost` (or https):
+Live at https://perkyze.github.io/Handrum/ (the pad tester is at https://perkyze.github.io/Handrum/Test/). Every push to `main` updates it.
 
-```bash
-python -m http.server 8000 --directory web
+Web MIDI and Web Serial need Chrome or Edge, and a page served from `localhost` (or https). Locally:
+
+```
+powershell -ExecutionPolicy Bypass -File serve.ps1
 ```
 
-Then open http://localhost:8000 (no Python? `powershell -ExecutionPolicy Bypass -File learn/serve.ps1 -Port 8150 -Root web` serves it at http://localhost:8150). Click once to enable audio. Play with the keyboard or mouse right away; click **Connect MIDI** or **Connect serial** for hardware.
+Then open http://localhost:8140 (or http://localhost:8140/Test/ for the pad tester). Click once to enable audio. Play with the keyboard or mouse right away; click **Connect MIDI** or **Connect serial** for hardware.
 
 ## Hardware
 

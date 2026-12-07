@@ -2,7 +2,7 @@
 
 A browser game that teaches drums to complete beginners. Built on the same idea and look as
 Tonic's Learn tab: a trail through illustrated places, short lessons, stars and trophies.
-Plain HTML/JS, no build step, no dependencies, no audio files.
+Plain HTML/JS, no build step, no dependencies.
 
 ## Play it
 
@@ -83,7 +83,7 @@ Custom preset (copied from the current one); a key or note already in use swaps 
 | File | What it does |
 | --- | --- |
 | `js/kit.js` | The Handpad's eight pads, keys, DAW presets, current binds, keyboard / MIDI / serial input |
-| `js/audio.js` | The synthesised Handpad kit (same voices as `web/`), metronome click, scheduling on the audio clock |
+| `js/audio.js` | The synthesised Handpad kit (recorded samples in `sounds/`, synth fallback; same as `Test/`), metronome click, scheduling on the audio clock |
 | `js/lessons.js` | Lesson cards, exercises, patterns, grooves and chapters |
 | `js/play.js` | The three exercise engines: note highway, find it, ear |
 | `js/scenery.js` | Tiny SVG scenery kit (from Tonic) |
