@@ -11,7 +11,9 @@ powershell -ExecutionPolicy Bypass -File serve.ps1
 ```
 
 then open http://localhost:8140 in Chrome or Edge (Web MIDI and Web Serial need them, and need `localhost` or https).
-Double-clicking `index.html` also works for keyboard play.
+Double-clicking `index.html` also works for keyboard play, with the recorded kit: browsers block `fetch()` on
+local files, so it reads the samples from `sounds/kit.js`. After changing a sample in `sounds/`, rebuild that file
+with `node tools/embed-sounds.js`.
 
 ## How it works
 

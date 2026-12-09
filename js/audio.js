@@ -5,14 +5,34 @@
   let ctx = null, master = null, noiseBuf = null, bus = null;
   const DRUM_IDS = ['kick', 'snare', 'hat', 'open', 'tom1', 'tom2', 'floor', 'ride'];
   const kit = {};                 // drumId -> AudioBuffer, from sounds/<id>.wav
-  function loadKit() {
+  const raw = {};                 // drumId -> Promise of the file's bytes, started as soon as the page loads
+  const fromBase64 = (s) => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+  function fetchKit() {
+    if (location.protocol === 'file:') {
+      // index.html opened by double-click: browsers block fetch() on local files, so read the same
+      // samples from sounds/kit.js (made by tools/embed-sounds.js), which a <script> tag may load
+      return new Promise((done) => {
+        const s = document.createElement('script');
+        s.src = 'sounds/kit.js';
+        s.onload = () => done(window.HANDPAD_SOUNDS || {});
+        s.onerror = () => done({});
+        document.head.appendChild(s);
+      }).then((all) => DRUM_IDS.forEach((id) => { if (all[id]) raw[id] = Promise.resolve().then(() => fromBase64(all[id])); }));
+    }
     DRUM_IDS.forEach((id) => {
-      fetch('sounds/' + id + '.wav')
-        .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-        .then((b) => ctx.decodeAudioData(b))
+      raw[id] = fetch('sounds/' + id + '.wav').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+      raw[id].catch(() => {});     // a failed download is handled in loadKit
+    });
+    return Promise.resolve();
+  }
+  const fetched = fetchKit();
+  function loadKit() {
+    fetched.then(() => DRUM_IDS.forEach((id) => {
+      if (!raw[id]) return;
+      raw[id].then((b) => ctx.decodeAudioData(b))
         .then((buf) => { kit[id] = buf; })
         .catch(() => { /* keep the synthesised voice */ });
-    });
+    }));
   }
   let vol = 0.8, clickVol = 0.6;
 
@@ -171,5 +191,6 @@
     setVolume: (v) => { vol = v; if (master) master.gain.value = v; },
     setClick: (v) => { clickVol = v; },
     get ready() { return !!ctx; },
+    get samples() { return DRUM_IDS.filter((id) => kit[id]); },   // which drums play their recording (the rest are synthesised)
   };
 })();
