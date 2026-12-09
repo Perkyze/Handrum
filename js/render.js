@@ -72,9 +72,8 @@
         // every pad gets the same lighter face (so each hand reads as one colour); cymbals add a little cymbal near the edge
         '<path d="' + padPath(P, -7) + '" fill="#fff" opacity=".26"/>' +
         (d.cym ? '<circle cx="' + n1(mark[0]) + '" cy="' + n1(mark[1]) + '" r="8" fill="none" stroke="rgba(21,18,43,.35)" stroke-width="2.5"/><circle cx="' + n1(mark[0]) + '" cy="' + n1(mark[1]) + '" r="2.6" fill="rgba(21,18,43,.4)"/>' : '') +
-        '<text class="num" x="' + n1(cx) + '" y="' + (y + (P.round ? 28 : 24)) + '" text-anchor="middle">' + d.pad + '</text>' +
-        '<text class="k" x="' + n1(cx) + '" y="' + (cy + (big ? 8 : 6)) + '" text-anchor="middle">' + esc(key) + '</text>' +
-        '<text class="n" x="' + n1(cx) + '" y="' + (y + ht - (big ? 18 : P.cut ? 22 : P.round ? 20 : 13)) + '" text-anchor="middle">' + esc(d.short || d.name) + '</text></g></g>';
+        // no key letter or number on the pad, just its shape and the drum's name in the middle
+        '<text class="n" x="' + n1(cx) + '" y="' + n1(cy + 6) + '" text-anchor="middle">' + esc(d.short || d.name) + '</text></g></g>';
     });
     return s + '</svg>';
   }

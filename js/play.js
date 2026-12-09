@@ -309,10 +309,8 @@
         const miss = n.j === 'miss';
         ctx.fillStyle = miss ? '#3e3966' : d.dark; ctx.fill(padAt(n.id, x, y + 3, r));
         ctx.fillStyle = miss ? '#5d5785' : d.color; ctx.fill(padAt(n.id, x, y, r));
-        ctx.fillStyle = n.j === 'miss' ? '#aaa3d0' : '#15122b';
-        font('800', Math.round(r * 0.95), true); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(K.keyFor(n.id).slice(0, 3), x, y + 1);
-        ctx.textBaseline = 'alphabetic';
+        // no letter: the shape says which pad
+        ctx.fillStyle = 'rgba(255,255,255,.26)'; ctx.fill(padAt(n.id, x, y, r * 0.62));
       });
       // labels drawn last so gems slide under them
       ctx.fillStyle = '#1c1838';
@@ -322,12 +320,11 @@
           const y = c[i];
           ctx.fillStyle = d.color; ctx.fillRect(0, y - sz / 2 + 4, 4, sz - 8);
           ctx.textAlign = 'left'; font('700', 12); ctx.fillStyle = '#f6f2ff';
-          ctx.fillText(d.short || d.name, 10, y - 2);
-          font('700', 11); ctx.fillStyle = '#aaa3d0';
-          ctx.fillText(K.keyFor(d.id), 10, y + 12);
+          ctx.fillText(d.short || d.name, 10, y - 4, LABEL - 14);
+          ctx.fillStyle = d.color; ctx.fill(padAt(d.id, 18, y + 10, 7));
         });
       } else {
-        // under each lane: the drum, then its key as a keycap; under each hand's lanes, which hand
+        // under each lane: the drum, then its pad's shape; under each hand's lanes, which hand
         ctx.fillRect(0, a1, Wd, Ht - a1);
         ctx.textAlign = 'center';
         lanes.forEach((d, i) => {
@@ -336,11 +333,7 @@
           font('700', sz < 50 ? 10 : 11); ctx.fillStyle = '#f6f2ff';
           ctx.fillText(d.short || d.name, x, a1 + 19, sz - 4);
           const cap = padAt(d.id, x, ky + kh / 2, Math.min(kw, 32) / 2);
-          ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fill(cap);
-          ctx.strokeStyle = d.color; ctx.lineWidth = 1.5; ctx.stroke(cap);
-          font('800', 13, true); ctx.fillStyle = '#f6f2ff'; ctx.textBaseline = 'middle';
-          ctx.fillText(K.keyFor(d.id), x, ky + kh / 2 + 1, kw - 4);
-          ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = d.color; ctx.fill(cap);
         });
         font('700', 10); ctx.fillStyle = '#aaa3d0';
         ['L', 'R'].forEach((hand) => {

@@ -45,12 +45,9 @@
 .pad.dim { opacity: .38; }
 .pad .face { transform-box: fill-box; transform-origin: center; }
 .pad text { pointer-events: none; }
-.pad .k { font: 800 36px var(--display); fill: #15122b; }
-.pad.big .k { font-size: 46px; }
-.pad .n { font: 700 15px var(--body); fill: rgba(21, 18, 43, .75); letter-spacing: .02em; }
-.pad.big .n { font-size: 17px; }
-.pad .num { font: 800 14px var(--body); fill: rgba(21, 18, 43, .45); }
-@media (max-width: 480px) { .pad .n { display: none; } .pad .k { font-size: 40px; } .pad.big .k { font-size: 52px; } }
+.pad .n { font: 800 18px var(--display); fill: rgba(21, 18, 43, .8); letter-spacing: .01em; }
+.pad.big .n { font-size: 24px; }
+@media (max-width: 480px) { .pad .n { font-size: 22px; } .pad.big .n { font-size: 30px; } }
 .pad.hit .face { animation: padhit .22s ease-out; }
 .pad.hit .glow { animation: padflash .3s ease-out; }
 @keyframes padhit { 0% { transform: translateY(6px) scale(.96); filter: brightness(1.3); } 100% { transform: none; filter: none; } }
