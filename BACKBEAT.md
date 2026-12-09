@@ -40,6 +40,9 @@ and a hit monitor) and **Settings**. Built desktop-first, still responsive:
   90 %+ makes the next round 5 BPM faster, under 60 % makes it 5 BPM slower. Reaching 90 % at the groove's own
   tempo "dials it in" (+15 XP once). Open it from a play step's result ("Practice slower" is highlighted under
   75 %), from the lesson results, from the 🔁 button on a finished lesson's trail card, or from Jam → Practice a groove.
+- **Quick play** (dock tab, or "Just try it" on the first screen) is for demos and first-timers: all 24 grooves,
+  unlocked, sorted Easy / Medium / Hard. One click opens Practice on that groove, ✕ comes back. "Surprise me"
+  picks one at random. `index.html#play` (e.g. http://localhost:8140/#play) opens it directly, skipping onboarding.
 - Each step keeps your best score. Lesson stars: 3 at 90 %+, 2 at 70 %+, otherwise 1. XP, levels, a day streak.
   Progress lives in localStorage (per browser). Saves from the old 7-drum curriculum are migrated: lessons that
   were merged carry their stars over, and old custom binds are reset.

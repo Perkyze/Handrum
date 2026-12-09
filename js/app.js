@@ -100,12 +100,13 @@
   // ---------- navigation ----------
   const TAB_ICONS = {
     learn: '<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>',
     jam: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9"/><path d="M8 3l3 5M16 3l-3 5"/></svg>',
     settings: '<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>',
   };
   // the floating glass dock at the bottom of the window
   function dock(active) {
-    const tabs = [['learn', 'Learn', lessons], ['jam', 'Jam', jam], ['settings', 'Settings', settings]];
+    const tabs = [['learn', 'Learn', lessons], ['play', 'Quick play', quick], ['jam', 'Jam', jam], ['settings', 'Settings', settings]];
     return h('nav', { class: 'dock', 'aria-label': 'Main' }, h('div', { class: 'dock-in' },
       tabs.map(([id, label, fn]) => h('button', { class: 'dk' + (id === active ? ' on' : ''), 'aria-current': id === active ? 'page' : null, onclick: () => { if (id !== active) fn(); } },
         h('span', { class: 'tab-ico', 'aria-hidden': 'true', html: TAB_ICONS[id] }), h('span', null, label)))));
@@ -185,6 +186,7 @@
       h('p', { class: 'eyebrow' }, 'Which DAW do you use with your pad?'),
       h('div', { class: 'dawbox' }, sel, tip),
       h('button', { class: 'btn big', onclick: go }, 'Let’s play'),
+      h('button', { class: 'ghost quick-skip', onclick: () => { A.unlock(); S.update((s) => { s.onboarded = true; s.head = head; }); S.markSeen(); quick(); } }, '⚡ Just try it: pick a groove and play'),
       h('p', { class: 'fine' }, 'You can change your DAW and every key in Settings. Progress is saved on this device.')));
     onKey = (e) => { if (e.key === 'Enter' && !onButton(e)) go(); };
   }
@@ -851,7 +853,7 @@
     show(h('main', { class: 'lesson exscreen practice' },
       h('div', { class: 'hud' },
         backBtn('Back', back),
-        h('button', { class: 'x', onclick: lessons, 'aria-label': 'Close practice' }, '✕'),
+        h('button', { class: 'x', onclick: back === quick || back === jam ? back : lessons, 'aria-label': 'Close practice' }, '✕'),
         h('div', { class: 'hud-title' }, 'Practice'),
         h('div', { class: 'hud-step' }, '🔁')),
       h('article', { class: 'lcard excard' },
@@ -932,6 +934,38 @@
     let lastNote = null;
     const poll = setInterval(() => { const l = K.status.last; if (l && !l.id && l !== lastNote) { lastNote = l; describe(); } }, 150);
     disposers.push(off, () => clearInterval(poll), () => clearInterval(timer));
+  }
+
+  // =====================================================================
+  // Quick play: every groove, unlocked, one click from playing. Made for demos and first-timers:
+  // no lessons needed, it opens Practice (count-in, note highway, auto tempo) and comes back here.
+  // Open it straight away with index.html#play.
+  // =====================================================================
+  const LEVELS = [['Easy', 'Kick, snare and hi-hat', [0, 1, 2]], ['Medium', 'Toms, fills and funk', [3, 4, 5]], ['Hard', 'Shuffle, reggae and full songs', [6, 7]]];
+  function quick() {
+    const kit = kitEl([]);
+    const playIt = (les) => { A.unlock(); practiceGroove(les, quick); };
+    const tile = (les, ci) => {
+      const g = L.grooveOf(les), p = S.practiceOf(les.id);
+      return h('button', { class: 'qtile', style: chapterColor(ci), onclick: () => playIt(les), title: `Play “${les.title}” at ${g.bpm} BPM` },
+        h('span', { class: 'qt-ico', 'aria-hidden': 'true' }, les.icon),
+        h('span', { class: 'qt-txt' }, h('strong', null, les.title), h('small', null, g.title)),
+        h('span', { class: 'qt-bpm' }, p && p.dialed ? '✓ ' : '', String(g.bpm), h('small', null, ' BPM')));
+    };
+    const all = CHAPTERS.flatMap((c, ci) => c.ids.map((id) => L.byId(id)).filter((l) => l && L.grooveOf(l)).map((l) => [l, ci]));
+    const surprise = () => { const [l] = all[Math.floor(Math.random() * all.length)]; playIt(l); };
+    show(h('main', { class: 'jam quick' }, topbar(),
+      h('div', { class: 'learn-head' },
+        h('h1', null, 'Quick play'),
+        h('p', { class: 'mute' }, 'Pick a groove and play along on the Handpad, no lessons needed. A 4-click count-in, then hit each note as it reaches the line. Nail a round and it speeds up.')),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', onclick: () => playIt(L.byId('rock')) }, '🎸 Start with the rock beat'),
+        h('button', { class: 'ghost', onclick: surprise }, '🎲 Surprise me')),
+      LEVELS.map(([name, sub, cis]) => h('section', { class: 'qlevel' },
+        h('div', { class: 'metro-top' }, h('strong', null, name), h('span', { class: 'mute small' }, sub)),
+        h('div', { class: 'qgrid' }, all.filter(([, ci]) => cis.includes(ci)).map(([l, ci]) => tile(l, ci))))),
+      h('p', { class: 'eyebrow' }, 'Warm up: tap the pads or use the keys'),
+      kit), 'play');
   }
 
   // =====================================================================
@@ -1088,8 +1122,10 @@
   }
 
   // ---------- start ----------
-  if (S.load().onboarded) lessons(); else onboarding();
+  // index.html#play opens Quick play directly (skips onboarding), handy for demos
+  if (/^#(play|quick)$/i.test(location.hash)) { S.update((s) => { s.onboarded = true; }); quick(); }
+  else if (S.load().onboarded) lessons(); else onboarding();
   // handy while developing: Backbeat.lesson('rock') or Backbeat.ex('rock', 3) from the console
   window.Backbeat = { lesson: (id) => lesson(L.byId(id), 0), ex: (id, i) => exercise(L.byId(id), i || 0, []), results: (id, acc) => results(L.byId(id), L.byId(id).ex.map(() => acc || 80)),
-    practice: (id, slow) => practiceGroove(L.byId(id), lessons, slow), lessons, settings, jam };
+    practice: (id, slow) => practiceGroove(L.byId(id), lessons, slow), lessons, settings, jam, quick };
 })();

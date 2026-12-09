@@ -414,3 +414,22 @@ body.cine .tr-jump, body.cine .upbar { opacity: 0; pointer-events: none; }
 /* the new place's row in the tour rail lights up */
 .tour-row.arrive i { animation: ta-row 1s cubic-bezier(.3, 1.6, .5, 1) 2; }
 @keyframes ta-row { 40% { transform: scale(1.25) rotate(-8deg); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 40%, transparent); } }
+
+/* quick play: every groove as a tile, one click to play */
+.quick { gap: 18px; }
+.qlevel { display: flex; flex-direction: column; gap: 10px; }
+.qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.qtile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; text-align: left; color: var(--ink);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 22%, transparent), rgba(255, 255, 255, .04));
+  border: 1.5px solid color-mix(in srgb, var(--ac) 55%, transparent); transition: transform .12s, border-color .15s, background .15s; }
+.qtile:hover { transform: translateY(-2px); border-color: var(--ac); background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 38%, transparent), rgba(255, 255, 255, .06)); }
+.qtile:active { transform: translateY(0) scale(.98); }
+.qtile:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.qt-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; font-size: 24px; background: var(--ac); box-shadow: inset 0 -3px 0 var(--acd); }
+.qt-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.qt-txt strong { font: 800 16px var(--display); }
+.qt-txt small { color: var(--mute); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qt-bpm { flex: none; font: 800 18px var(--display); color: var(--yellow); }
+.qt-bpm small { font: 700 11px var(--body); color: var(--mute); }
+.quick-skip { align-self: center; }
+@media (prefers-reduced-motion: reduce) { .qtile, .qtile:hover { transition: none; transform: none; } }
