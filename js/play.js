@@ -220,12 +220,22 @@
       if (G.v) ctx.fillRect(c, lo, d - c, len); else ctx.fillRect(lo, c, len, d - c);
     }
     const xy = (a, c) => (G.v ? [c, a] : [a, c]);
+    // a path in the shape of drum id's pad on the Handpad, centred on x,y and fitting a circle of radius rad
+    const padBase = {};
+    function padAt(id, x, y, rad) {
+      const p = new Path2D(), R = window.Render;
+      if (!R || !R.padShape || !window.DOMMatrix) { p.arc(x, y, rad, 0, 7); return p; }
+      const sh = R.padShape(id), k = rad / sh.half;
+      if (!padBase[id]) padBase[id] = new Path2D(sh.d);
+      p.addPath(padBase[id], new DOMMatrix([k, 0, 0, k, x, y]));
+      return p;
+    }
     const font = (weight, px, display) => { ctx.font = weight + ' ' + px + 'px ' + (display ? '"Bricolage Grotesque"' : '"DM Sans"') + ', sans-serif'; };
 
     function draw(now) {
       if (!Wd || !G) return;
       const { v, size: sz, c, c0, c1, a0, a1, hit, dir, pps } = G;
-      const r = Math.min(sz, 50) * 0.34;
+      const r = Math.min(sz, 50) * 0.38;
       const view = (mode === 'idle' && !T0) ? null : now;
       const at = (t) => hit + dir * (t + lat - (view === null ? T0 : view)) * pps;
       const inField = (p) => p >= a0 && p <= a1;
@@ -274,9 +284,9 @@
       lanes.forEach((d, i) => {
         const [x, y] = xy(hit, c[i]);
         const fl = flashes[d.id] !== undefined ? Math.max(0, 1 - (now - flashes[d.id]) / 0.18) : 0;
-        ctx.beginPath(); ctx.arc(x, y, r + 3 + fl * 5, 0, 7);
-        ctx.strokeStyle = fl ? d.color : 'rgba(255,255,255,.35)'; ctx.lineWidth = 2.5; ctx.stroke();
-        if (fl) { ctx.globalAlpha = fl * 0.5; ctx.fillStyle = d.color; ctx.fill(); ctx.globalAlpha = 1; }
+        const tp = padAt(d.id, x, y, r + 3 + fl * 5);
+        ctx.strokeStyle = fl ? d.color : 'rgba(255,255,255,.35)'; ctx.lineWidth = 2.5; ctx.stroke(tp);
+        if (fl) { ctx.globalAlpha = fl * 0.5; ctx.fillStyle = d.color; ctx.fill(tp); ctx.globalAlpha = 1; }
       });
       // notes
       notes.forEach((n) => {
@@ -287,18 +297,18 @@
           const k = (now - n.jt) / 0.25;
           if (k > 1) return;
           const [hx, hy] = xy(hit, c[i]);
-          ctx.beginPath(); ctx.arc(hx, hy, r + k * 14, 0, 7);
-          ctx.strokeStyle = d.color; ctx.globalAlpha = 1 - k; ctx.lineWidth = 3; ctx.stroke(); ctx.globalAlpha = 1;
+          ctx.strokeStyle = d.color; ctx.globalAlpha = 1 - k; ctx.lineWidth = 3; ctx.stroke(padAt(n.id, hx, hy, r + k * 14)); ctx.globalAlpha = 1;
           return;
         }
         const [x, y] = xy(p, c[i]);
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
         if (n.demo && mode !== 'preview' && ex.echo) {
-          ctx.strokeStyle = d.color; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.7; ctx.stroke(); ctx.globalAlpha = 1;
+          ctx.strokeStyle = d.color; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.7; ctx.stroke(padAt(n.id, x, y, r)); ctx.globalAlpha = 1;
           return;
         }
-        ctx.fillStyle = n.j === 'miss' ? '#5d5785' : d.color; ctx.fill();
-        ctx.beginPath(); ctx.arc(x, y + r * 0.25, r, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 3; ctx.stroke();
+        // the pad's shape with its darker side underneath, like the pads on screen
+        const miss = n.j === 'miss';
+        ctx.fillStyle = miss ? '#3e3966' : d.dark; ctx.fill(padAt(n.id, x, y + 3, r));
+        ctx.fillStyle = miss ? '#5d5785' : d.color; ctx.fill(padAt(n.id, x, y, r));
         ctx.fillStyle = n.j === 'miss' ? '#aaa3d0' : '#15122b';
         font('800', Math.round(r * 0.95), true); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(K.keyFor(n.id).slice(0, 3), x, y + 1);
@@ -325,10 +335,9 @@
           ctx.fillStyle = d.color; ctx.fillRect(x - sz / 2 + 4, a1, sz - 8, 4);
           font('700', sz < 50 ? 10 : 11); ctx.fillStyle = '#f6f2ff';
           ctx.fillText(d.short || d.name, x, a1 + 19, sz - 4);
-          ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(x - kw / 2, ky, kw, kh, 6); else ctx.rect(x - kw / 2, ky, kw, kh);
-          ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fill();
-          ctx.strokeStyle = d.color; ctx.lineWidth = 1.5; ctx.stroke();
+          const cap = padAt(d.id, x, ky + kh / 2, Math.min(kw, 32) / 2);
+          ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fill(cap);
+          ctx.strokeStyle = d.color; ctx.lineWidth = 1.5; ctx.stroke(cap);
           font('800', 13, true); ctx.fillStyle = '#f6f2ff'; ctx.textBaseline = 'middle';
           ctx.fillText(K.keyFor(d.id), x, ky + kh / 2 + 1, kw - 4);
           ctx.textBaseline = 'alphabetic';

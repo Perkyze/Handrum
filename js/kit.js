@@ -19,19 +19,22 @@
   };
 
   // The Handpad's eight pads. Notes follow General MIDI (channel 10), like the Handpad firmware.
-  // ch: the one-letter code used in lesson patterns. pad: the number printed on the physical pad (1–8).
-  // Listed in keyboard order, left hand to right hand: 2 3 4 V | N 8 9 0 (the same order as the pad numbers).
+  // ch: the one-letter code used in lesson patterns. pad: the button's number on the Handpad, read like the board:
+  // the top row left to right (toms 1 2 3, cymbals 4 5 6), then snare 7 and kick 8, same as the firmware.
+  // Listed in keyboard order, left hand to right hand: 2 3 4 V | N 8 9 0.
   // That's the lane order in the game: top to bottom when the highway runs sideways, left to right when it runs down.
   // hand: the hand that plays it on the keyboard. Ring, middle and index fingers rest on the number row, thumbs on V and N.
+  // Colours follow the hands, like the board: everything the left hand plays is orange, the right hand blue.
+  const L_C = '#ff9f43', L_D = '#c66e17', R_C = '#4cc9f0', R_D = '#2489b0';
   const DRUMS = [
-    { id: 'tom1', ch: 't', pad: 1, hand: 'L', name: 'Tom 1', note: 48, color: '#9b7bff', dark: '#6a4fd0' },
-    { id: 'tom2', ch: 'm', pad: 2, hand: 'L', name: 'Tom 2', note: 45, color: '#ff7ac6', dark: '#c4458f' },
-    { id: 'floor', ch: 'f', pad: 3, hand: 'L', name: 'Floor tom', short: 'Floor', note: 43, color: '#ff9f43', dark: '#c66e17' },
-    { id: 'snare', ch: 's', pad: 4, hand: 'L', name: 'Snare', note: 38, color: '#ffd23f', dark: '#c9960a' },
-    { id: 'kick', ch: 'k', pad: 5, hand: 'R', name: 'Kick', note: 36, color: '#ff6b6b', dark: '#c44343' },
-    { id: 'open', ch: 'o', pad: 6, hand: 'R', name: 'Open hi-hat', short: 'Open hat', note: 46, color: '#3ddc97', dark: '#1d9a66', cym: true },
-    { id: 'hat', ch: 'h', pad: 7, hand: 'R', name: 'Closed hi-hat', short: 'Hi-hat', note: 42, color: '#4cc9f0', dark: '#2489b0', cym: true },
-    { id: 'ride', ch: 'r', pad: 8, hand: 'R', name: 'Ride', note: 51, color: '#b6e35a', dark: '#7da52c', cym: true },
+    { id: 'tom1', ch: 't', pad: 1, hand: 'L', name: 'Tom 1', note: 48, color: L_C, dark: L_D },
+    { id: 'tom2', ch: 'm', pad: 2, hand: 'L', name: 'Tom 2', note: 45, color: L_C, dark: L_D },
+    { id: 'floor', ch: 'f', pad: 3, hand: 'L', name: 'Floor tom', short: 'Floor', note: 43, color: L_C, dark: L_D },
+    { id: 'snare', ch: 's', pad: 7, hand: 'L', name: 'Snare', note: 38, color: L_C, dark: L_D },
+    { id: 'kick', ch: 'k', pad: 8, hand: 'R', name: 'Kick', note: 36, color: R_C, dark: R_D },
+    { id: 'open', ch: 'o', pad: 4, hand: 'R', name: 'Open hi-hat', short: 'Open hat', note: 46, color: R_C, dark: R_D, cym: true },
+    { id: 'hat', ch: 'h', pad: 5, hand: 'R', name: 'Closed hi-hat', short: 'Hi-hat', note: 42, color: R_C, dark: R_D, cym: true },
+    { id: 'ride', ch: 'r', pad: 6, hand: 'R', name: 'Ride', note: 51, color: R_C, dark: R_D, cym: true },
   ];
   const byId = (id) => DRUMS.find((d) => d.id === id);
   const byCh = (c) => DRUMS.find((d) => d.ch === c);

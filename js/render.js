@@ -3,33 +3,78 @@
 (function () {
   'use strict';
   const K = window.Kit;
-  // Where each pad sits on the Handpad (viewBox 860 × 396): x, y, width, height. Same layout as the physical pad:
-  // toms 1 2 3 top left and cymbals 6 7 8 top right (the middle one of each trio raised), snare 4 and kick 5 big at the bottom.
+  // The Handpad's real buttons, traced from the printed top plate (viewBox 860 × 500). Top row, left to right: a round
+  // tom 1, a square tom 2, a tall floor tom cut at its bottom-left corner, then the mirror image for the cymbals (open hat
+  // cut bottom-right, square closed hat, round ride). Snare and kick are the two big pads at the bottom, each with its
+  // outer top corner cut. Shape: x, y, width, height, plus 'round' or the corner that is cut and how far (dx, dy).
   const PADS = {
-    tom1: [24, 44, 106, 78], tom2: [144, 24, 106, 78], floor: [273, 53, 106, 78],
-    open: [481, 53, 106, 78], hat: [610, 24, 106, 78], ride: [730, 44, 106, 78],
-    snare: [257, 256, 138, 110], kick: [465, 256, 138, 110],
+    tom1: { x: 34, y: 61, w: 122, h: 122, round: true },
+    tom2: { x: 168, y: 40, w: 128, h: 123 },
+    floor: { x: 319, y: 70, w: 99, h: 139, cut: 'bl', dx: 26, dy: 53 },
+    open: { x: 442, y: 70, w: 99, h: 139, cut: 'br', dx: 26, dy: 53 },
+    hat: { x: 564, y: 40, w: 128, h: 123 },
+    ride: { x: 704, y: 61, w: 122, h: 122, round: true },
+    snare: { x: 210, y: 260, w: 184, h: 207, cut: 'tl', dx: 106, dy: 82, big: true },
+    kick: { x: 466, y: 260, w: 184, h: 207, cut: 'tr', dx: 106, dy: 82, big: true },
   };
+  const n1 = (v) => Math.round(v * 10) / 10;
+  // a polygon with rounded corners (radius r), as an SVG path
+  function roundedPoly(pts, r) {
+    let d = '';
+    pts.forEach((p, i) => {
+      const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length];
+      const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+      const ra = Math.min(r, la / 2), rb = Math.min(r, lb / 2);
+      const p1 = [p[0] + (a[0] - p[0]) * ra / la, p[1] + (a[1] - p[1]) * ra / la];
+      const p2 = [p[0] + (b[0] - p[0]) * rb / lb, p[1] + (b[1] - p[1]) * rb / lb];
+      d += (i ? 'L' : 'M') + n1(p1[0]) + ' ' + n1(p1[1]) + 'Q' + n1(p[0]) + ' ' + n1(p[1]) + ' ' + n1(p2[0]) + ' ' + n1(p2[1]);
+    });
+    return d + 'Z';
+  }
+  // the outline of a pad, grown by g on every side (g < 0 shrinks it), moved down by dy
+  function padPath(P, g, down) {
+    const x = P.x - g, y = P.y - g + (down || 0), w = P.w + 2 * g, ht = P.h + 2 * g;
+    if (P.round) { const r = w / 2; return 'M' + n1(x) + ' ' + n1(y + r) + 'a' + n1(r) + ' ' + n1(r) + ' 0 1 0 ' + n1(w) + ' 0a' + n1(r) + ' ' + n1(r) + ' 0 1 0 ' + n1(-w) + ' 0Z'; }
+    const c = P.cut, dx = P.dx || 0, dy = P.dy || 0, k = g * 0.41;   // a chamfer moves along by g·tan(22.5°) when grown
+    const tl = c === 'tl' ? [[x, y + dy + k], [x + dx + k, y]] : [[x, y]];
+    const tr = c === 'tr' ? [[x + w - dx - k, y], [x + w, y + dy + k]] : [[x + w, y]];
+    const br = c === 'br' ? [[x + w, y + ht - dy - k], [x + w - dx - k, y + ht]] : [[x + w, y + ht]];
+    const bl = c === 'bl' ? [[x + dx + k, y + ht], [x, y + ht - dy - k]] : [[x, y + ht]];
+    return roundedPoly([...tl, ...tr, ...br, ...bl], Math.max(4, (P.big ? 18 : 13) + g));
+  }
+
+  // A pad's outline centred on 0,0, for drawing it at any size elsewhere (the note highway): an SVG path and the
+  // half-size of its longer side, so scaling by r / half fits it in a circle-sized box of radius r.
+  const shapes = {};
+  function padShape(id) {
+    if (!shapes[id]) {
+      const P = PADS[id];
+      shapes[id] = { d: padPath(Object.assign({}, P, { x: -P.w / 2, y: -P.h / 2 }), 0), half: Math.max(P.w, P.h) / 2 };
+    }
+    return shapes[id];
+  }
 
   function kit(on) {
     const lit = on && on.length ? new Set(on) : null;
-    let s = '<svg class="kitsvg" viewBox="0 0 860 396" role="group" aria-label="Handpad: tap a pad to play it">' +
-      '<rect class="kit-body" x="1" y="1" width="858" height="394" rx="40"/>' +
-      '<text class="kit-mark" x="430" y="200" text-anchor="middle">HANDPAD</text>';
+    let s = '<svg class="kitsvg" viewBox="0 0 860 500" role="group" aria-label="Handpad: tap a pad to play it">' +
+      '<rect class="kit-body" x="1" y="1" width="858" height="498" rx="36"/>' +
+      '<text class="kit-mark" x="430" y="244" text-anchor="middle">HANDPAD</text>';
     K.DRUMS.forEach((d) => {
-      const [x, y, w, ht] = PADS[d.id];
-      const big = ht > 90, rx = big ? 22 : 18, cx = x + w / 2, cy = y + ht / 2;
+      const P = PADS[d.id], { x, y, w } = P, ht = P.h, big = !!P.big;
+      // keep the labels clear of a cut corner on the big pads
+      const cx = x + w / 2 + (P.cut === 'tl' ? 14 : P.cut === 'tr' ? -14 : 0), cy = y + ht / 2;
       const key = K.keyFor(d.id);
+      const mark = P.round ? [x + w / 2 + w * 0.3, y + ht / 2 - ht * 0.3] : P.cut === 'tr' ? [x + 22, y + 22] : [x + w - 17, y + 17];
       s += '<g class="pad' + (big ? ' big' : '') + (lit && !lit.has(d.id) ? ' dim' : '') + (lit && lit.has(d.id) ? ' lit' : '') + '" data-id="' + d.id + '" role="button" tabindex="-1" aria-label="Pad ' + d.pad + ', ' + d.name + ', key ' + key + '" style="--c:' + d.color + ';--cd:' + d.dark + '">' +
-        '<rect class="glow" x="' + (x - 9) + '" y="' + (y - 9) + '" width="' + (w + 18) + '" height="' + (ht + 18) + '" rx="' + (rx + 9) + '"/>' +
-        '<rect x="' + x + '" y="' + (y + 7) + '" width="' + w + '" height="' + ht + '" rx="' + rx + '" fill="' + d.dark + '"/>' +
-        '<g class="face"><rect class="head" x="' + x + '" y="' + y + '" width="' + w + '" height="' + ht + '" rx="' + rx + '" fill="' + d.color + '"/>' +
-        // cymbals get a little cymbal in the corner, drums a lighter head
-        (d.cym ? '<circle cx="' + (x + w - 17) + '" cy="' + (y + 17) + '" r="8" fill="none" stroke="rgba(21,18,43,.35)" stroke-width="2.5"/><circle cx="' + (x + w - 17) + '" cy="' + (y + 17) + '" r="2.6" fill="rgba(21,18,43,.4)"/>'
-          : '<rect x="' + (x + 7) + '" y="' + (y + 7) + '" width="' + (w - 14) + '" height="' + (ht - 14) + '" rx="' + (rx - 6) + '" fill="#fff" opacity=".26"/>') +
-        '<text class="num" x="' + (x + 13) + '" y="' + (y + 22) + '">' + d.pad + '</text>' +
-        '<text class="k" x="' + cx + '" y="' + (cy + (big ? 8 : 6)) + '" text-anchor="middle">' + esc(key) + '</text>' +
-        '<text class="n" x="' + cx + '" y="' + (y + ht - (big ? 16 : 11)) + '" text-anchor="middle">' + esc(d.short || d.name) + '</text></g></g>';
+        '<path class="glow" d="' + padPath(P, 9) + '"/>' +
+        '<path d="' + padPath(P, 0, 7) + '" fill="' + d.dark + '"/>' +
+        '<g class="face"><path class="head" d="' + padPath(P, 0) + '" fill="' + d.color + '"/>' +
+        // every pad gets the same lighter face (so each hand reads as one colour); cymbals add a little cymbal near the edge
+        '<path d="' + padPath(P, -7) + '" fill="#fff" opacity=".26"/>' +
+        (d.cym ? '<circle cx="' + n1(mark[0]) + '" cy="' + n1(mark[1]) + '" r="8" fill="none" stroke="rgba(21,18,43,.35)" stroke-width="2.5"/><circle cx="' + n1(mark[0]) + '" cy="' + n1(mark[1]) + '" r="2.6" fill="rgba(21,18,43,.4)"/>' : '') +
+        '<text class="num" x="' + n1(cx) + '" y="' + (y + (P.round ? 28 : 24)) + '" text-anchor="middle">' + d.pad + '</text>' +
+        '<text class="k" x="' + n1(cx) + '" y="' + (cy + (big ? 8 : 6)) + '" text-anchor="middle">' + esc(key) + '</text>' +
+        '<text class="n" x="' + n1(cx) + '" y="' + (y + ht - (big ? 18 : P.cut ? 22 : P.round ? 20 : 13)) + '" text-anchor="middle">' + esc(d.short || d.name) + '</text></g></g>';
     });
     return s + '</svg>';
   }
@@ -82,5 +127,5 @@
     return s + '</svg>';
   }
 
-  window.Render = { kit, grid, beats, viewPic, esc, PADS };
+  window.Render = { kit, grid, beats, viewPic, esc, PADS, padShape };
 })();

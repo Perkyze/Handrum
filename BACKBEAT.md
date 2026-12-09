@@ -57,18 +57,20 @@ Every input ends up in the same place, so they all play the game:
 - **Any MIDI pad** (USB or Bluetooth MIDI, or an ESP32-S3 Handpad): Settings → Connect MIDI.
 - **Computer keyboard**, or **tapping the pad** on screen.
 
-The on-screen pad is the Handpad's real layout, and so are the keys:
+The on-screen pad is the Handpad's real board, drawn from its printed top plate: round tom 1 and ride, square tom 2 and
+closed hat, tall floor tom and open hat, two big snare and kick pads with a corner cut. Everything the left hand plays
+is orange, the right hand blue (pads, notes on the highway, the drum grid). The keys mirror the board too:
 
 | # | Pad | Key | Note |
 |---|---|---|---|
 | 1 | Tom 1 | 2 | 48 |
 | 2 | Tom 2 | 3 | 45 |
 | 3 | Floor tom | 4 | 43 |
-| 4 | Snare | V | 38 |
-| 5 | Kick | N | 36 |
-| 6 | Open hi-hat | 8 | 46 |
-| 7 | Closed hi-hat | 9 | 42 |
-| 8 | Ride | 0 | 51 |
+| 4 | Open hi-hat | 8 | 46 |
+| 5 | Closed hi-hat | 9 | 42 |
+| 6 | Ride | 0 | 51 |
+| 7 | Snare | V | 38 |
+| 8 | Kick | N | 36 |
 
 Keys are matched by what they type, then by where they are, so the same physical keys work on AZERTY and
 with Shift held. There's no crash on the Handpad: lessons use kick + open hi-hat together as the big accent.
