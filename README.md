@@ -59,6 +59,8 @@ firmware/drum_pads/
   drum_pads.ino         Arduino sketch for the pads
 firmware/handpad_buttons/
   handpad_buttons.ino   8 tactile switches -> the same MIDI over serial (wiring in the header)
+firmware/handpad_pico/
+  handpad_pico.ino      8 tactile switches on a Raspberry Pi Pico -> a USB keyboard (2 3 4 V N 8 9 0), no bridge
 tools/
   serial-keys.ps1       turns the board's serial MIDI into key presses (2 3 4 V N 8 9 0) in any program
 ```
@@ -96,6 +98,10 @@ The DevKitC V4 (ESP32-WROOM-32) has no native USB: its USB port goes through a U
 - **Close the Arduino Serial Monitor** before clicking Connect serial in the app: only one program can open the port.
 - Connecting from the browser may reset the board; its boot text is ignored by the app.
 - Missing COM port in Windows: install the CP210x (Silicon Labs) or CH340 driver, depending on the chip next to the USB port.
+
+### Buttons on a Raspberry Pi Pico
+
+The Pico has native USB, so `firmware/handpad_pico` makes it a plain USB keyboard: it types 2 3 4 V N 8 9 0 in any program, and the apps need no Connect button. Switches go on GP2–GP9 (left header) with their diagonal leg to GND; the full pin table and the Arduino IDE setup (Earle Philhower's "Raspberry Pi Pico/RP2040" core) are in the sketch header. The green LED lights while a button is held.
 
 Later, for a product: the ESP32-S3 gives you plug-and-play USB MIDI (flip `USE_USB_MIDI` to 1). The classic ESP32 still has Bluetooth, so the wireless BLE MIDI phase works on the DevKit too.
 
