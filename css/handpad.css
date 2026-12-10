@@ -288,11 +288,15 @@ kbd.bind, .keyprev kbd { box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .22); }
 .trail-col .tr-banner, .tr-banner {
   --fill: var(--card); --bd: var(--line);
   top: 24px; max-width: none; width: 100%; color: var(--ink);
-  border: var(--bw) solid var(--bd); border-radius: 20px; padding: 14px 16px 14px 20px;
+  border: var(--bw) solid var(--bd); border-radius: 20px; padding: 14px 16px;
   background: linear-gradient(to bottom left, transparent 50%, var(--bd) 50%, var(--bd) calc(50% + var(--bw)), var(--fill) calc(50% + var(--bw))) right top / var(--cut) var(--cut) no-repeat border-box, var(--fill);
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
-  box-shadow: inset 5px 0 0 var(--c, var(--line-2)); transition: box-shadow .35s;
+  box-shadow: none; align-self: center; transition: width .25s ease, border-color .35s;
 }
+/* the chapter's colour outlines the whole banner (the cut corner too) */
+.trail-col .tr-banner, .tr-banner { --bw: 2px; --bd: var(--c, var(--line-2)); }
+.trail-col .tr-banner.stuck { width: 90%; }
+@media (prefers-reduced-motion: reduce) { .tr-banner { transition: none; } }
 .tr-banner .eyebrow { color: color-mix(in srgb, var(--c, #888) 65%, #fff); opacity: 1; }
 .tr-banner strong { text-shadow: none; font-size: 21px; }
 .tr-dots i { background: rgba(255, 255, 255, .14); }

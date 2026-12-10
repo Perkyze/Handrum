@@ -441,6 +441,8 @@
       let ci = 0;
       secs.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) ci = i; });
       setBanner(ci);
+      // the banner is full width at the top of the page, and steps down to 90 % once it sticks while you scroll
+      banner.classList.toggle('stuck', scrollY > 0 && banner.getBoundingClientRect().top <= (parseFloat(getComputedStyle(banner).top) || 0) + 1);
       if (curNode) {
         const r = curNode.getBoundingClientRect();
         jump.classList.toggle('hide', !(r.bottom < 110 || r.top > innerHeight - 110));
