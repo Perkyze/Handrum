@@ -1,4 +1,4 @@
-/* Backbeat — English / French.
+/* handrumApp — English / French.
    The app is written in English. In French, every piece of text is translated as it lands on the page: a
    MutationObserver walks new text nodes (and title / aria-label attributes) and swaps each one for its French
    version, from an exact list or a pattern for text with numbers in it (js/i18n-fr.js). Text drawn on a canvas,
@@ -6,11 +6,11 @@
    The language: ?lang=fr|en in the address, else the last choice, else the browser's language. */
 (function () {
   'use strict';
-  const KEY = 'backbeat.lang';
+  const KEY = 'handrumApp.lang', OLD_KEY = 'backbeat.lang';   // the app's old name
   const LANGS = ['en', 'fr'];
   const fromUrl = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
   let saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) { /* private mode */ }
+  try { saved = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY); } catch (e) { /* private mode */ }
   let lang = LANGS.includes(fromUrl) ? fromUrl : LANGS.includes(saved) ? saved : ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en');
   const dicts = {};                     // lang -> { exact: Map, rules: [[RegExp, fn(match, t)]] }
   const missing = new Set();            // French text not found yet (I18n.missing, for checking)

@@ -6,7 +6,7 @@
 // default. Users can remap with "Learn".
 // The keys mirror the pad: 2 3 4 = toms (top left), 8 9 0 = cymbals (top
 // right), V N = snare and kick (the two big pads at the bottom).
-// at: x, y, width, height on the pad's 860 × 396 outline (same as Backbeat).
+// at: x, y, width, height on the pad's 860 × 396 outline (same as handrumApp).
 // ---------------------------------------------------------------------------
 const PADS = [
   { id: 'tom1',  num: 1, name: 'Tom 1',      note: 48, key: '2', hue: 255, at: [24, 44, 106, 78] },
@@ -49,7 +49,7 @@ let learningPadId = null;
 
 // ---------------------------------------------------------------------------
 // Audio engine: the Handpad kit's recorded samples (sounds/<pad id>.wav, same
-// files as Backbeat). A synthesized voice plays until its sample has loaded.
+// files as handrumApp). A synthesized voice plays until its sample has loaded.
 // ---------------------------------------------------------------------------
 let ctx, master, noiseBuf;
 const chokeGroups = {};  // group -> GainNode of the voice currently sounding
@@ -137,7 +137,7 @@ function tom(f, len) {
   };
 }
 
-// The Handpad kit. Same voices as Backbeat (js/audio.js at the repo root): keep them in sync.
+// The Handpad kit. Same voices as handrumApp (js/audio.js at the repo root): keep them in sync.
 const VOICES = {
   kick(t, a, out) {
     const o = osc('sine', 165, t, 0.7);

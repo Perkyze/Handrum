@@ -1,4 +1,4 @@
-# Backbeat — learn drums with your Handpad
+# handrumApp — learn drums with your Handpad
 
 A browser game that teaches drums to complete beginners. Built on the same idea and look as
 Tonic's Learn tab: a trail through illustrated places, short lessons, stars and trophies.
@@ -132,5 +132,5 @@ one string per drum, one character per step (`x` hit, `.` rest, 16 steps per bar
 { h: 'x.x. x.x. x.x. x.x.', s: '.... x... .... x...', k: 'x... .... x... ....' }  // the rock beat
 ```
 
-From the browser console: `Backbeat.lesson('rock')`, `Backbeat.ex('rock', 2)`, `Backbeat.practice('rock')`,
+From the browser console: `handrumApp.lesson('rock')`, `handrumApp.ex('rock', 2)`, `handrumApp.practice('rock')`,
 and `await Sound.render('ride')` to measure a drum voice offline.

@@ -1,4 +1,4 @@
-/* Backbeat — the three kinds of exercise.
+/* handrumApp — the three kinds of exercise.
    Each returns { el, start(), stop() } and calls hooks.done({ acc, ... }) when finished.
    hooks.target(ids) tells the screen which kit pads to light up. Hits arrive through Kit.on(). */
 (function () {

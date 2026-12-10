@@ -1,4 +1,4 @@
-/* Backbeat — drawings: the on-screen kit (tap it, or watch it light up), the drum grid and the beat counter.
+/* handrumApp — drawings: the on-screen kit (tap it, or watch it light up), the drum grid and the beat counter.
    Everything returns an HTML string; app.js wires up the taps and the highlights. */
 (function () {
   'use strict';

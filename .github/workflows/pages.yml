@@ -1,4 +1,4 @@
-# Publishes Backbeat (the Handpad app, at the repo root) to GitHub Pages on every push to main,
+# Publishes handrumApp (the Handpad app, at the repo root) to GitHub Pages on every push to main,
 # with the old pad tester at /Test/. Only the site files go out: no firmware, tools or docs.
 name: Deploy Handpad to Pages
 

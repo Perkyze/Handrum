@@ -7,7 +7,7 @@ Everything we know so far about the product, the hardware we have, the research,
 **Handpad** is a drum pad you play with your **hands** (palms and fingers, no sticks). It has two parts:
 
 1. **Hardware**: piezo pads read by an ESP32, sending standard MIDI Note On messages.
-2. **Web app** (`Test/`, now the pad tester; the main app is Backbeat at the repo root): runs in Chrome or Edge, receives the hits over Web MIDI or Web Serial, and plays drum sounds. Plain HTML/JS, no build step.
+2. **Web app** (`Test/`, now the pad tester; the main app is handrumApp at the repo root): runs in Chrome or Edge, receives the hits over Web MIDI or Web Serial, and plays drum sounds. Plain HTML/JS, no build step.
 
 The open product question was: **an advanced pad for producers who use a DAW, or a simpler pad that comes with a rhythm game?**
 

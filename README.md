@@ -50,9 +50,9 @@ The keys also work by position on other keyboard layouts (the key under "2" play
 ## Folder layout
 
 ```
-index.html              Backbeat, the Handpad app: learn drums from zero (see BACKBEAT.md)
+index.html              handrumApp, the Handpad app: learn drums from zero (see HANDRUMAPP.md)
 css/  js/  sounds/      its styles, scripts and the recorded drum kit (plain HTML/JS, no build step)
-design/                 layout mockups for Backbeat
+design/                 layout mockups for handrumApp
 serve.ps1               tiny local server (no installs)
 Test/                   the old single-page pad tester (index.html, style.css, app.js, sounds/)
 firmware/drum_pads/

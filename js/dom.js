@@ -1,4 +1,4 @@
-/* Backbeat — a tiny DOM helper shared by the screens. h('div', { class, onclick, style, html }, ...children) */
+/* handrumApp — a tiny DOM helper shared by the screens. h('div', { class, onclick, style, html }, ...children) */
 (function () {
   'use strict';
   function h(tag, props) {

@@ -1,4 +1,4 @@
-/* Backbeat — the Learn trail: a drum tour through eight illustrated places, one per chapter.
+/* handrumApp — the Learn trail: a drum tour through eight illustrated places, one per chapter.
    Same mechanics as Tonic's trail: each place has its own sky, ground, props and weather; cloud banks hide the seams.
    Trail.render(ci, avoid) returns the scenery for one chapter as an HTML string (SVG + weather + seam).
    Coordinates are in a 390 × 900 box per chapter; the coins are placed by app.js at Trail.stops(ci). */
@@ -320,7 +320,7 @@
     return s + '</svg>';
   }
 
-  // The Backbeat buddy: a little snare drum with two waving hands (Handpad is played with hands)
+  // The handrumApp buddy: a little snare drum with two waving hands (Handpad is played with hands)
   function mascot() {
     const ink = '#15122b';
     return '<svg viewBox="0 0 80 100" aria-hidden="true">' +

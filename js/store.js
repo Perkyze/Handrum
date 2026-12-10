@@ -1,7 +1,7 @@
-/* Backbeat — saved progress and settings (localStorage, per device). */
+/* handrumApp — saved progress and settings (localStorage, per device). */
 (function () {
   'use strict';
-  const KEY = 'backbeat.v1';
+  const KEY = 'handrumApp.v1', OLD_KEY = 'backbeat.v1';   // the app's old name: progress saved under it still loads
   const DEF = () => ({
     v: 2, onboarded: false, head: 1,          // head: how many chapters are open from the start
     lessons: {},                              // id -> { best (0-100), stars, plays }
@@ -16,7 +16,7 @@
   function load() {
     if (cache) return cache;
     let s = null;
-    try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
+    try { s = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY)); } catch (e) { s = null; }
     const d = DEF();
     cache = s ? Object.assign(d, s, { settings: Object.assign(d.settings, s.settings || {}) }) : d;
     if (cache.v < 2) { migrate(cache); save(); }

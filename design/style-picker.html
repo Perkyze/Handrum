@@ -1,4 +1,4 @@
-<title>Backbeat Style Picker</title>
+<title>handrumApp Style Picker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,7 +126,7 @@ section.dir { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 2
   .mA .nextbar strong { flex: 1; font: 800 17px var(--display); }
 }
 
-/* shared chunky coin (today's Backbeat node) */
+/* shared chunky coin (today's handrumApp node) */
 .coin { position: absolute; width: 78px; height: 70px; margin: -38px 0 0 -39px; border-radius: 50%; background: var(--ac, #d9603a); box-shadow: 0 8px 0 var(--acd, #93412a), 0 14px 18px rgba(0,0,0,.22); display: grid; place-items: center; font-size: 30px; z-index: 2; }
 .coin::after { content: ''; position: absolute; left: 15px; top: 9px; width: 26px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.3); transform: rotate(-18deg); }
 .coin.cur { background: var(--yellow); box-shadow: 0 8px 0 var(--yellow-d), 0 0 0 10px rgba(255,255,255,.45), 0 14px 18px rgba(0,0,0,.22); }
@@ -312,7 +312,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
 
 <header class="bar">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>Backbeat</div>
+    <div class="brand"><i aria-hidden="true"></i>handrumApp</div>
     <nav aria-label="Sections"><a href="#directions">Directions</a><a href="#mix">Mix &amp; pick</a><a href="#refs">References</a></nav>
     <div class="sizes"><span>Preview at</span>
       <div class="seg" role="group" aria-label="Mockup width">
@@ -328,7 +328,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
     <div>
       <p class="eyebrow">Learn tab · desktop first</p>
       <h1>Same scenery, <em>new controls.</em></h1>
-      <p>The landscapes stay. These five directions rethink everything on top of them for a PC screen: navigation, lesson nodes, lesson details and buttons. Every mockup is drawn live on Backbeat’s real Garage chapter. Switch “Preview at” to see how each one squeezes into a smaller window, then mix your favourite parts below.</p>
+      <p>The landscapes stay. These five directions rethink everything on top of them for a PC screen: navigation, lesson nodes, lesson details and buttons. Every mockup is drawn live on handrumApp’s real Garage chapter. Switch “Preview at” to see how each one squeezes into a smaller window, then mix your favourite parts below.</p>
     </div>
     <div class="facts">
       <div><b>5</b><span>desktop directions</span></div>
@@ -368,7 +368,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
   </section>
 </main>
 <script>
-/* Backbeat scenery, copied from learn/js (makeRng from kit.js, then scenery.js and trail.js) so the mockups draw the real trail. */
+/* handrumApp scenery, copied from learn/js (makeRng from kit.js, then scenery.js and trail.js) so the mockups draw the real trail. */
   window.makeRng = function (seed) {
     let a = seed >>> 0;
     const r = function () {
@@ -580,7 +580,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
 
   window.SCN = { f, g, hills, pine, roundTree, acacia, palm, willow, bush, rock, flower, tuft, cloud, mountain, cottage, mushroom, crystal, snowman, lamp, curve, Scatter };
 })();
-/* Backbeat — the Learn trail: a drum tour through eight illustrated places, one per chapter.
+/* handrumApp — the Learn trail: a drum tour through eight illustrated places, one per chapter.
    Same mechanics as Tonic's trail: each place has its own sky, ground, props and weather; cloud banks hide the seams.
    Trail.render(ci, avoid) returns the scenery for one chapter as an HTML string (SVG + weather + seam).
    Coordinates are in a 390 × 900 box per chapter; the coins are placed by app.js at Trail.stops(ci). */
@@ -902,7 +902,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
     return s + '</svg>';
   }
 
-  // The Backbeat buddy: a little snare drum with two waving hands (Handpad is played with hands)
+  // The handrumApp buddy: a little snare drum with two waving hands (Handpad is played with hands)
   function mascot() {
     const ink = '#15122b';
     return '<svg viewBox="0 0 80 100" aria-hidden="true">' +
@@ -951,7 +951,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // ---------- real Backbeat scenery ----------
+  // ---------- real handrumApp scenery ----------
   const raw = {};
   let uid = 0;
   function rawSvg(ci) {
@@ -981,8 +981,8 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
   function mockA() {
     const c = col(0, 600, 175);
     const p = S0.map((s) => c.at(s[0], s[1]));
-    return '<div class="screen mA">' + chrome('backbeat.app/learn') + '<div class="view">' +
-      '<aside class="rail"><div class="logo"><i></i><span>Backbeat</span></div><nav>' +
+    return '<div class="screen mA">' + chrome('handrumapp/learn') + '<div class="view">' +
+      '<aside class="rail"><div class="logo"><i></i><span>handrumApp</span></div><nav>' +
       [['🗺️', 'Learn', 1], ['🥁', 'Jam'], ['🎯', 'Quests'], ['⚙️', 'Settings']].map(([i, t, on]) => '<a class="' + (on ? 'on' : '') + '"><b>' + i + '</b><span>' + t + '</span></a>').join('') +
       '</nav><div class="padpill"><i></i><span>Handpad · serial</span></div></aside>' +
       '<section class="col"><div class="scn">' + c.html +
@@ -1004,7 +1004,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
   function mockB() {
     const c = col(0, 620, 185);
     const p = S0.map((s) => c.at(s[0], s[1]));
-    return '<div class="screen mB">' + chrome('backbeat.app/learn') + '<div class="view">' +
+    return '<div class="screen mB">' + chrome('handrumapp/learn') + '<div class="view">' +
       '<div class="bgscene">' + svg(0, { viewBox: '0 150 390 520' }) + '</div><div class="shade"></div>' +
       '<div class="center"><div class="scn">' + c.html +
       '<span class="disc done" style="' + pos(p[0]) + '"><span class="ring3">★★★</span>1</span>' +
@@ -1027,8 +1027,8 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
     const c = col(0, 472, 235);
     const p = S0.map((s) => c.at(s[0], s[1]));
     const lesson = (cls, ic, t, sub, right, steps) => '<div class="lcard ' + cls + '"><span class="ic">' + ic + '</span><div><strong>' + t + '</strong><p>' + sub + '</p></div>' + right + (steps || '') + '</div>';
-    return '<div class="screen mC">' + chrome('backbeat.app/learn/garage') + '<div class="view">' +
-      '<header class="top"><div class="logo"><i></i>Backbeat</div><div class="tabs"><b class="on">Learn</b><b>Jam</b><b>Quests</b><b>Settings</b></div><div class="chips"><span>🟢 Handpad</span><span>🔥 4</span><span>Lv 2</span></div></header>' +
+    return '<div class="screen mC">' + chrome('handrumapp/learn/garage') + '<div class="view">' +
+      '<header class="top"><div class="logo"><i></i>handrumApp</div><div class="tabs"><b class="on">Learn</b><b>Jam</b><b>Quests</b><b>Settings</b></div><div class="chips"><span>🟢 Handpad</span><span>🔥 4</span><span>Lv 2</span></div></header>' +
       '<div class="body"><section class="map"><div class="places">' + MARKS.map((m, i) => '<i class="' + (i ? 'lock' : 'on') + '" style="--c:' + BIOMES[i].ac + '">' + m + '</i>').join('') + '</div>' +
       '<div class="window"><div class="scn">' + c.html +
       '<span class="mk done" style="' + pos(p[0]) + '">✓</span><span class="mk cur" style="' + pos(p[1]) + '">2</span><span class="mk lock" style="' + pos(p[2]) + '">3</span><span class="mk lock" style="' + pos(p[3]) + '">🏆</span>' +
@@ -1045,7 +1045,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
     const c = col(0, 520, 200);
     const p = S0.map((s) => c.at(s[0], s[1]));
     const pad = (cls, key, lbl, q) => '<span class="padk ' + cls + '" style="' + pos(q) + '"><b>' + key + '</b><small>' + lbl + '</small></span>';
-    return '<div class="screen mD">' + chrome('backbeat.app/learn') + '<div class="view"><div class="device">' +
+    return '<div class="screen mD">' + chrome('handrumapp/learn') + '<div class="view"><div class="device">' +
       '<div class="top lcd"><span>BANK A</span><span>THE GARAGE ▸ MEET THE KIT</span><span>★ 3/9 · 🔥 4 · PAD OK</span></div>' +
       '<div class="banks"><small>CHAPTERS</small>' + 'ABCDEFGH'.split('').map((l, i) => '<span class="bank ' + (i ? 'lock' : 'on') + '">' + l + '</span>').join('') + '</div>' +
       '<div class="stage"><div class="scn">' + c.html + pad('done', 'A', 'KICK ★★★', p[0]) + pad('cur', 'S', 'SNARE', p[1]) + pad('lock', 'D', 'HI-HAT', p[2]) + pad('lock', '🏆', 'TROPHY', p[3]) + '</div></div>' +
@@ -1057,8 +1057,8 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
 
   function mockE() {
     const card = (cls, ic, t, sub, btn) => '<div class="sc ' + cls + '"><span class="ic">' + ic + '</span><strong>' + t + '</strong><p>' + sub + '</p>' + btn + '</div>';
-    return '<div class="screen mE">' + chrome('backbeat.app/tour') + '<div class="view">' +
-      '<header class="top"><div class="logo"><i></i>Backbeat</div><div class="tabs"><b class="on">Tour</b><b>Jam</b><b>Quests</b><b>Settings</b></div><div class="chips"><span>🟢 Handpad</span><span>🔥 4</span><span>Lv 2</span></div></header>' +
+    return '<div class="screen mE">' + chrome('handrumapp/tour') + '<div class="view">' +
+      '<header class="top"><div class="logo"><i></i>handrumApp</div><div class="tabs"><b class="on">Tour</b><b>Jam</b><b>Quests</b><b>Settings</b></div><div class="chips"><span>🟢 Handpad</span><span>🔥 4</span><span>Lv 2</span></div></header>' +
       '<div class="tickets">' + PLACES.map((pl, i) => '<div class="tk ' + (i ? 'lock' : 'on') + '" style="--c:' + BIOMES[i].ac + '"><small>STOP ' + (i + 1) + '</small><b>' + pl + '</b></div>').join('') + '</div>' +
       '<div class="pano"><div class="scn">' + svg(0, { viewBox: '0 40 390 150' }) + '</div><div class="ttl"><small>Stop 1 · The Garage</small><h3>Meet the kit</h3></div></div>' +
       '<div class="setlist">' +
@@ -1104,7 +1104,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
   const REFS = [
     { app: 'Duolingo', plat: 'Web', src: 'Mobbin', url: M('1d7f1c0e-8f25-4753-a2ef-289410ef5db8'), take: 'Learn page in three columns: nav on the left, the path in the middle, quests and streak in a right rail.' },
     { app: 'Duolingo', plat: 'Web', src: 'Mobbin', url: M('4299fd60-9a6a-4163-8d07-c7cc7b0f1840'), take: 'Daily quests as progress bars with a chest reward at the end of each.' },
-    { app: 'Duolingo Music', plat: 'iOS', src: 'Mobbin', url: M('cbf4f44e-0904-419a-b28a-638254bb1d77'), take: 'Unit header in the unit’s colour and the drop-down lesson card Backbeat already uses.' },
+    { app: 'Duolingo Music', plat: 'iOS', src: 'Mobbin', url: M('cbf4f44e-0904-419a-b28a-638254bb1d77'), take: 'Unit header in the unit’s colour and the drop-down lesson card handrumApp already uses.' },
     { app: 'Ahead', plat: 'iOS', src: 'Mobbin', url: M('1ae37391-2ea3-4ad8-89dc-e146f731fce7'), take: 'An illustrated landscape as the map, numbered nodes, a mascot speech bubble and a floating pill nav.' },
     { app: 'Duolingo ABC', plat: 'iOS', src: 'Mobbin', url: M('34c0517e-468b-4043-ba0e-9db1a22a4267'), take: 'Each level is a place in a side-scrolling world.' },
     { app: 'Alan', plat: 'iOS', src: 'Mobbin', url: M('28868f0b-4f06-434e-8960-5dcca5fb4ae0'), take: 'The current node is an illustrated card with an “Available now” tag and one big call to action.' },
@@ -1214,7 +1214,7 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
     if (document.activeElement !== notes) notes.value = picks.notes || '';
   }
   function asText() {
-    return 'Backbeat UI picks\n' + ROWS.map((r) => r.title + ': ' + label(r.key, picks[r.key])).join('\n') + (picks.notes ? '\nNotes: ' + picks.notes : '');
+    return 'handrumApp UI picks\n' + ROWS.map((r) => r.title + ': ' + label(r.key, picks[r.key])).join('\n') + (picks.notes ? '\nNotes: ' + picks.notes : '');
   }
   $('#copy').addEventListener('click', () => {
     const t = asText(), btn = $('#copy');
@@ -1227,8 +1227,8 @@ textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; bo
   const saveEl = $('#save');
   const status = (cls, msg) => { saveEl.className = 'save ' + cls; saveEl.querySelector('span').textContent = msg; };
   let db = null, writing = false, again = false;
-  const LS = 'backbeat-picks';
-  try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) Object.assign(picks, s); } catch (e) { /* no storage */ }
+  const LS = 'handrumApp-picks';
+  try { const s = JSON.parse(localStorage.getItem(LS) || localStorage.getItem('backbeat-picks') || 'null'); if (s) Object.assign(picks, s); } catch (e) { /* no storage */ }
   paint();
   function changed() {
     paint();

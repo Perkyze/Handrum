@@ -1,4 +1,4 @@
-/* Backbeat — the drums, the binds and every way to hit them.
+/* handrumApp — the drums, the binds and every way to hit them.
    A "bind" is what triggers a drum: a computer key and/or a MIDI note.
    Every input (Handpad over serial, any MIDI pad, the keyboard, a tap on screen) ends up in Input.emit(drumId). */
 (function () {

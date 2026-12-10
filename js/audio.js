@@ -1,4 +1,4 @@
-/* Backbeat — the Handpad kit (recorded samples in sounds/, same files as the Handpad web app), a metronome click,
+/* handrumApp — the Handpad kit (recorded samples in sounds/, same files as the Handpad web app), a metronome click,
    and a scheduler that plays patterns on the audio clock. Until a sample has loaded, its synthesised voice plays. */
 (function () {
   'use strict';

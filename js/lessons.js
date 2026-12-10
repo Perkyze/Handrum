@@ -1,4 +1,4 @@
-/* Backbeat — lessons and chapters.
+/* handrumApp — lessons and chapters.
    A lesson is one or two cards to read, look at, listen to and try, then three steps, each a different job:
      find  — hit the drums shown, in order, no timer
      ear   — hear a drum, hit the one you heard

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Backbeat: the Handpad look. Loaded last, on top of styles.css and drums.css.
+   handrumApp: the Handpad look. Loaded last, on top of styles.css and drums.css.
    The app is built like the board: a dark charcoal desk, flat blocks and buttons drawn with a thin border (no
    raised edges), rounded corners with one corner cut (like the pads), the black board with orange pads for the
    left hand and blue for the right. No glass, no glow, no violet. Remove this file's <link> to get the old look back.
@@ -212,7 +212,7 @@ kbd.bind, .keyprev kbd { box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .22); }
 @media (max-width: 600px) { .chips .langsw, .chips .inchip small { display: none; } .chips { gap: 5px; } .chips .chip { padding-left: 8px; padding-right: 8px; } }
 
 /* =====================================================================
-   PC layout. Backbeat runs on a computer: the screens use the window's width instead of a phone-sized column.
+   PC layout. handrumApp runs on a computer: the screens use the window's width instead of a phone-sized column.
    ===================================================================== */
 #app { max-width: 920px; padding: 24px 32px 56px; }
 #app.wide { max-width: 1320px; }

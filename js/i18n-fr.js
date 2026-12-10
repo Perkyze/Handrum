@@ -1,4 +1,4 @@
-/* Backbeat — the French text. Keys are the English text exactly as the app writes it (lesson cards keep their
+/* handrumApp — the French text. Keys are the English text exactly as the app writes it (lesson cards keep their
    <b> tags and {drum} keys). Patterns at the end cover text with numbers or names in it. Drummers' words: grosse
    caisse (kick), caisse claire (snare), hi-hat, ride, toms, tom basse (floor tom), fill. "Tu" throughout. */
 (function () {

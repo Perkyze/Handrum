@@ -1,4 +1,4 @@
-/* Backbeat — screens and game flow. Three tabs: Learn (the trail), Jam (free play) and Settings (binds, pad). */
+/* handrumApp — screens and game flow. Three tabs: Learn (the trail), Jam (free play) and Settings (binds, pad). */
 (function () {
   'use strict';
   const { h, clamp, reduced } = window.Dom;
@@ -1186,7 +1186,7 @@
   // index.html#play opens Quick play directly (skips onboarding), handy for demos
   if (/^#(play|quick)$/i.test(location.hash)) { S.update((s) => { s.onboarded = true; }); quick(); }
   else if (S.load().onboarded) lessons(); else onboarding();
-  // handy while developing: Backbeat.lesson('rock') or Backbeat.ex('rock', 3) from the console
-  window.Backbeat = { lesson: (id) => lesson(L.byId(id), 0), ex: (id, i) => exercise(L.byId(id), i || 0, []), results: (id, acc) => results(L.byId(id), L.byId(id).ex.map(() => acc || 80)),
+  // handy while developing: handrumApp.lesson('rock') or handrumApp.ex('rock', 3) from the console
+  window.handrumApp = { lesson: (id) => lesson(L.byId(id), 0), ex: (id, i) => exercise(L.byId(id), i || 0, []), results: (id, acc) => results(L.byId(id), L.byId(id).ex.map(() => acc || 80)),
     practice: (id, slow) => practiceGroove(L.byId(id), lessons, slow), lessons, settings, jam, quick };
 })();
