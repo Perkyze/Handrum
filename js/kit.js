@@ -20,19 +20,21 @@
 
   // The Handpad's eight pads. Notes follow General MIDI (channel 10), like the Handpad firmware.
   // ch: the one-letter code used in lesson patterns. pad: the button's number on the Handpad, read like the board:
-  // the top row left to right (toms 1 2 3, cymbals 4 5 6), then snare 7 and kick 8, same as the firmware.
+  // the top row left to right (tom 1, tom 2, snare, then the cymbals 4 5 6), then floor tom 7 and kick 8, same as the
+  // firmware. The snare sits in the top row and the floor tom on the big bottom-left pad (they used to be the other way).
   // Listed in keyboard order, left hand to right hand: 2 3 4 V | N 8 9 0.
   // That's the lane order in the game: top to bottom when the highway runs sideways, left to right when it runs down.
   // hand and finger: what plays it, on the board and on the keyboard alike. Each hand rests with its ring, middle and
-  // index fingers on its three top pads (number row 2 3 4 / 8 9 0) and its thumb on the big pad below (V / N).
+  // index fingers on its three top pads (number row 2 3 4 / 8 9 0) and its thumb on the big pad below (V / N):
+  // the left index plays the snare, the left thumb the floor tom.
   // The pinkies stay free. Mirror images: the left ring finger plays tom 1, the right ring finger the ride.
   // Colours follow the hands, like the board: everything the left hand plays is orange, the right hand blue.
   const L_C = '#ff9f43', L_D = '#c66e17', R_C = '#4cc9f0', R_D = '#2489b0';
   const DRUMS = [
     { id: 'tom1', finger: 'ring', ch: 't', pad: 1, hand: 'L', name: 'Tom 1', note: 48, color: L_C, dark: L_D },
     { id: 'tom2', finger: 'middle', ch: 'm', pad: 2, hand: 'L', name: 'Tom 2', note: 45, color: L_C, dark: L_D },
-    { id: 'floor', finger: 'index', ch: 'f', pad: 3, hand: 'L', name: 'Floor tom', short: 'Floor', note: 43, color: L_C, dark: L_D },
-    { id: 'snare', finger: 'thumb', ch: 's', pad: 7, hand: 'L', name: 'Snare', note: 38, color: L_C, dark: L_D },
+    { id: 'snare', finger: 'index', ch: 's', pad: 3, hand: 'L', name: 'Snare', note: 38, color: L_C, dark: L_D },
+    { id: 'floor', finger: 'thumb', ch: 'f', pad: 7, hand: 'L', name: 'Floor tom', short: 'Floor', note: 43, color: L_C, dark: L_D },
     { id: 'kick', finger: 'thumb', ch: 'k', pad: 8, hand: 'R', name: 'Kick', note: 36, color: R_C, dark: R_D },
     { id: 'open', finger: 'index', ch: 'o', pad: 4, hand: 'R', name: 'Open hi-hat', short: 'Open hat', note: 46, color: R_C, dark: R_D, cym: true },
     { id: 'hat', finger: 'middle', ch: 'h', pad: 5, hand: 'R', name: 'Closed hi-hat', short: 'Hi-hat', note: 42, color: R_C, dark: R_D, cym: true },
@@ -45,9 +47,9 @@
   const byCh = (c) => DRUMS.find((d) => d.ch === c);
   const byPad = () => DRUMS.slice().sort((a, b) => a.pad - b.pad);
 
-  // The keyboard mirrors the pad: 2 3 4 for the toms (top left), 8 9 0 for the cymbals (top right),
-  // V and N for snare and kick (the two big pads at the bottom).
-  const KEYS = { tom1: '2', tom2: '3', floor: '4', snare: 'v', kick: 'n', open: '8', hat: '9', ride: '0' };
+  // The keyboard mirrors the pad: 2 3 4 for tom 1, tom 2 and the snare (top left), 8 9 0 for the cymbals (top right),
+  // V and N for floor tom and kick (the two big pads at the bottom).
+  const KEYS = { tom1: '2', tom2: '3', snare: '4', floor: 'v', kick: 'n', open: '8', hat: '9', ride: '0' };
   const HANDPAD = Object.fromEntries(DRUMS.map((d) => [d.id, { key: KEYS[d.id], note: d.note }]));
 
   // Bind sets: the pad's own map (keys follow the pad's layout, General MIDI notes on channel 10) or the player's

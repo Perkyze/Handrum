@@ -140,6 +140,15 @@
   // the on-screen kit: tap a drum to play it
   function kitEl(on) {
     const el = h('div', { class: 'kit', html: R.kit(on) });
+    // a name longer than its pad (French "Caisse claire" on the narrow snare) is squeezed to fit, once it is translated
+    // and drawn: each label carries its pad's inner width in data-w
+    const fit = () => el.querySelectorAll('text[data-w]').forEach((t) => {
+      t.removeAttribute('textLength');
+      const max = +t.dataset.w;
+      if (t.getComputedTextLength && t.getComputedTextLength() > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+    });
+    requestAnimationFrame(() => requestAnimationFrame(fit));
+    if (document.fonts) document.fonts.ready.then(fit);
     el.addEventListener('pointerdown', (e) => {
       const p = e.target.closest('.pad');
       if (!p) return;

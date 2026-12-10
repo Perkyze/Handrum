@@ -153,9 +153,9 @@
     'Headline show': 'Le grand show', 'Festival Stage': 'Scène du festival',
 
     // ---------- lessons ----------
-    'Kick & snare': 'Grosse caisse et caisse claire', 'The two big pads: boom and bap': 'Les deux gros pads : boum et pap', 'The two big pads': 'Les deux gros pads',
-    'The bottom pads are the <b>snare</b> ({snare}) and the <b>kick</b> ({kick}). The kick is the low <b>boom</b> you feel in your chest; the snare is the sharp <b>bap</b>. Try them on the pad below.':
-      'Les pads du bas sont la <b>caisse claire</b> ({snare}) et la <b>grosse caisse</b> ({kick}). La grosse caisse, c’est le <b>boum</b> grave que tu sens dans ta poitrine; la caisse claire, c’est le <b>pap</b> sec. Essaie-les sur le pad ci-dessous.',
+    'Kick & snare': 'Grosse caisse et caisse claire', 'Boom and bap: two hands, two pads': 'Boum et pap : deux mains, deux pads', 'Boom and bap': 'Boum et pap',
+    'The <b>kick</b> ({kick}) is the big pad at the bottom right, under your right thumb: the low <b>boom</b> you feel in your chest. The <b>snare</b> ({snare}) is the tall pad in the top row, under your left index: the sharp <b>bap</b>. Try them on the pad below.':
+      'La <b>grosse caisse</b> ({kick}) est le gros pad en bas à droite, sous ton pouce droit : le <b>boum</b> grave que tu sens dans ta poitrine. La <b>caisse claire</b> ({snare}) est le grand pad de la rangée du haut, sous ton index gauche : le <b>pap</b> sec. Essaie-les sur le pad ci-dessous.',
     'Hear boom, bap': 'Écouter boum, pap', 'They take turns': 'Chacun son tour',
     'Kick on beats <b>1 and 3</b>, snare on <b>2 and 4</b>. It’s in almost every pop and rock song. Timed steps start with <b>four clicks</b>: count 1, 2, 3, 4, then come in on the next 1.':
       'Grosse caisse sur les temps <b>1 et 3</b>, caisse claire sur <b>2 et 4</b>. C’est dans presque toutes les chansons pop et rock. Les étapes chronométrées commencent par <b>quatre clics</b> : compte 1, 2, 3, 4, puis entre sur le 1 suivant.',
@@ -168,8 +168,8 @@
       'Coupe chaque temps en deux et compte <b>1 et 2 et 3 et 4 et</b>. Ce sont des <b>croches</b>. La vitesse ne compte pas encore : <b>l’espacement régulier</b>, oui.',
     'Hi-hat on every beat': 'Hi-hat sur chaque temps', 'Twice per beat: 1 & 2 &': 'Deux fois par temps : 1 et 2 et', 'Hi-hat + snare on 2 and 4': 'Hi-hat + caisse claire sur 2 et 4',
     'Your first beat': 'Ton premier beat', 'Hi-hat, snare and kick: the rock beat': 'Hi-hat, caisse claire et grosse caisse : le beat rock', 'Put it together': 'Tout ensemble',
-    'Hi-hat eighths, snare on 2 and 4, kick on 1 and 3: the <b>rock beat</b>, in thousands of songs. On the Handpad, one hand ticks the hi-hat ({hat}) and the other rocks between kick ({kick}) and snare ({snare}).':
-      'Hi-hat en croches, caisse claire sur 2 et 4, grosse caisse sur 1 et 3 : le <b>beat rock</b>, dans des milliers de chansons. Sur le Handpad, une main tape le hi-hat ({hat}) et l’autre alterne entre la grosse caisse ({kick}) et la caisse claire ({snare}).',
+    'Hi-hat eighths, snare on 2 and 4, kick on 1 and 3: the <b>rock beat</b>, in thousands of songs. On the Handpad, your right hand ticks the hi-hat ({hat}) with its middle finger and plays the kick ({kick}) with its thumb; your left index adds the snare ({snare}).':
+      'Hi-hat en croches, caisse claire sur 2 et 4, grosse caisse sur 1 et 3 : le <b>beat rock</b>, dans des milliers de chansons. Sur le Handpad, ta main droite tape le hi-hat ({hat}) avec le majeur et la grosse caisse ({kick}) avec le pouce; ton index gauche ajoute la caisse claire ({snare}).',
     'Layer 1: hi-hat + kick': 'Couche 1 : hi-hat + grosse caisse', 'All three, slow': 'Les trois, lentement', 'Echo: listen, then copy': 'Écho : écoute, puis copie',
     'The rock beat': 'Le beat rock', 'Move the kick': 'Déplace la grosse caisse', 'Same beat, new kick spots': 'Même beat, la grosse caisse ailleurs',
     'Grooves repeat, details change': 'Le groove se répète, les détails changent',
@@ -214,8 +214,8 @@
       'Place la caisse claire <b>seulement sur le temps 3</b> et le même tempo paraît soudain énorme. Mets-le sur la ride et ça sonne comme un stade.',
     'Half-time on the hi-hat': 'Half-time au hi-hat', 'Now on the ride': 'Maintenant à la ride', 'Normal, then half-time': 'Normal, puis half-time',
     'Meet the toms': 'Découvre les toms', 'Three singing drums, high to low': 'Trois tambours qui chantent, de l’aigu au grave', 'Three toms': 'Trois toms',
-    'Top left are the toms: <b>tom 1</b> ({tom1}) is the highest, <b>tom 2</b> ({tom2}) a bit lower, and the <b>floor tom</b> ({floor}) is deep and round. Toms are what make fills roll.':
-      'En haut à gauche, ce sont les toms : le <b>tom 1</b> ({tom1}) est le plus aigu, le <b>tom 2</b> ({tom2}) un peu plus grave, et le <b>tom basse</b> ({floor}) est profond et rond. Ce sont les toms qui font rouler les fills.',
+    '<b>Tom 1</b> ({tom1}) and <b>tom 2</b> ({tom2}) sit top left: tom 1 is the highest, tom 2 a bit lower. The <b>floor tom</b> ({floor}) is the big pad at the bottom left, under your left thumb, deep and round. Toms are what make fills roll.':
+      'Le <b>tom 1</b> ({tom1}) et le <b>tom 2</b> ({tom2}) sont en haut à gauche : le tom 1 est le plus aigu, le tom 2 un peu plus grave. Le <b>tom basse</b> ({floor}) est le gros pad en bas à gauche, sous ton pouce gauche, profond et rond. Ce sont les toms qui font rouler les fills.',
     'Hear the toms': 'Écouter les toms', 'High to low': 'De l’aigu au grave', 'Which tom?': 'Quel tom?', 'Down the toms': 'On descend les toms',
     'Your first fill': 'Ton premier fill', 'Snare, tom 1, tom 2, floor: around the kit': 'Caisse claire, tom 1, tom 2, tom basse : le tour de la batterie', 'What’s a fill?': 'C’est quoi, un fill?',
     'A <b>fill</b> is a short break from the groove at the end of a section. This one moves one drum per beat, high to low: snare, tom 1, tom 2, floor tom. It tells everyone something new is coming.':

@@ -25,7 +25,7 @@ Fallback for boards **without** native USB (classic ESP32 DevKit with a CP2102/C
 
 ### The Handpad kit
 
-Eight pads: three toms top left, three cymbals top right (the middle one of each trio sits a little higher), and two bigger pads at the bottom for snare and kick. Both apps draw the pads in that layout, and the computer keys mirror it.
+Eight pads: tom 1, tom 2 and the snare top left, three cymbals top right (the middle one of each trio sits a little higher), and two bigger pads at the bottom for floor tom and kick. Both apps draw the pads in that layout, and the computer keys mirror it.
 
 ```
   (1)  [2]  [3]           [4]  [5]  (6)
@@ -38,11 +38,11 @@ Default note map (General MIDI drums, matches what DAWs expect):
 |---|---|---|---|
 | 1 | Tom 1 | 48 | 2 |
 | 2 | Tom 2 | 45 | 3 |
-| 3 | Floor tom | 43 | 4 |
+| 3 | Snare | 38 | 4 |
 | 4 | Open hi-hat | 46 | 8 |
 | 5 | Closed hi-hat | 42 | 9 |
 | 6 | Ride | 51 | 0 |
-| 7 | Snare | 38 | V |
+| 7 | Floor tom | 43 | V |
 | 8 | Kick | 36 | N |
 
 The keys also work by position on other keyboard layouts (the key under "2" plays tom 1 on AZERTY too). Every pad has a **Learn** button, so whatever note the hardware sends can be assigned without reflashing.

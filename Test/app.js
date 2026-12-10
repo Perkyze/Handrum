@@ -4,15 +4,15 @@
 // The Handpad's eight pads, numbered like the physical pad. Notes follow the
 // General MIDI drum map, so the hardware, this app and any DAW agree by
 // default. Users can remap with "Learn".
-// The keys mirror the pad: 2 3 4 = toms (top left), 8 9 0 = cymbals (top
-// right), V N = snare and kick (the two big pads at the bottom).
+// The keys mirror the pad: 2 3 4 = tom 1, tom 2, snare (top left), 8 9 0 =
+// cymbals (top right), V N = floor tom and kick (the two big pads at the bottom).
 // at: x, y, width, height on the pad's 860 × 396 outline (same as Backbeat).
 // ---------------------------------------------------------------------------
 const PADS = [
   { id: 'tom1',  num: 1, name: 'Tom 1',      note: 48, key: '2', hue: 255, at: [24, 44, 106, 78] },
   { id: 'tom2',  num: 2, name: 'Tom 2',      note: 45, key: '3', hue: 320, at: [144, 24, 106, 78] },
-  { id: 'floor', num: 3, name: 'Floor Tom',  note: 43, key: '4', hue: 30,  at: [273, 53, 106, 78] },
-  { id: 'snare', num: 4, name: 'Snare',      note: 38, key: 'v', hue: 48,  at: [257, 256, 138, 110] },
+  { id: 'snare', num: 3, name: 'Snare',      note: 38, key: '4', hue: 48,  at: [273, 53, 106, 78] },
+  { id: 'floor', num: 4, name: 'Floor Tom',  note: 43, key: 'v', hue: 30,  at: [257, 256, 138, 110] },
   { id: 'kick',  num: 5, name: 'Kick',       note: 36, key: 'n', hue: 0,   at: [465, 256, 138, 110] },
   { id: 'open',  num: 6, name: 'Open Hat',   note: 46, key: '8', hue: 155, at: [481, 53, 106, 78], choke: 'hat' },
   { id: 'hat',   num: 7, name: 'Closed Hat', note: 42, key: '9', hue: 195, at: [610, 24, 106, 78], choke: 'hat' },

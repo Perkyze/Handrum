@@ -58,9 +58,9 @@
 
   const LESSONS = [
     // ---------- 1 · Meet the Handpad ----------
-    { id: 'kicksnare', icon: '🦶', title: 'Kick & snare', blurb: 'The two big pads: boom and bap',
+    { id: 'kicksnare', icon: '🦶', title: 'Kick & snare', blurb: 'Boom and bap: two hands, two pads',
       cards: [
-        { h: 'The two big pads', p: 'The bottom pads are the <b>snare</b> ({snare}) and the <b>kick</b> ({kick}). The kick is the low <b>boom</b> you feel in your chest; the snare is the sharp <b>bap</b>. Try them on the pad below.', v: kit(['snare', 'kick']), a: { pat: { k: 'x... .... x... ....', s: '.... x... .... x...' }, bpm: 80, loops: 1 }, al: 'Hear boom, bap' },
+        { h: 'Boom and bap', p: 'The <b>kick</b> ({kick}) is the big pad at the bottom right, under your right thumb: the low <b>boom</b> you feel in your chest. The <b>snare</b> ({snare}) is the tall pad in the top row, under your left index: the sharp <b>bap</b>. Try them on the pad below.', v: kit(['snare', 'kick']), a: { pat: { k: 'x... .... x... ....', s: '.... x... .... x...' }, bpm: 80, loops: 1 }, al: 'Hear boom, bap' },
         { h: 'They take turns', p: 'Kick on beats <b>1 and 3</b>, snare on <b>2 and 4</b>. It’s in almost every pop and rock song. Timed steps start with <b>four clicks</b>: count 1, 2, 3, 4, then come in on the next 1.', v: grid({ s: ON24, k: ON13 }), a: { pat: { s: ON24, k: ON13 }, bpm: 80, loops: 2 } },
       ],
       ex: [
@@ -80,7 +80,7 @@
       ] },
     { id: 'rock', icon: '🎸', title: 'Your first beat', blurb: 'Hi-hat, snare and kick: the rock beat',
       cards: [
-        { h: 'Put it together', p: 'Hi-hat eighths, snare on 2 and 4, kick on 1 and 3: the <b>rock beat</b>, in thousands of songs. On the Handpad, one hand ticks the hi-hat ({hat}) and the other rocks between kick ({kick}) and snare ({snare}).', v: grid(ROCK), a: { pat: ROCK, bpm: 85, loops: 2 } },
+        { h: 'Put it together', p: 'Hi-hat eighths, snare on 2 and 4, kick on 1 and 3: the <b>rock beat</b>, in thousands of songs. On the Handpad, your right hand ticks the hi-hat ({hat}) with its middle finger and plays the kick ({kick}) with its thumb; your left index adds the snare ({snare}).', v: grid(ROCK), a: { pat: ROCK, bpm: 85, loops: 2 } },
       ],
       ex: [
         play('Layer 1: hi-hat + kick', { h: E8, k: ON13 }, 65),
@@ -152,7 +152,7 @@
     // ---------- 4 · Toms & fills ----------
     { id: 'toms', icon: '🪘', title: 'Meet the toms', blurb: 'Three singing drums, high to low',
       cards: [
-        { h: 'Three toms', p: 'Top left are the toms: <b>tom 1</b> ({tom1}) is the highest, <b>tom 2</b> ({tom2}) a bit lower, and the <b>floor tom</b> ({floor}) is deep and round. Toms are what make fills roll.', v: kit(['tom1', 'tom2', 'floor']), a: { pat: { t: 'x... .... .... ....', m: '.... x... .... ....', f: '.... .... x... ....' }, bpm: 90, loops: 1 }, al: 'Hear the toms' },
+        { h: 'Three toms', p: '<b>Tom 1</b> ({tom1}) and <b>tom 2</b> ({tom2}) sit top left: tom 1 is the highest, tom 2 a bit lower. The <b>floor tom</b> ({floor}) is the big pad at the bottom left, under your left thumb, deep and round. Toms are what make fills roll.', v: kit(['tom1', 'tom2', 'floor']), a: { pat: { t: 'x... .... .... ....', m: '.... x... .... ....', f: '.... .... x... ....' }, bpm: 90, loops: 1 }, al: 'Hear the toms' },
       ],
       ex: [
         find('High to low', ['tom1', 'tom2', 'floor', 'tom1', 'tom2', 'floor']),

@@ -83,22 +83,23 @@ Every input ends up in the same place, so they all play the game:
 - **Computer keyboard**, or **tapping the pad** on screen.
 
 The on-screen pad is the Handpad's real board, drawn from its printed top plate: round tom 1 and ride, square tom 2 and
-closed hat, tall floor tom and open hat, two big snare and kick pads with a corner cut. Everything the left hand plays
+closed hat, tall snare and open hat, two big floor tom and kick pads with a corner cut (the snare and floor tom swapped
+places on the board). Everything the left hand plays
 is orange, the right hand blue (pads, notes on the highway, the drum grid).
 
-One finger per pad, mirrored: ring, middle and index fingers on the three top pads of their side, thumbs on snare
-(left) and kick (right), pinkies free. Every highway lane shows a small hand with the finger that plays it in colour,
+One finger per pad, mirrored: ring, middle and index fingers on the three top pads of their side, thumbs on floor
+tom (left) and kick (right), pinkies free: the left index plays the snare. Every highway lane shows a small hand with the finger that plays it in colour,
 and while a beat plays the pad for the next note glows on the board. The keyboard uses the same fingers. The keys mirror the board too:
 
 | # | Pad | Key | Note |
 |---|---|---|---|
 | 1 | Tom 1 | 2 | 48 |
 | 2 | Tom 2 | 3 | 45 |
-| 3 | Floor tom | 4 | 43 |
+| 3 | Snare | 4 | 38 |
 | 4 | Open hi-hat | 8 | 46 |
 | 5 | Closed hi-hat | 9 | 42 |
 | 6 | Ride | 0 | 51 |
-| 7 | Snare | V | 38 |
+| 7 | Floor tom | V | 43 |
 | 8 | Kick | N | 36 |
 
 Keys are matched by what they type, then by where they are, so the same physical keys work on AZERTY and

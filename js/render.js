@@ -4,17 +4,17 @@
   'use strict';
   const K = window.Kit;
   // The Handpad's real buttons, traced from the printed top plate (viewBox 860 × 500). Top row, left to right: a round
-  // tom 1, a square tom 2, a tall floor tom cut at its bottom-left corner, then the mirror image for the cymbals (open hat
-  // cut bottom-right, square closed hat, round ride). Snare and kick are the two big pads at the bottom, each with its
+  // tom 1, a square tom 2, a tall snare cut at its bottom-left corner, then the mirror image for the cymbals (open hat
+  // cut bottom-right, square closed hat, round ride). Floor tom and kick are the two big pads at the bottom, each with its
   // outer top corner cut. Shape: x, y, width, height, plus 'round' or the corner that is cut and how far (dx, dy).
   const PADS = {
     tom1: { x: 34, y: 61, w: 122, h: 122, round: true },
     tom2: { x: 168, y: 40, w: 128, h: 123 },
-    floor: { x: 319, y: 70, w: 99, h: 139, cut: 'bl', dx: 26, dy: 53 },
+    snare: { x: 319, y: 70, w: 99, h: 139, cut: 'bl', dx: 26, dy: 53 },
     open: { x: 442, y: 70, w: 99, h: 139, cut: 'br', dx: 26, dy: 53 },
     hat: { x: 564, y: 40, w: 128, h: 123 },
     ride: { x: 704, y: 61, w: 122, h: 122, round: true },
-    snare: { x: 210, y: 260, w: 184, h: 207, cut: 'tl', dx: 106, dy: 82, big: true },
+    floor: { x: 210, y: 260, w: 184, h: 207, cut: 'tl', dx: 106, dy: 82, big: true },
     kick: { x: 466, y: 260, w: 184, h: 207, cut: 'tr', dx: 106, dy: 82, big: true },
   };
   const n1 = (v) => Math.round(v * 10) / 10;
@@ -112,7 +112,7 @@
         '<path d="' + padPath(P, -7) + '" fill="#fff" opacity=".26"/>' +
         (d.cym ? '<circle cx="' + n1(mark[0]) + '" cy="' + n1(mark[1]) + '" r="8" fill="none" stroke="rgba(21,18,43,.35)" stroke-width="2.5"/><circle cx="' + n1(mark[0]) + '" cy="' + n1(mark[1]) + '" r="2.6" fill="rgba(21,18,43,.4)"/>' : '') +
         // no key letter or number on the pad, just its shape and the drum's name in the middle
-        '<text class="n" x="' + n1(cx) + '" y="' + n1(cy + 6) + '" text-anchor="middle">' + esc(d.short || d.name) + '</text></g></g>';
+        '<text class="n" x="' + n1(cx) + '" y="' + n1(cy + 6) + '" text-anchor="middle" data-w="' + (big ? w - 56 : w - 16) + '">' + esc(d.short || d.name) + '</text></g></g>';
     });
     return s + '</svg>';
   }

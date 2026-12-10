@@ -41,20 +41,20 @@ struct Button {
 // Button number -> General MIDI note -> computer key in the apps. Numbers follow
 // the pad's layout, seen from the top:
 //
-//      (1)  [2]  [3]  [4]  [5]  (6)      1 tom 1   2 tom 2   3 floor tom
+//      (1)  [2]  [3]  [4]  [5]  (6)      1 tom 1   2 tom 2   3 snare
 //                                        4 open hat  5 closed hat  6 ride
-//              [  7  ]  [  8  ]          7 snare   8 kick
+//              [  7  ]  [  8  ]          7 floor tom   8 kick
 //
 // GPIO 32 to 13 sit in a row on the DevKitC's left header (skip 12), with a GND
 // pin between 12 and 13. GPIO 23 is on the right header, next to GND.
 Button buttons[] = {
   { 32, 48 },  // button 1  tom 1          key 2
   { 33, 45 },  // button 2  tom 2          key 3
-  { 25, 43 },  // button 3  floor tom      key 4
+  { 25, 38 },  // button 3  snare          key 4
   { 26, 46 },  // button 4  open hi-hat    key 8
   { 27, 42 },  // button 5  closed hi-hat  key 9
   { 14, 51 },  // button 6  ride           key 0
-  { 13, 38 },  // button 7  snare          key V
+  { 13, 43 },  // button 7  floor tom      key V
   { 23, 36 },  // button 8  kick           key N
 };
 const uint8_t NUM_BUTTONS = sizeof(buttons) / sizeof(buttons[0]);

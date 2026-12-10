@@ -7,9 +7,9 @@
   presses the matching computer key while the pad is held, so the Handpad works
   in any program, like a keyboard.
 
-    note 48 tom 1 -> 2     note 38 snare -> V     note 46 open hi-hat   -> 8
+    note 48 tom 1 -> 2     note 43 floor -> V     note 46 open hi-hat   -> 8
     note 45 tom 2 -> 3     note 36 kick  -> N     note 42 closed hi-hat -> 9
-    note 43 floor -> 4                            note 51 ride          -> 0
+    note 38 snare -> 4                            note 51 ride          -> 0
 
   Run (finds the ESP32's COM port by itself when only one is plugged in):
     powershell -ExecutionPolicy Bypass -File tools\serial-keys.ps1
@@ -30,8 +30,8 @@ param(
 $keyForNote = @{
   48 = @{ Name = '2'; Scan = 0x03 }  # pad 1 tom 1
   45 = @{ Name = '3'; Scan = 0x04 }  # pad 2 tom 2
-  43 = @{ Name = '4'; Scan = 0x05 }  # pad 3 floor tom
-  38 = @{ Name = 'V'; Scan = 0x2F }  # pad 4 snare
+  38 = @{ Name = '4'; Scan = 0x05 }  # snare (top row, third pad)
+  43 = @{ Name = 'V'; Scan = 0x2F }  # floor tom (big pad, bottom left)
   36 = @{ Name = 'N'; Scan = 0x31 }  # pad 5 kick
   46 = @{ Name = '8'; Scan = 0x09 }  # pad 6 open hi-hat
   42 = @{ Name = '9'; Scan = 0x0A }  # pad 7 closed hi-hat

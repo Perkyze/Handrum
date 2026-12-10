@@ -31,16 +31,16 @@
 //    1 GP0  (unused)              8 GND
 //    2 GP1  (unused)              9 GP6  button 5  closed hi-hat
 //    3 GND                       10 GP7  button 6  ride
-//    4 GP2  button 1  tom 1      11 GP8  button 7  snare
+//    4 GP2  button 1  tom 1      11 GP8  button 7  floor tom
 //    5 GP3  button 2  tom 2      12 GP9  button 8  kick
-//    6 GP4  button 3  floor tom  13 GND
+//    6 GP4  button 3  snare      13 GND
 //    7 GP5  button 4  open hi-hat
 //
 // Button numbers follow the pad's layout, seen from the top:
 //
-//      (1)  [2]  [3]  [4]  [5]  (6)      1 tom 1   2 tom 2   3 floor tom
+//      (1)  [2]  [3]  [4]  [5]  (6)      1 tom 1   2 tom 2   3 snare
 //                                        4 open hat  5 closed hat  6 ride
-//              [  7  ]  [  8  ]          7 snare   8 kick
+//              [  7  ]  [  8  ]          7 floor tom   8 kick
 //
 // All 8 switches can share one GND wire: run pin 3 (or 8, or 13) to the
 // breadboard's blue rail and connect every switch's D leg to that rail.
@@ -64,11 +64,11 @@ struct Button {
 Button buttons[] = {
   { 2, '2' },  // button 1  tom 1          (top row, far left, round)
   { 3, '3' },  // button 2  tom 2
-  { 4, '4' },  // button 3  floor tom
+  { 4, '4' },  // button 3  snare
   { 5, '8' },  // button 4  open hi-hat
   { 6, '9' },  // button 5  closed hi-hat
   { 7, '0' },  // button 6  ride           (top row, far right, round)
-  { 8, 'v' },  // button 7  snare          (big pad, left)
+  { 8, 'v' },  // button 7  floor tom      (big pad, left)
   { 9, 'n' },  // button 8  kick           (big pad, right)
 };
 const uint8_t NUM_BUTTONS = sizeof(buttons) / sizeof(buttons[0]);
