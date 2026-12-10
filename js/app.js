@@ -117,7 +117,7 @@
   }).observe(document.body, { childList: true, subtree: true });
 
   // ---------- small pieces ----------
-  // the logo is the board itself: the grey plate with its orange and blue buttons
+  // the logo is the board itself: the black board with its orange and blue buttons
   const logo = () => h('span', { class: 'logo board', 'aria-hidden': 'true', html: R.padGlyph('all') });
   const speaker = () => h('span', { class: 'ico', 'aria-hidden': 'true', html:
     '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' });

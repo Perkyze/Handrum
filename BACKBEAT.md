@@ -58,9 +58,10 @@ lights those pads) they don't navigate, and the tiny boards dim. On the keyboard
 
 ## Look
 
-`css/handpad.css` (loaded last) gives the app the board's look: a charcoal desk, solid blocks with a hard edge you
-press down onto, one cut corner like the pads, the grey plate, orange for the left hand and blue for the right, the
-Archivo typeface, no glass and no violet. Remove its <link> in index.html to get the old look back.
+`css/handpad.css` (loaded last) gives the app the board's look: a charcoal desk, flat blocks and buttons drawn with
+a thin border (no raised edges; a click presses a button in place), one outlined cut corner like the pads, the black
+board with its pads in colour (on-screen pad and logo), orange for the left hand and blue for the right, the Archivo
+typeface, no glass and no violet. The mini pads on buttons keep only the pad to hit lit, so the hint stays clear. Remove its <link> in index.html to get the old look back.
 
 ## English and French
 
