@@ -1,7 +1,7 @@
 /* Backbeat — the three kinds of exercise.
    Each returns { el, start(), stop() } and calls hooks.done({ acc, ... }) when finished.
-   hooks.target(ids) tells the screen which kit pads to light up, hooks.next(ids) which drums come next (the board
-   lights the finger that plays each). Hits arrive through Kit.on(). */
+   hooks.target(ids) tells the screen which kit pads to light up, hooks.next(ids) which drums come next (their pads
+   glow on the board). Hits arrive through Kit.on(). */
 (function () {
   'use strict';
   const { h, clamp } = window.Dom;
@@ -222,14 +222,13 @@
     // horizontal: along = x (the future is to the right), across = y, drum names in a column on the left.
     // vertical: along = y (the future is up), across = x, drum names and keys in a strip under the hit line.
     let Wd = 0, Ht = 0, dpr = 1, G = null;
-    const TOP = 24, FOOT = 96, HAND_GAP = 14;
-    const FINGER = { thumb: 'Thumb', index: 'Index', middle: 'Middle', ring: 'Ring' };
+    const TOP = 24, FOOT = 84, HAND_GAP = 14;
     let LABEL = 64;
     // canvas text isn't on the page, so it is translated here
     const T = (str) => (window.I18n ? window.I18n.t(str) : str);
     function layout() {
       const n = lanes.length;
-      LABEL = window.I18n && window.I18n.lang === 'fr' ? 118 : 96;   // name and finger, then the hand; French names are longer
+      LABEL = window.I18n && window.I18n.lang === 'fr' ? 112 : 90;   // the name, then the hand; French names are longer
       if (viewOf() !== 'vertical') {
         const lh = Wd < 420 ? 38 : 44;
         Ht = TOP + n * lh + 8;
@@ -386,14 +385,12 @@
           const y = c[i];
           ctx.fillStyle = d.color; ctx.fillRect(0, y - sz / 2 + 4, 4, sz - 8);
           ctx.textAlign = 'left'; font('700', 12); ctx.fillStyle = '#f2f0eb';
-          ctx.fillText(T(d.short || d.name), 10, y - 3, LABEL - 40);
-          font('700', 9); ctx.fillStyle = d.color;
-          ctx.fillText(T(FINGER[d.finger]), 10, y + 11, LABEL - 40);
+          ctx.fillText(T(d.short || d.name), 10, y + 4, LABEL - 40);
           // the hand that plays it, with the finger lit, at the right of the label
           if (window.Render.drawHand) window.Render.drawHand(ctx, LABEL - 16, y, Math.min(sz - 6, 34), d);
         });
       } else {
-        // under each lane: the drum, then a little hand with the finger that plays it lit and that finger's name;
+        // under each lane: the drum, then a little hand with the finger that plays it lit;
         // under each hand's lanes, which hand
         ctx.fillRect(0, a1, Wd, Ht - a1);
         ctx.textAlign = 'center';
@@ -403,8 +400,6 @@
           font('700', sz < 50 ? 10 : 11); ctx.fillStyle = '#f2f0eb';
           ctx.fillText(T(d.short || d.name), x, a1 + 19, sz - 4);
           if (window.Render.drawHand) window.Render.drawHand(ctx, x, a1 + 44, 36, d);
-          font('700', 9); ctx.fillStyle = d.color;
-          ctx.fillText(T(FINGER[d.finger]), x, a1 + 75, sz - 4);
         });
         font('700', 10); ctx.fillStyle = '#9a9ca2';
         ['L', 'R'].forEach((hand) => {

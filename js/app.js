@@ -149,10 +149,8 @@
     el.target = (ids) => {
       const set = new Set(ids || []);
       el.querySelectorAll('.pad').forEach((p) => { p.classList.toggle('lit', set.has(p.dataset.id)); p.classList.toggle('dim', set.size > 0 && !set.has(p.dataset.id)); });
-      // one drum to find: show the finger for it too
-      el.next(set.size === 1 ? ids : []);
     };
-    // the drum(s) to play next: their pads glow and the finger that plays each lights up on the hands
+    // the drum(s) to play next: their pads glow
     let nextKey = '';
     el.next = (ids) => {
       const set = new Set(ids || []), key = [...set].sort().join();
@@ -160,7 +158,6 @@
       nextKey = key;
       el.classList.toggle('cueing', set.size > 0);
       el.querySelectorAll('.pad').forEach((p) => p.classList.toggle('next', set.has(p.dataset.id)));
-      el.querySelectorAll('.fg').forEach((f) => f.classList.toggle('on', set.has(f.dataset.id)));
     };
     return el;
   }

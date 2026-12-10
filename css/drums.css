@@ -429,22 +429,6 @@ body.cine .tr-jump, body.cine .upbar { opacity: 0; pointer-events: none; }
 .quick-skip { align-self: center; }
 @media (prefers-reduced-motion: reduce) { .qtile, .qtile:hover { transition: none; transform: none; } }
 
-/* the hands resting on the board: a faint silhouette, and the finger that plays the next note lit up over it */
-.hands { pointer-events: none; }
-.hand { opacity: .3; }
-.hand line { stroke-linecap: round; }
-.h-out line { stroke: #111214; }
-.h-out ellipse { fill: #111214; }
-.h-in line { stroke: #f4efe6; }
-.h-in ellipse { fill: #f4efe6; }
-.fg { opacity: 0; transition: opacity .12s; }
-.fg line { stroke-linecap: round; }
-.fg-out { stroke: #111214; }
-.fg-in { stroke: #fff; }
-.fg-tip { fill: none; stroke: #fff; stroke-width: 5; transform-box: fill-box; transform-origin: center; }
-.fg.on { opacity: 1; }
-.fg.on .fg-tip { animation: fgtip .9s ease-out infinite; }
-@keyframes fgtip { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+/* the drum(s) to play next glow on the board */
 .pad.next .glow { opacity: .55; animation: none; }
 .kit.cueing .pad.lit .glow { animation: none; opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .fg.on .fg-tip { animation: none; } }
