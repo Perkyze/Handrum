@@ -179,7 +179,7 @@
     const lv = S.levelInfo(st.xp);
     const streak = S.streak();
     return h('header', { class: 'top' },
-      h('div', { class: 'brand' }, logo(), h('span', null, 'Backbeat')),
+      h('div', { class: 'brand' }, logo(), h('span', null, 'Handrum')),
       h('div', { class: 'chips' },
         langSwitch(),
         inputChip(),
@@ -213,7 +213,7 @@
       lessons();
     };
     show(h('main', { class: 'onboard' },
-      h('div', { class: 'onboard-top' }, h('div', { class: 'brand big' }, logo(), h('span', null, 'Backbeat')), langSwitch()),
+      h('div', { class: 'onboard-top' }, h('div', { class: 'brand big' }, logo(), h('span', null, 'Handrum')), langSwitch()),
       h('h1', null, 'Learn drums a few minutes at a time.'),
       h('ul', { class: 'pitch' },
         h('li', null, h('b', null, 'Start from zero. '), 'Your first real beat by lesson 3.'),
@@ -451,8 +451,6 @@
     }
     setBanner(0);
     show(h('main', { class: 'lessons' }, topbar(),
-      h('div', { class: 'page-head' }, h('div', { class: 'learn-head' }, h('h1', null, 'Learn'),
-        h('p', { class: 'mute' }, 'Eight stops on the tour, three short lessons each. Finish a chapter to win its trophy.'))),
       h('div', { class: 'learn-grid' }, lrail, h('div', { class: 'trail-col' }, banner, h('div', { class: 'trail' }, secs)), rrail)), 'learn', true);
     // fixed elements live on <body>: the screen's entry animation would otherwise pin them to the screen
     if (upbar) document.body.appendChild(upbar);

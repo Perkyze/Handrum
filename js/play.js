@@ -76,6 +76,7 @@
     let st = null;            // running score
     const pops = [];          // floating judgement labels
     const flashes = {};       // lane -> time of last hit
+    const glows = {};         // lane -> { t, c }: the last judgement, a glow rising from the hit edge in its colour
 
     function build(preview) {
       notes = []; beats = [];
@@ -139,6 +140,7 @@
         const mult = 1 + Math.min(3, Math.floor(st.combo / 8));
         st.pts += (best.j === 'perfect' ? 100 : 50) * mult;
         pops.push({ text: best.j === 'perfect' ? 'Perfect!' : dt < 0 ? 'Early' : 'Late', lane: laneOf[id], t: A.now(), c: best.j === 'perfect' ? '#3ddc97' : '#ffd23f' });
+        glows[id] = { t: A.now(), c: best.j === 'perfect' ? '#3ddc97' : '#ffd23f' };
       } else {
         st.extra++;
         pops.push({ text: 'Extra', lane: laneOf[id] !== undefined ? laneOf[id] : null, t: A.now(), c: '#9a9ca2' });
@@ -169,6 +171,7 @@
           if (!n.demo && !n.j && now - lat > n.t + GOOD) {
             n.j = 'miss'; n.jt = now; st.miss++; st.combo = 0;
             pops.push({ text: 'Miss', lane: laneOf[n.id], t: now, c: '#ff6b6b' });
+            glows[n.id] = { t: now, c: '#ff6b6b' };
             updateLive();
           }
         }
@@ -225,7 +228,7 @@
       let x = c0;
       lanes.forEach((d, i) => { if (i && d.hand !== lanes[i - 1].hand) x += gap; c.push(x + lw / 2); x += lw; });
       const a1 = Ht - FOOT;
-      return { v: true, size: lw, c, c0, c1: x, a0: 0, a1, hit: a1 - 26, dir: -1, pps: clamp(a1 * 0.27, 80, 124) / spb };
+      return { v: true, size: lw, c, c0, c1: x, a0: 0, a1, hit: a1 - 38, dir: -1, pps: clamp(a1 * 0.27, 80, 124) / spb };
     }
     function size() {
       dpr = window.devicePixelRatio || 1;
@@ -257,6 +260,7 @@
       p.addPath(padBase[id], new DOMMatrix([k, 0, 0, k, x, y]));
       return p;
     }
+    const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a.toFixed(3)})`;
     const font = (weight, px, display) => { ctx.font = weight + ' ' + px + 'px ' + (display ? '"Bricolage Grotesque"' : '"DM Sans"') + ', sans-serif'; };
 
     function draw(now) {
@@ -291,6 +295,23 @@
           tag(e, 'YOUR TURN', '#ffd23f');
         }
       }
+      // judgement glows: a soft gradient rising from the hit edge up the lane (green perfect, yellow early/late, red miss)
+      lanes.forEach((d, i) => {
+        const g = glows[d.id];
+        if (!g) return;
+        const k = (now - g.t) / 0.6;
+        if (k < 0 || k > 1) { if (k > 1) delete glows[d.id]; return; }
+        const rise = 1 - Math.pow(1 - Math.min(1, k * 3.5), 2);    // shoots up in ~0.17 s
+        const alpha = 0.34 * Math.pow(1 - k, 1.6);                   // then fades
+        const edge = v ? a1 : a0, len = (v ? (a1 - a0) * 0.55 : Math.min(280, (a1 - a0) * 0.4)) * (0.45 + 0.55 * rise);
+        const tip = v ? edge - len : edge + len;
+        const grad = v ? ctx.createLinearGradient(0, edge, 0, tip) : ctx.createLinearGradient(edge, 0, tip, 0);
+        grad.addColorStop(0, rgba(g.c, alpha));
+        grad.addColorStop(0.35, rgba(g.c, alpha * 0.45));
+        grad.addColorStop(1, rgba(g.c, 0));
+        ctx.fillStyle = grad;
+        box(edge, tip, c[i] - sz / 2 + 1, c[i] + sz / 2 - 1);
+      });
       // beat lines and counts (counts along the top, or down the left side)
       ctx.textAlign = 'center';
       beats.forEach((b) => {

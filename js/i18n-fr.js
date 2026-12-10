@@ -12,7 +12,7 @@
 
   const exact = {
     // ---------- page ----------
-    'Backbeat — learn drums with your Handpad': 'Backbeat — apprends la batterie avec ton Handpad',
+    'Handrum — learn drums with your Handpad': 'Handrum — apprends la batterie avec ton Handpad',
 
     // ---------- drums ----------
     'Tom 1': 'Tom 1', 'Tom 2': 'Tom 2', 'Floor tom': 'Tom basse', 'Floor': 'Basse', 'Snare': 'Caisse claire', 'Kick': 'Grosse caisse',
@@ -183,7 +183,6 @@
     'A classic trick: open the hat on the <b>“&” of 4</b>, right before the bar starts again. It pulls you into the next bar.':
       'Un truc classique : ouvre le hi-hat sur le <b>« et » du 4</b>, juste avant que la mesure recommence. Ça t’entraîne dans la mesure suivante.',
     'Open or closed?': 'Ouvert ou fermé?', 'Add kick and snare': 'Ajoute grosse caisse et caisse claire',
-    'Eight stops on the tour, three short lessons each. Finish a chapter to win its trophy.': 'Huit arrêts sur la tournée, trois courtes leçons chacun. Termine un chapitre pour gagner son trophée.',
     // Quick play extras: grooves with a break
     'Tom break': 'Break aux toms', 'Three bars, then the toms': 'Trois mesures, puis les toms',
     'Hat to ride': 'Du hi-hat à la ride', 'Two bars on each': 'Deux mesures sur chacun',

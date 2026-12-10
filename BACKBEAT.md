@@ -37,6 +37,7 @@ and a hit monitor) and **Settings**. Built desktop-first, still responsive:
   - 👂 **Ear**: hear a drum, hit the one you heard.
   - 🎮 **Play along**: a note highway. After a 4-click count-in, gems slide to the line; hit each one on time.
     Perfect (±50 ms) / Good (±120 ms) / Miss, combos multiply points.
+    Each judgement lights its lane with a soft glow rising from the hit line: green Perfect, yellow Early/Late, red Miss.
     **↻ Restart** starts the step over from the count-in. The highway shows all eight pads' lanes by default; the lanes
     button under it narrows them to the drums the groove plays (saved as a setting); the arrows pick the highway's direction.
   - **Echo**: the first bar plays by itself (hollow gems), you copy it in the next bar.
