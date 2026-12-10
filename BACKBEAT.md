@@ -37,6 +37,8 @@ and a hit monitor) and **Settings**. Built desktop-first, still responsive:
   - 👂 **Ear**: hear a drum, hit the one you heard.
   - 🎮 **Play along**: a note highway. After a 4-click count-in, gems slide to the line; hit each one on time.
     Perfect (±50 ms) / Good (±120 ms) / Miss, combos multiply points.
+    **↻ Restart** starts the step over from the count-in. The lanes button under the highway shows all eight
+    pads, not just the ones the groove plays (saved as a setting); the arrows pick the highway's direction.
   - **Echo**: the first bar plays by itself (hollow gems), you copy it in the next bar.
 - **Practice** is for anything not dialed in yet. It loops a groove round after round (count-in each time):
   90 %+ makes the next round 5 BPM faster, under 60 % makes it 5 BPM slower. Reaching 90 % at the groove's own

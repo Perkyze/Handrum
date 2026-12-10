@@ -11,6 +11,7 @@
   const viewOf = () => (window.Store && window.Store.load().settings.view === 'vertical' ? 'vertical' : 'horizontal');
   const VIEW_ICONS = {
     horizontal: '<svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 2.5v15" stroke="currentColor" stroke-width="1.6" opacity=".55"/></svg>',
+    all: '<svg viewBox="0 0 20 20"><g fill="currentColor"><rect x="2" y="4" width="3.4" height="4.6" rx="1"/><rect x="6.2" y="4" width="3.4" height="4.6" rx="1"/><rect x="10.4" y="4" width="3.4" height="4.6" rx="1"/><rect x="14.6" y="4" width="3.4" height="4.6" rx="1"/><rect x="2" y="11.4" width="3.4" height="4.6" rx="1"/><rect x="6.2" y="11.4" width="3.4" height="4.6" rx="1"/><rect x="10.4" y="11.4" width="3.4" height="4.6" rx="1"/><rect x="14.6" y="11.4" width="3.4" height="4.6" rx="1"/></g></svg>',
     vertical: '<svg viewBox="0 0 20 20"><path d="M5 3v14M10 3v14M15 3v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2.5 14h15" stroke="currentColor" stroke-width="1.6" opacity=".55"/></svg>',
   };
 
@@ -24,8 +25,15 @@
     const P = L.parse(ex.pat, div);
     const perBar = div * 4;
     const patSteps = Math.ceil(P.steps / perBar) * perBar;
-    const lanes = K.DRUMS.filter((d) => P.notes.some((n) => n.id === d.id));
-    const laneOf = Object.fromEntries(lanes.map((d, i) => [d.id, i]));
+    // one lane per drum the pattern uses, or (the "every pad" option, saved for every highway) all eight
+    const used = K.DRUMS.filter((d) => P.notes.some((n) => n.id === d.id));
+    const allLanes = () => !!window.Store.load().settings.allLanes;
+    let lanes = used, laneOf = {};
+    function setLanes() {
+      lanes = allLanes() ? K.DRUMS.slice() : used;
+      laneOf = Object.fromEntries(lanes.map((d, i) => [d.id, i]));
+    }
+    setLanes();
     const loops = ex.loops || 2;
     const spb = 60 / ex.bpm, step = spb / div;
     const countIn = 4;
@@ -41,11 +49,25 @@
         size();
       },
       html: VIEW_ICONS[v] }));
+    // show every pad's lane, even the ones this groove doesn't play; also any time, even mid-run
+    const allBtn = h('button', {
+      type: 'button', class: 'hw-all', title: 'Every pad: show all eight lanes, even the ones this groove doesn’t play',
+      'aria-label': 'Show every pad', 'aria-pressed': String(allLanes()),
+      onclick: (e) => {
+        window.Store.update((s) => { s.settings.allLanes = !s.settings.allLanes; });
+        e.currentTarget.blur();
+        setLanes();
+        if (mode !== 'idle' && hooks.target) hooks.target(lanes.map((d) => d.id));
+        size();
+      },
+      html: VIEW_ICONS.all });
     const live = h('div', { class: 'hw-live' },
       h('span', { class: 'hw-pts' }, h('b', null, '0'), ' pts'),
       h('span', { class: 'hw-combo' }, ''),
       h('span', { class: 'hw-acc' }, ''),
-      h('span', { class: 'hw-view', role: 'group', 'aria-label': 'Highway direction' }, viewBtns));
+      h('span', { class: 'hw-opts' },
+        h('span', { class: 'hw-view', role: 'group', 'aria-label': 'Lanes' }, allBtn),
+        h('span', { class: 'hw-view', role: 'group', 'aria-label': 'Highway direction' }, viewBtns)));
     const sr = h('p', { class: 'sr', 'aria-live': 'polite' });
     const el = h('div', { class: 'hw' }, canvas, live, sr);
     const ctx = canvas.getContext('2d');
@@ -213,6 +235,7 @@
       canvas.style.height = Ht + 'px';
       el.classList.toggle('vert', G.v);
       viewBtns.forEach((b) => { const on = b.dataset.view === (G.v ? 'vertical' : 'horizontal'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      allBtn.classList.toggle('on', allLanes()); allBtn.setAttribute('aria-pressed', String(allLanes()));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw(A.now());
     }
@@ -381,7 +404,7 @@
     requestAnimationFrame(() => { size(); if (ro) ro.observe(el); });
     return {
       el,
-      start: () => begin(false),
+      start: () => { if (ro) ro.observe(el); begin(false); },   // observe again: stop() lets go of resizes
       preview: () => begin(true),
       stop: () => { stop(); if (ro) ro.disconnect(); },
       get running() { return mode !== 'idle'; },
@@ -450,7 +473,7 @@
     const msg = h('p', { class: 'fmsg', 'aria-live': 'polite' }, '');
     const replay = h('button', { class: 'ghost hear big-hear', onclick: () => play() }, '🔊 Play it again');
     const el = h('div', { class: 'ear' }, h('div', { class: 'edots' }, dots), msg, replay);
-    const play = () => { A.unlock(); A.hit(rounds[i], 105); };
+    const play = () => { if (i >= rounds.length) return; A.unlock(); A.hit(rounds[i], 105); };   // nothing left to hear after the last answer
     function round() {
       first = true; lock = false;
       dots.forEach((d, k) => d.classList.toggle('cur', k === i));
@@ -461,6 +484,7 @@
     function onHit(id) {
       if (lock || i >= rounds.length) return;
       const want = rounds[i];
+      clearTimeout(timer);   // a replay still waiting from a wrong answer
       if (id === want) {
         lock = true;
         if (first) score++;

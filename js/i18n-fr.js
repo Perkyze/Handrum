@@ -74,7 +74,7 @@
     'Use “Play it again” as many times as you like.': 'Utilise « Réécouter » autant de fois que tu veux.',
     'Look at the key on each chip before you hit.': 'Regarde la touche sur chaque étiquette avant de frapper.',
     'Perfect': 'Parfait', 'Good': 'Bien', 'Miss': 'Raté', 'Points': 'Points', 'Perfect!': 'Parfait!', 'Early': 'Tôt', 'Late': 'Tard', 'Extra': 'En trop',
-    '↻ Again': '↻ Encore', 'Finish': 'Terminer', '■ Stop': '■ Arrêter', '↻ Try again': '↻ Réessayer',
+    '↻ Again': '↻ Encore', 'Finish': 'Terminer', '■ Stop': '■ Arrêter', '↻ Try again': '↻ Réessayer', '↻ Restart': '↻ Recommencer', 'Every pad: show all eight lanes, even the ones this groove doesn’t play': 'Tous les pads : montrer les huit couloirs, même ceux que ce groove ne joue pas', 'Show every pad': 'Montrer tous les pads', 'Lanes': 'Couloirs', 'Round restarted.': 'Manche recommencée.', 'Start this step over, from the count-in': 'Recommencer cette étape, depuis le décompte', 'Start this round over, from the count-in': 'Recommencer cette manche, depuis le décompte',
     '🔁 Practice slower': '🔁 Pratiquer plus lentement', '🔁 Practice': '🔁 Pratiquer', 'Hear it first': 'Écouter d’abord', '▶ Start': '▶ Commencer',
     'Hit the drums in order. No rush.': 'Frappe les tambours dans l’ordre. Prends ton temps.',
     'Listen, then hit the drum you heard.': 'Écoute, puis frappe le tambour que tu as entendu.',

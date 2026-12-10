@@ -761,7 +761,10 @@
         if (phase === 'done') ctrls.append(h('button', { class: 'ghost', onclick: start }, '↻ Again'), h('button', { class: 'btn', onclick: next }, i + 1 < les.ex.length ? 'Next' : 'Finish', h('kbd', null, '↵')));
         return;
       }
-      if (phase === 'run' || phase === 'preview') ctrls.append(h('button', { class: 'ghost', onclick: () => { engine.stop(); phase = 'ready'; setCtrls(); } }, '■ Stop'));
+      if (phase === 'run') ctrls.append(
+        h('button', { class: 'ghost', onclick: () => { engine.stop(); phase = 'ready'; setCtrls(); } }, '■ Stop'),
+        h('button', { class: 'ghost', onclick: () => { engine.stop(); start(); }, title: 'Start this step over, from the count-in' }, '↻ Restart'));
+      else if (phase === 'preview') ctrls.append(h('button', { class: 'ghost', onclick: () => { engine.stop(); phase = 'ready'; setCtrls(); } }, '■ Stop'));
       else if (phase === 'done') ctrls.append(
         h('button', { class: 'ghost', onclick: start }, '↻ Try again'),
         h('button', { class: 'ghost' + (lastAcc < 75 ? ' hint' : ''), onclick: () => practice(les, ex, les.id + ':' + i, lastAcc < 75, () => exercise(les, i, scores)) }, lastAcc < 75 ? '🔁 Practice slower' : '🔁 Practice'),
@@ -894,9 +897,11 @@
       else setCtrls();
     }
     function setCtrls() {
-      ctrls.replaceChildren(
+      ctrls.replaceChildren(...[
         going ? h('button', { class: 'ghost', onclick: pause }, '■ Pause') : h('button', { class: 'btn', onclick: go }, '▶ Start', h('kbd', null, '↵')),
-        h('button', { class: going ? 'btn' : 'ghost', onclick: back }, 'Done'));
+        // start this round over, from the count-in, at the same tempo
+        going ? h('button', { class: 'ghost', onclick: () => { msg.textContent = 'Round restarted.'; go(); }, title: 'Start this round over, from the count-in' }, '↻ Restart') : null,
+        h('button', { class: going ? 'btn' : 'ghost', onclick: back }, 'Done')].filter(Boolean));
     }
     show(h('main', { class: 'lesson exscreen practice' },
       h('div', { class: 'hud' },

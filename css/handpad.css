@@ -311,3 +311,9 @@ kbd.bind, .keyprev kbd { box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .22); }
   top: calc(-1 * var(--bw)); right: calc(-1 * var(--bw)); width: var(--cut); height: var(--cut);
   background: linear-gradient(to bottom left, transparent 50%, var(--line) 50%, var(--line) calc(50% + var(--bw)), transparent calc(50% + var(--bw)));
 }
+
+/* the highway's options under the lanes: every pad, then the direction */
+.hw-opts { display: inline-flex; gap: 8px; align-items: center; }
+.hw-view { border: var(--bw) solid var(--line-2); }
+.hw-view button.on { background: var(--card-2); color: var(--ink); }
+.hw-view .hw-all.on { color: var(--sky); }
