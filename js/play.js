@@ -119,7 +119,7 @@
         pops.push({ text: best.j === 'perfect' ? 'Perfect!' : dt < 0 ? 'Early' : 'Late', lane: laneOf[id], t: A.now(), c: best.j === 'perfect' ? '#3ddc97' : '#ffd23f' });
       } else {
         st.extra++;
-        pops.push({ text: 'Extra', lane: laneOf[id] !== undefined ? laneOf[id] : null, t: A.now(), c: '#aaa3d0' });
+        pops.push({ text: 'Extra', lane: laneOf[id] !== undefined ? laneOf[id] : null, t: A.now(), c: '#9a9ca2' });
       }
       updateLive();
     }
@@ -180,9 +180,13 @@
     // horizontal: along = x (the future is to the right), across = y, drum names in a column on the left.
     // vertical: along = y (the future is up), across = x, drum names and keys in a strip under the hit line.
     let Wd = 0, Ht = 0, dpr = 1, G = null;
-    const TOP = 24, LABEL = 64, FOOT = 76, HAND_GAP = 14;
+    const TOP = 24, FOOT = 76, HAND_GAP = 14;
+    let LABEL = 64;
+    // canvas text isn't on the page, so it is translated here
+    const T = (str) => (window.I18n ? window.I18n.t(str) : str);
     function layout() {
       const n = lanes.length;
+      LABEL = window.I18n && window.I18n.lang === 'fr' ? 86 : 64;   // French drum names are longer
       if (viewOf() !== 'vertical') {
         const lh = Wd < 420 ? 38 : 44;
         Ht = TOP + n * lh + 8;
@@ -252,15 +256,15 @@
           const p = edge + dir * 6;
           if (!inField(p)) return;
           ctx.fillStyle = color; font('700', 11); ctx.textAlign = 'left';
-          if (v) ctx.fillText(text, c0 + 6, p); else ctx.fillText(text, p, TOP + 12);
+          if (v) ctx.fillText(T(text), c0 + 6, p); else ctx.fillText(T(text), p, TOP + 12);
         };
         for (let l = 0; l < loops; l++) {
           const s = at(t1 + l * block), e = at(t1 + l * block + patSteps * step);
           const lo = clamp(Math.min(s, e), a0, a1), hi = clamp(Math.max(s, e), a0, a1);
           if (hi <= lo) continue;
-          ctx.fillStyle = 'rgba(155,123,255,.13)';
+          ctx.fillStyle = 'rgba(76,201,240,.11)';
           box(lo, hi, c0, c1);
-          tag(s, 'LISTEN', '#c9b8ff');
+          tag(s, 'LISTEN', '#9fe3f7');
           tag(e, 'YOUR TURN', '#ffd23f');
         }
       }
@@ -272,7 +276,7 @@
         const w = b.bar ? 2 : 1;
         ctx.fillStyle = b.n < 0 ? 'rgba(255,210,63,.25)' : b.bar ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.12)';
         box(p - w / 2, p + w / 2, c0, c1);
-        ctx.fillStyle = b.n < 0 ? '#ffd23f' : b.bar ? '#f6f2ff' : '#aaa3d0';
+        ctx.fillStyle = b.n < 0 ? '#ffd23f' : b.bar ? '#f2f0eb' : '#9a9ca2';
         font(b.bar || b.n < 0 ? '800' : '600', 12);
         const label = b.n < 0 ? String(b.n + countIn + 1) : String(((b.n % 4) + 4) % 4 + 1);
         if (v) ctx.fillText(label, c0 - 14, p + 4); else ctx.fillText(label, p, 15);
@@ -307,20 +311,20 @@
         }
         // the pad's shape with its darker side underneath, like the pads on screen
         const miss = n.j === 'miss';
-        ctx.fillStyle = miss ? '#3e3966' : d.dark; ctx.fill(padAt(n.id, x, y + 3, r));
-        ctx.fillStyle = miss ? '#5d5785' : d.color; ctx.fill(padAt(n.id, x, y, r));
+        ctx.fillStyle = miss ? '#2e3034' : d.dark; ctx.fill(padAt(n.id, x, y + 3, r));
+        ctx.fillStyle = miss ? '#4a4c51' : d.color; ctx.fill(padAt(n.id, x, y, r));
         // no letter: the shape says which pad
         ctx.fillStyle = 'rgba(255,255,255,.26)'; ctx.fill(padAt(n.id, x, y, r * 0.62));
       });
       // labels drawn last so gems slide under them
-      ctx.fillStyle = '#1c1838';
+      ctx.fillStyle = '#18191b';
       if (!v) {
         ctx.fillRect(0, c0, LABEL, c1 - c0);
         lanes.forEach((d, i) => {
           const y = c[i];
           ctx.fillStyle = d.color; ctx.fillRect(0, y - sz / 2 + 4, 4, sz - 8);
-          ctx.textAlign = 'left'; font('700', 12); ctx.fillStyle = '#f6f2ff';
-          ctx.fillText(d.short || d.name, 10, y - 4, LABEL - 14);
+          ctx.textAlign = 'left'; font('700', 12); ctx.fillStyle = '#f2f0eb';
+          ctx.fillText(T(d.short || d.name), 10, y - 4, LABEL - 14);
           ctx.fillStyle = d.color; ctx.fill(padAt(d.id, 18, y + 10, 7));
         });
       } else {
@@ -330,15 +334,15 @@
         lanes.forEach((d, i) => {
           const x = c[i], kw = Math.min(sz - 12, 36), kh = 24, ky = a1 + 26;
           ctx.fillStyle = d.color; ctx.fillRect(x - sz / 2 + 4, a1, sz - 8, 4);
-          font('700', sz < 50 ? 10 : 11); ctx.fillStyle = '#f6f2ff';
-          ctx.fillText(d.short || d.name, x, a1 + 19, sz - 4);
+          font('700', sz < 50 ? 10 : 11); ctx.fillStyle = '#f2f0eb';
+          ctx.fillText(T(d.short || d.name), x, a1 + 19, sz - 4);
           const cap = padAt(d.id, x, ky + kh / 2, Math.min(kw, 32) / 2);
           ctx.fillStyle = d.color; ctx.fill(cap);
         });
-        font('700', 10); ctx.fillStyle = '#aaa3d0';
+        font('700', 10); ctx.fillStyle = '#9a9ca2';
         ['L', 'R'].forEach((hand) => {
           const ix = lanes.map((d, i) => (d.hand === hand ? i : -1)).filter((i) => i >= 0);
-          if (ix.length) ctx.fillText(hand === 'L' ? 'LEFT HAND' : 'RIGHT HAND', (c[ix[0]] + c[ix[ix.length - 1]]) / 2, Ht - 9);
+          if (ix.length) ctx.fillText(T(hand === 'L' ? 'LEFT HAND' : 'RIGHT HAND'), (c[ix[0]] + c[ix[ix.length - 1]]) / 2, Ht - 9);
         });
       }
       // floating judgements
@@ -348,10 +352,10 @@
         ctx.globalAlpha = 1 - a; ctx.fillStyle = p.c; font('800', 14, true);
         if (v) {
           ctx.textAlign = 'center';
-          ctx.fillText(p.text, p.lane === null ? (c0 + c1) / 2 : c[p.lane], hit - r - 12 - a * 16, sz + 10);
+          ctx.fillText(T(p.text), p.lane === null ? (c0 + c1) / 2 : c[p.lane], hit - r - 12 - a * 16, sz + 10);
         } else {
           ctx.textAlign = 'left';
-          ctx.fillText(p.text, hit + 22, p.lane === null ? TOP + 14 : c[p.lane] - a * 16 - 4);
+          ctx.fillText(T(p.text), hit + 22, p.lane === null ? TOP + 14 : c[p.lane] - a * 16 - 4);
         }
         ctx.globalAlpha = 1;
       }
@@ -365,7 +369,7 @@
         ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
       }
       if (mode === 'idle' && !st) {
-        ctx.fillStyle = 'rgba(21,18,43,.55)'; box(a0, a1, c0, c1);
+        ctx.fillStyle = 'rgba(8,9,10,.55)'; box(a0, a1, c0, c1);
       }
     }
 

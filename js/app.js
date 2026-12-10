@@ -22,6 +22,7 @@
   function show(node, tab, wide) {
     disposers.forEach((f) => f());
     disposers = []; onKey = null;
+    padBusy = () => false; holdNav(600);
     K.cancelLearn();
     A.stop();
     document.querySelectorAll('.confetti, .toast, .dock, .upbar, .tr-jump, .tr-arrive').forEach((n) => n.remove());
@@ -71,14 +72,69 @@
   });
   document.addEventListener('pointerdown', () => A.unlock(), { once: true });
 
+  // ---------- the Handpad drives the buttons ----------
+  // The two round buttons at the top corners work the app: the ride (top right) presses the screen's main button,
+  // tom 1 (top left) goes back. Each of those buttons carries a tiny Handpad with its pad lit (tagPads).
+  // padBusy(id) is set by a screen while the game itself listens to that pad (a round running, a "try it" card).
+  const NAV = { ride: ['.tr-pop.on .go[data-pad]', '.btn[data-pad]'], tom1: ['.hud-back[data-pad]'] };
+  let padBusy = () => false, navHold = 0;
+  const holdNav = (ms) => { navHold = performance.now() + (ms || 800); };
+  const visible = (el) => !el.disabled && el.getClientRects().length > 0;
+  K.on((id, vel, src) => {
+    if (src === 'demo' || !NAV[id] || padBusy(id) || performance.now() < navHold) return;
+    let el = null;
+    NAV[id].some((sel) => (el = [...document.querySelectorAll(sel)].find(visible) || null));
+    if (!el) return;
+    holdNav(500);
+    el.classList.add('padpress');
+    setTimeout(() => { el.classList.remove('padpress'); el.click(); }, 120);
+  });
+  // while the game is using the pads, the mini boards on the buttons dim (the pads won't press them)
+  setInterval(() => document.body.classList.toggle('pads-busy', padBusy('ride') && padBusy('tom1')), 200);
+  // the line that explains it, on Quick play and the first screen
+  const padHint = () => h('div', { class: 'padhint' },
+    h('span', { html: R.padGlyph('ride') }), h('span', null, h('b', null, 'Ride'), ' (top-right round button) presses the blue button.'),
+    h('span', { html: R.padGlyph('tom1') }), h('span', null, h('b', null, 'Tom 1'), ' goes back.'));
+  function tagPads(root) {
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll('.btn:not([data-pad]), .tr-pop .go:not([data-pad])').forEach((b) => {
+      if (b.closest('.settings')) return;
+      b.dataset.pad = 'ride';
+      b.querySelectorAll('kbd').forEach((k) => k.remove());
+      b.insertAdjacentHTML('beforeend', R.padGlyph('ride'));
+      b.title = (b.title ? b.title + ' · ' : '') + 'Ride (top-right round button)';
+    });
+    root.querySelectorAll('.hud-back:not([data-pad])').forEach((b) => {
+      b.dataset.pad = 'tom1';
+      b.insertAdjacentHTML('beforeend', R.padGlyph('tom1'));
+      b.title += ' · Tom 1 (top-left round button)';
+    });
+  }
+  new MutationObserver((list) => {
+    const roots = new Set();
+    list.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) roots.add(n.parentNode || n); }));
+    roots.forEach(tagPads);
+  }).observe(document.body, { childList: true, subtree: true });
+
   // ---------- small pieces ----------
-  const logo = () => h('span', { class: 'logo', 'aria-hidden': 'true', html:
-    '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#ffd23f"/><ellipse cx="32" cy="40" rx="18" ry="6" fill="#15122b"/><rect x="14" y="26" width="36" height="14" fill="#15122b"/><ellipse cx="32" cy="26" rx="18" ry="6" fill="#fdf8ec" stroke="#15122b" stroke-width="3"/><path d="M20 10 L30 22 M44 10 L34 22" stroke="#15122b" stroke-width="4" stroke-linecap="round"/></svg>' });
+  // the logo is the board itself: the grey plate with its orange and blue buttons
+  const logo = () => h('span', { class: 'logo board', 'aria-hidden': 'true', html: R.padGlyph('all') });
   const speaker = () => h('span', { class: 'ico', 'aria-hidden': 'true', html:
     '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' });
   const loopIcon = () => h('span', { class: 'ico', 'aria-hidden': 'true', html:
     '<svg viewBox="0 0 24 24"><path d="M4 12a6 6 0 0 1 6-6h8M15 3l3 3-3 3M20 12a6 6 0 0 1-6 6H6M9 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' });
   const starRow = (n) => h('span', { class: 'stars', 'aria-label': n + ' of 3 stars' }, [0, 1, 2].map((i) => h('i', { class: i < n ? 'on' : '' }, '★')));
+  // ---------- English / French (js/i18n.js translates the page as it is drawn) ----------
+  const I = window.I18n;
+  let screenFn = null;                    // the screen to redraw when the language changes
+  function setLang(l) {
+    if (l === I.lang) return;
+    I.set(l);
+    (screenFn || lessons)();
+  }
+  const langSwitch = () => h('div', { class: 'langsw', role: 'group', 'aria-label': 'Language', 'data-i18n': 'off' },
+    I.LANGS.map((l) => h('button', { class: 'lang' + (l === I.lang ? ' on' : ''), 'aria-pressed': l === I.lang ? 'true' : 'false',
+      title: l === 'fr' ? 'Français' : 'English', onclick: () => setLang(l) }, l.toUpperCase())));
   const bindHtml = (text) => text.replace(/\{(\w+)\}/g, (m, id) => K.byId(id) ? '<kbd class="bind" style="--c:' + K.byId(id).color + '">' + R.esc(K.keyFor(id)) + '</kbd>' : m);
 
   // the on-screen kit: tap a drum to play it
@@ -125,6 +181,7 @@
     return h('header', { class: 'top' },
       h('div', { class: 'brand' }, logo(), h('span', null, 'Backbeat')),
       h('div', { class: 'chips' },
+        langSwitch(),
         inputChip(),
         h('span', { class: 'chip streak' + (streak ? ' lit' : ''), title: 'Days in a row' }, '🔥 ', String(streak)),
         h('span', { class: 'chip lvchip', title: `Level ${lv.level}, ${lv.title}` },
@@ -158,6 +215,7 @@
   // Onboarding
   // =====================================================================
   function onboarding() {
+    screenFn = onboarding;
     let head = 1;
     const tiers = [[1, 'Never', 'Start from the very first drum'], [3, 'A little', 'Opens the first three chapters'], [8, 'Yes, I play', 'Opens every chapter']];
     const btns = tiers.map(([n, t, sub]) => h('button', { class: 'tier' + (n === 1 ? ' on' : ''), 'aria-pressed': n === 1 ? 'true' : 'false', onclick: () => select(n) }, h('strong', null, t), h('span', null, sub)));
@@ -172,7 +230,7 @@
       lessons();
     };
     show(h('main', { class: 'onboard' },
-      h('div', { class: 'brand big' }, logo(), h('span', null, 'Backbeat')),
+      h('div', { class: 'onboard-top' }, h('div', { class: 'brand big' }, logo(), h('span', null, 'Backbeat')), langSwitch()),
       h('h1', null, 'Learn drums a few minutes at a time.'),
       h('ul', { class: 'pitch' },
         h('li', null, h('b', null, 'Start from zero. '), 'Your first real beat by lesson 3.'),
@@ -186,6 +244,7 @@
       h('p', { class: 'eyebrow' }, 'Which DAW do you use with your pad?'),
       h('div', { class: 'dawbox' }, sel, tip),
       h('button', { class: 'btn big', onclick: go }, 'Let’s play'),
+      padHint(),
       h('button', { class: 'ghost quick-skip', onclick: () => { A.unlock(); S.update((s) => { s.onboarded = true; s.head = head; }); S.markSeen(); quick(); } }, '⚡ Just try it: pick a groove and play'),
       h('p', { class: 'fine' }, 'You can change your DAW and every key in Settings. Progress is saved on this device.')));
     onKey = (e) => { if (e.key === 'Enter' && !onButton(e)) go(); };
@@ -265,6 +324,7 @@
 
   // ---------- Learn: tour rail · scenic trail · progress rail ----------
   function lessons() {
+    screenFn = lessons;
     const st = S.load();
     const isl = S.chapters();
     const chOf = (l) => CHAPTERS.findIndex((c) => c.ids.includes(l.id));
@@ -327,8 +387,8 @@
       if (ci === shown) return;
       shown = ci;
       const ch = CHAPTERS[ci], info = isl[ci], col = chapterColor(ci);
-      banner.style.setProperty('--c', info.open ? col['--ac'] : '#5d5785');
-      banner.style.setProperty('--cd', info.open ? col['--acd'] : '#3d3670');
+      banner.style.setProperty('--c', info.open ? col['--ac'] : '#4a4c51');
+      banner.style.setProperty('--cd', info.open ? col['--acd'] : '#2e3034');
       banner.textContent = '';
       banner.append(
         h('div', { class: 't' },
@@ -358,7 +418,7 @@
     const week = (() => {
       const d = new Date(), dow = (d.getDay() + 6) % 7;
       d.setDate(d.getDate() - dow);
-      return ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((lbl, i) => {
+      return (I.lang === 'fr' ? ['L', 'M', 'M', 'J', 'V', 'S', 'D'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S']).map((lbl, i) => {
         const x = new Date(d); x.setDate(d.getDate() + i);
         const k = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
         return h('span', { class: (st.days.includes(k) ? 'on' : '') + (i === dow ? ' today' : '') }, h('i', null, st.days.includes(k) ? '✓' : ''), lbl);
@@ -646,12 +706,13 @@
       h('article', { class: 'lcard' },
         h('div', { class: 'eyebrow' }, `Lesson ${n} · ${les.title}`),
         h('h2', null, card.h),
-        h('p', { class: 'ltext', html: bindHtml(card.p) }),
+        h('p', { class: 'ltext', html: bindHtml(I.t(card.p)) }),
         vis,
         card.a ? h('button', { class: 'ghost hear', onclick: play }, speaker(), card.al || 'Hear it') : null),
       h('div', { class: 'lnav' },
         idx > 0 ? h('button', { class: 'ghost', onclick: () => go(-1) }, '← Back') : h('span'),
         h('button', { class: 'btn', onclick: () => go(1) }, last ? `Play ${les.ex.length} steps` : 'Next', h('kbd', null, '↵')))));
+    if (card.v && card.v.kind === 'kit') padBusy = (id) => !(card.v.on && card.v.on.length) || card.v.on.includes(id);
     onKey = (e) => {
       if (onButton(e)) return;
       if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); go(1); }
@@ -700,6 +761,7 @@
           tile('Perfect', res.perfect, 't-mint'), tile('Good', res.good, 't-yellow'), tile('Miss', res.miss, 't-coral'), tile('Points', res.pts.toLocaleString('en-US'), 't-violet')) : null,
         tip ? h('p', { class: 'extip' }, tip) : null].forEach((n) => { if (n) resBox.appendChild(n); });
       A.sfx(res.acc >= 75 ? 'win' : res.acc >= 50 ? 'good' : 'bad');
+      holdNav(1200);
       setCtrls();
       later(() => { const b = ctrls.querySelector('.btn'); if (b) b.focus({ preventScroll: true }); }, 50);
     }
@@ -740,6 +802,7 @@
         engine.el, resBox, ctrls),
       kit));
     disposers.push(() => engine.stop());   // after show(), which runs the previous screen's disposers
+    padBusy = () => phase === 'run' || phase === 'preview' || (ex.t !== 'play' && phase === 'ready');
     setCtrls();
     if (ex.t !== 'play') later(start, 250);
     onKey = (e) => {
@@ -825,7 +888,7 @@
       holder.replaceChildren(engine.el);
     }
     function go() { clearTimeout(timer); A.unlock(); going = true; build(); engine.start(); setCtrls(); }
-    function pause() { clearTimeout(timer); going = false; build(); setCtrls(); msg.textContent = 'Paused. Start again when you’re ready.'; }
+    function pause() { clearTimeout(timer); going = false; holdNav(1200); build(); setCtrls(); msg.textContent = 'Paused. Start again when you’re ready.'; }
     function done(res) {
       const out = S.practiced(key, bpm, res.acc, target);
       const was = bpm, step = !auto ? 0 : res.acc >= 90 ? 5 : res.acc < 60 ? -5 : 0;
@@ -873,6 +936,7 @@
     setBpm(slow ? Math.max(45, round5(target * 0.8)) : target);
     setCtrls();
     disposers.push(() => { clearTimeout(timer); if (engine) engine.stop(); });
+    padBusy = () => going;
     onKey = (e) => {
       if (onButton(e)) return;
       if (e.key === 'Enter') { e.preventDefault(); if (going) pause(); else go(); }
@@ -886,6 +950,7 @@
   // Jam: free play with a metronome and a hit monitor
   // =====================================================================
   function jam() {
+    screenFn = jam;
     const kit = kitEl([]);
     const mon = h('p', { class: 'monitor', 'aria-live': 'polite' }, 'Hit something! Every hit shows up here, so it’s handy for checking your binds.');
     const bpmOut = h('b', null, '90');
@@ -943,6 +1008,7 @@
   // =====================================================================
   const LEVELS = [['Easy', 'Kick, snare and hi-hat', [0, 1, 2]], ['Medium', 'Toms, fills and funk', [3, 4, 5]], ['Hard', 'Shuffle, reggae and full songs', [6, 7]]];
   function quick() {
+    screenFn = quick;
     const kit = kitEl([]);
     const playIt = (les) => { A.unlock(); practiceGroove(les, quick); };
     const tile = (les, ci) => {
@@ -957,7 +1023,7 @@
     show(h('main', { class: 'jam quick' }, topbar(),
       h('div', { class: 'learn-head' },
         h('h1', null, 'Quick play'),
-        h('p', { class: 'mute' }, 'Pick a groove and play along on the Handpad, no lessons needed. A 4-click count-in, then hit each note as it reaches the line. Nail a round and it speeds up.')),
+        h('p', { class: 'mute' }, 'Pick a groove and play along on the Handpad, no lessons needed. A 4-click count-in, then hit each note as it reaches the line. Nail a round and it speeds up.'), padHint()),
       h('div', { class: 'row' },
         h('button', { class: 'btn', onclick: () => playIt(L.byId('rock')) }, '🎸 Start with the rock beat'),
         h('button', { class: 'ghost', onclick: surprise }, '🎲 Surprise me')),
@@ -972,6 +1038,7 @@
   // Settings: DAW, binds, pad connection, timing, sound, progress
   // =====================================================================
   function settings() {
+    screenFn = settings;
     const st = S.load();
     const wrap = h('main', { class: 'settings' });
     const daw = K.daw(st.settings.daw);
@@ -1094,6 +1161,8 @@
 
     wrap.append(topbar(),
       h('div', { class: 'learn-head' }, h('h1', null, 'Settings')),
+      h('section', { class: 'card' },
+        h('div', { class: 'row-end' }, h('span', null, h('h3', null, 'Language'), h('span', { class: 'mute small' }, 'English or French, for every screen and lesson.')), langSwitch())),
       h('section', { class: 'card' },
         h('h3', null, 'Your DAW'),
         h('p', { class: 'mute small' }, 'The Handpad sends General MIDI notes, which is what most DAW drum kits expect. Pick your DAW to see the notes the way it names them.'),

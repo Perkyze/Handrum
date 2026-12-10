@@ -129,7 +129,7 @@
     { name: 'Jungle Camp', ac: '#2a7f72', seam: '#fff1d6', trail: ['#dcbf90', '#b8945f'], draw: jungle, fx: fxFog },
     { name: 'Desert Highway', ac: '#c2621f', seam: '#f4f7ff', trail: 'road', draw: desert, fx: fxHaze },
     { name: 'Mountain Lodge', ac: '#2f86d0', seam: '#3a2f7a', trail: ['#ffffff', '#b8cbec'], draw: lodge, fx: fxSnow },
-    { name: 'Festival Stage', ac: '#8f6bff', seam: null, trail: 'lights', draw: festival, fx: fxNight },
+    { name: 'Festival Stage', ac: '#d6405e', seam: null, trail: 'lights', draw: festival, fx: fxNight },
   ];
   // one S-curve that continues from place to place, 4 coins each (3 lessons + trophy)
   BIOMES.forEach((b, ci) => {

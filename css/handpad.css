@@ -1,0 +1,179 @@
+/* =====================================================================
+   Backbeat: the Handpad look. Loaded last, on top of styles.css and drums.css.
+   The app is built like the board: a dark charcoal desk, solid blocks with a hard bottom edge you press down
+   onto, rounded corners with one corner cut (like the pads), the grey 3D-printed plate, orange for the left hand,
+   blue for the right. No glass, no glow, no violet. Remove this file's <link> to get the old look back.
+   ===================================================================== */
+:root {
+  --bg: #121314;
+  --bg-2: #18191b;
+  --card: #1f2124;
+  --card-2: #292b2f;
+  --line: #34363b;
+  --ink: #f2f0eb;
+  --mute: #9a9ca2;
+  --edge: #08090a;            /* the hard bottom edge under every block */
+  --plate: #8d8f92;           /* the Handpad's grey top plate */
+  --plate-d: #6f7174;
+  --sky: #4cc9f0;
+  --sky-d: #1f86ad;
+  --violet: #4cc9f0;          /* old accent, now the right hand's blue */
+  --paper-ink: #1c1d1f;
+  --display: 'Archivo', 'Arial Black', system-ui, sans-serif;
+  --body: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --cut: 18px;                /* the cut corner on cards */
+}
+body {
+  background-color: var(--bg);
+  /* a fine print texture, like the plate's surface */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: scroll;
+  font-stretch: 100%;
+}
+h1, h2, h3, .brand, .hud-title { font-stretch: 116%; letter-spacing: -.015em; }
+h1 { font-weight: 900; }
+.eyebrow { font-stretch: 112%; letter-spacing: .14em; }
+.ltext, .extip { color: #dddad3; }
+
+/* ---------- blocks: one card style, a hard edge, one cut corner ---------- */
+.card, .lcard, .rcard, .dawbox, .monitor, .tier, .viewopt {
+  background: var(--card); border: 0; border-radius: 20px;
+  box-shadow: 0 6px 0 var(--edge);
+}
+.lcard, .card, .rcard {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% + 12px), 0 calc(100% + 12px));
+}
+.monitor { border: 2px dashed var(--line); box-shadow: none; }
+.tier { box-shadow: 0 5px 0 var(--edge); transition: transform .08s, box-shadow .08s; }
+.tier:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); }
+.tier.on { background: var(--card-2); box-shadow: 0 5px 0 var(--sky-d), inset 0 0 0 2px var(--sky); }
+.viewopt.on { box-shadow: 0 5px 0 var(--sky-d), inset 0 0 0 2px var(--sky); background: var(--card-2); }
+.grid, .pr-tempo, .hw-canvas { background: var(--bg-2); border: 0; box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35); border-radius: 14px; }
+.hw.preview .hw-canvas { box-shadow: inset 0 0 0 2px var(--sky); }
+
+/* ---------- buttons: solid keys that step up on hover and press down on click (or on a pad hit) ---------- */
+.btn {
+  border: 0; border-radius: 14px; padding: 12px 16px 12px 22px; gap: 12px;
+  background: var(--sky); color: #04222e; font: 800 17px var(--display); font-stretch: 112%; text-shadow: none;
+  box-shadow: 0 5px 0 var(--sky-d), 0 10px 20px rgba(0, 0, 0, .3);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: transform .07s, box-shadow .07s, background .15s;
+}
+.btn:hover { background: #6bd4f4; transform: translateY(-1px); box-shadow: 0 6px 0 var(--sky-d), 0 12px 22px rgba(0, 0, 0, .32); filter: none; }
+.btn:active, .btn.padpress { transform: translateY(4px); box-shadow: 0 1px 0 var(--sky-d), 0 3px 8px rgba(0, 0, 0, .3); background: #6bd4f4; }
+.btn:disabled { background: var(--card-2); color: var(--mute); box-shadow: 0 5px 0 var(--edge); transform: none; }
+.btn.big { padding: 15px 18px 15px 24px; font-size: 19px; }
+.ghost {
+  border: 0; border-radius: 14px; background: var(--card-2); color: var(--ink); font-weight: 700;
+  box-shadow: 0 4px 0 var(--edge); -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: transform .07s, box-shadow .07s, background .15s;
+}
+.ghost:hover { background: #34373c; transform: translateY(-1px); box-shadow: 0 5px 0 var(--edge); border: 0; }
+.ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+.ghost.small { border-radius: 11px; }
+.ghost.hint { border: 0; color: #c9ffe6; box-shadow: 0 4px 0 var(--mint-d), inset 0 0 0 2px var(--mint); }
+.ghost.danger { color: var(--coral); }
+.x { border-radius: 12px; }
+.x:hover { background: var(--card-2); }
+
+/* the mini Handpad on a button: which physical button presses it */
+.padglyph { flex: none; width: 34px; height: 20px; display: block; }
+.padglyph .pg-body { fill: rgba(0, 0, 0, .28); }
+.padglyph .pg-off { fill: rgba(255, 255, 255, .28); }
+.btn .padglyph .pg-body { fill: rgba(4, 34, 46, .22); }
+.btn .padglyph .pg-off { fill: rgba(4, 34, 46, .28); }
+.btn .padglyph .pg-on { fill: #04222e; }
+.hud-back { width: auto; min-width: 40px; padding: 0 8px 0 4px; gap: 4px; display: inline-flex !important; align-items: center; margin-right: 0; }
+.hud-back .padglyph { width: 28px; height: 17px; }
+.tr-pop .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.tr-pop .go .padglyph .pg-body { fill: rgba(0, 0, 0, .12); }
+.tr-pop .go .padglyph .pg-off { fill: rgba(0, 0, 0, .2); }
+.tr-pop .go .padglyph .pg-on { fill: var(--sky-d); }
+.padpress .padglyph .pg-on { animation: pg-hit .25s ease-out; }
+@keyframes pg-hit { 50% { fill: #fff; } }
+.padhint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 13.5px; color: var(--mute); }
+.padhint .padglyph { width: 40px; height: 24px; }
+.padhint b { color: var(--ink); }
+
+/* ---------- header, chips, dock ---------- */
+.logo svg { border-radius: 9px; }
+.chip { border: 0; border-radius: 12px; background: var(--card); box-shadow: 0 3px 0 var(--edge); }
+button.chip:hover { background: var(--card-2); }
+.chip.streak.lit { box-shadow: 0 3px 0 var(--edge), inset 0 0 0 2px rgba(255, 159, 67, .55); }
+.lvchip b { color: var(--sky); }
+.mini i { background: var(--sky); }
+.dock-in {
+  border: 0; border-radius: 20px; background: var(--card); padding: 6px;
+  box-shadow: 0 6px 0 var(--edge), 0 18px 34px rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.dk { border-radius: 14px; color: #c9c7c1; font-stretch: 108%; }
+.dk:hover { background: var(--card-2); color: #fff; }
+.dk.on { background: var(--ink); color: #121314; box-shadow: 0 4px 0 #9d9b95; }
+.tr-chip { background: rgba(18, 19, 20, .88); border-radius: 10px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tr-chip.locked { background: rgba(18, 19, 20, .7); }
+.tr-jump { border: 0; background: var(--card-2); box-shadow: 0 4px 0 var(--edge); border-radius: 14px; }
+.tr-pop.plain { box-shadow: 0 6px 0 #c9c7c1, 0 18px 40px rgba(0, 0, 0, .3); }
+.tr-pop.plain .go:not(:disabled) { background: var(--paper-ink); box-shadow: 0 5px 0 #000; }
+.tr-pop.plain .go:not(:disabled) .padglyph .pg-on { fill: var(--sky); }
+.tr-pop.plain .go:not(:disabled) .padglyph .pg-off { fill: rgba(255, 255, 255, .25); }
+.tr-node.locked .coin, .tr-node.trophy.todo .coin, .tr-node.trophy.locked .coin { --base: #9b9da1; background: #e9e8e4; }
+.tr-lock { background: #5d5f63; }
+.pop-list li em, .pop-list li .stars, .tr-tag small { color: #7c7e83; }
+@media (max-width: 1023px) {
+  .upbar { border: 0; border-radius: 20px; background: var(--card); box-shadow: 0 6px 0 var(--edge), 0 18px 34px rgba(0, 0, 0, .5); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---------- the on-screen pad is the real board: grey plate, orange and blue buttons ---------- */
+.kit-body { fill: var(--plate); stroke: var(--plate-d); stroke-width: 3; }
+.kit-mark { fill: rgba(0, 0, 0, .16); font-stretch: 120%; }
+.pad .n { fill: rgba(10, 10, 12, .78); }
+.pad.dim { opacity: .45; }
+
+/* ---------- small parts ---------- */
+.select { border: 0; border-radius: 12px; background-color: var(--bg-2); box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35); }
+.select:hover { box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35), inset 0 0 0 2px var(--sky); }
+.binds { border: 0; border-radius: 14px; background: var(--bg-2); }
+.brow { border-top-color: var(--line); }
+.fchip { border: 0; background: var(--card-2); box-shadow: 0 4px 0 var(--edge); }
+.fchip.cur { box-shadow: 0 6px 0 var(--edge), inset 0 0 0 2px var(--c); }
+.pr-log span { border: 0; background: var(--card-2); }
+.pr-log span.ok { box-shadow: inset 0 0 0 1.5px rgba(61, 220, 151, .55); }
+.pr-log span.meh { box-shadow: inset 0 0 0 1.5px rgba(255, 210, 63, .5); }
+.pr-log span.no { box-shadow: inset 0 0 0 1.5px rgba(255, 107, 107, .5); }
+.exres { border: 0; border-radius: 16px; box-shadow: inset 0 0 0 2px var(--mint); }
+.exres.t-good { box-shadow: inset 0 0 0 2px var(--yellow); }
+.exres.t-low { box-shadow: inset 0 0 0 2px var(--coral); }
+.tile { border-radius: 14px; box-shadow: 0 4px 0 var(--edge); }
+.tile strong { border-radius: 10px; background: var(--bg-2); }
+.emblem-core { border-radius: 30px; }
+.emblem-stars { border: 0; background: var(--card); box-shadow: 0 3px 0 var(--edge); }
+.prize { border: 0; box-shadow: inset 0 0 0 2px rgba(255, 210, 63, .6); }
+.step-list li { border: 0; background: var(--card-2); }
+.toast { color: #121314; border-radius: 12px; box-shadow: 0 6px 0 #9d9b95, 0 14px 30px rgba(0, 0, 0, .45); }
+
+/* quick play tiles: blocks with the chapter's colour on the icon and the cut corner */
+.qtile { border: 0; border-radius: 18px; background: var(--card); box-shadow: 0 5px 0 var(--edge);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% + 10px), 0 calc(100% + 10px)); }
+.qtile:hover { background: var(--card-2); border: 0; transform: translateY(-2px); box-shadow: 0 7px 0 var(--edge); }
+.qtile:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); }
+.qt-ico { border-radius: 12px; box-shadow: 0 3px 0 var(--acd); }
+
+/* the logo: the board in colour */
+.logo.board { width: 52px; height: 32px; }
+.logo.board .padglyph { width: 100%; height: 100%; }
+.logo.board .pg-body { fill: var(--plate); }
+.brand.big .logo.board { width: 76px; height: 46px; }
+@media (max-width: 440px) { .top .logo.board { width: 44px; height: 27px; } }
+.pads-busy [data-pad] .padglyph { opacity: .3; }
+
+/* EN / FR switch: two keys side by side */
+.langsw { display: inline-flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--card); box-shadow: 0 3px 0 var(--edge); flex: none; }
+.lang { min-width: 36px; min-height: 34px; padding: 0 8px; border-radius: 9px; font: 800 13px var(--display); font-stretch: 112%; color: var(--mute); }
+.lang:hover { color: var(--ink); background: var(--card-2); }
+.lang.on { background: var(--ink); color: #121314; box-shadow: 0 2px 0 #9d9b95; }
+.onboard-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.settings .row-end h3 { margin-bottom: 2px; }
+@media (max-width: 440px) { .lang { min-width: 30px; padding: 0 6px; font-size: 12px; } }
+/* phones: the header has no room; the switch stays on the first screen and in Settings */
+@media (max-width: 600px) { .chips .langsw, .chips .inchip small { display: none; } .chips { gap: 5px; } .chips .chip { padding-left: 8px; padding-right: 8px; } }

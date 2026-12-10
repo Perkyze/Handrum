@@ -43,6 +43,17 @@
     return roundedPoly([...tl, ...tr, ...br, ...bl], Math.max(4, (P.big ? 18 : 13) + g));
   }
 
+  // A tiny Handpad with one pad lit: put on a button that this pad presses, so you know which button to hit.
+  // padGlyph('all') lights every pad in its colour (the logo).
+  function padGlyph(id) {
+    let s = '<svg class="padglyph" viewBox="-14 -14 888 528" aria-hidden="true"><rect x="-10" y="-10" width="880" height="520" rx="70" class="pg-body"/>';
+    Object.keys(PADS).forEach((k) => {
+      const on = id === 'all' || k === id;
+      s += '<path d="' + padPath(PADS[k], 0) + '"' + (on ? ' fill="' + K.byId(k).color + '" class="pg-on"' : ' class="pg-off"') + '/>';
+    });
+    return s + '</svg>';
+  }
+
   // A pad's outline centred on 0,0, for drawing it at any size elsewhere (the note highway): an SVG path and the
   // half-size of its longer side, so scaling by r / half fits it in a circle-sized box of radius r.
   const shapes = {};
@@ -126,5 +137,5 @@
     return s + '</svg>';
   }
 
-  window.Render = { kit, grid, beats, viewPic, esc, PADS, padShape };
+  window.Render = { kit, grid, beats, viewPic, esc, PADS, padShape, padGlyph };
 })();

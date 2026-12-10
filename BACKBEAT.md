@@ -49,6 +49,27 @@ and a hit monitor) and **Settings**. Built desktop-first, still responsive:
   Progress lives in localStorage (per browser). Saves from the old 7-drum curriculum are migrated: lessons that
   were merged carry their stars over, and old custom binds are reset.
 
+## The Handpad works the app
+
+The two round buttons at the top corners drive the screens: **Ride** (top right) presses the screen's blue button
+(Next, Start, Back to the trail, Start lesson…) and **Tom 1** (top left) goes back. Every button they press carries a
+tiny Handpad with that pad lit. While the game itself listens to the pads (a round running, a "try it" card that
+lights those pads) they don't navigate, and the tiny boards dim. On the keyboard that's 0 and 2.
+
+## Look
+
+`css/handpad.css` (loaded last) gives the app the board's look: a charcoal desk, solid blocks with a hard edge you
+press down onto, one cut corner like the pads, the grey plate, orange for the left hand and blue for the right, the
+Archivo typeface, no glass and no violet. Remove its <link> in index.html to get the old look back.
+
+## English and French
+
+The EN / FR switch sits in the header (on phones: on the first screen and in Settings → Language). The choice is
+remembered; `?lang=fr` or `?lang=en` in the address forces one, and a French browser starts in French.
+The app is written in English and `js/i18n.js` translates text as it lands on the page, from the list in
+`js/i18n-fr.js` (exact sentences, plus patterns for text with numbers in it). To change a French line, edit it there;
+a new English line with no French entry simply shows in English. `I18n.missing` in the console lists what had none.
+
 ## Inputs and binds
 
 Every input ends up in the same place, so they all play the game:
