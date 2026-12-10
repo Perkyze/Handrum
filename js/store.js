@@ -8,9 +8,9 @@
     practice: {},                             // groove key -> { best (fastest BPM at 90 %+), dialed (hit the target tempo) }
     xp: 0, trophies: [], opened: [], seen: [],
     days: [],                                 // ISO dates with at least one lesson or practice played
-    // allLanes: the note highway shows all eight pads' lanes, not only the drums the groove plays
+    // lanes: 'all' shows every pad's lane on the note highway (the default); 'used' only the drums the groove plays
     // view: how the note highway runs: 'horizontal' (gems slide right to left) or 'vertical' (gems fall into lanes laid out like your hands)
-    settings: { daw: 'handpad', custom: null, offset: 0, volume: 0.8, click: 0.6, guide: true, view: 'horizontal', allLanes: false },
+    settings: { daw: 'handpad', custom: null, offset: 0, volume: 0.8, click: 0.6, guide: true, view: 'horizontal', lanes: 'all' },
   });
   let cache = null;
   function load() {
@@ -20,6 +20,7 @@
     const d = DEF();
     cache = s ? Object.assign(d, s, { settings: Object.assign(d.settings, s.settings || {}) }) : d;
     if (cache.v < 2) { migrate(cache); save(); }
+    delete cache.settings.allLanes;   // replaced by settings.lanes, which defaults to every pad
     return cache;
   }
   // v1 → v2: the 8-pad Handpad kit and the shorter lessons. Keep lessons that still exist, recount trophies,

@@ -27,7 +27,7 @@
     const patSteps = Math.ceil(P.steps / perBar) * perBar;
     // one lane per drum the pattern uses, or (the "every pad" option, saved for every highway) all eight
     const used = K.DRUMS.filter((d) => P.notes.some((n) => n.id === d.id));
-    const allLanes = () => !!window.Store.load().settings.allLanes;
+    const allLanes = () => window.Store.load().settings.lanes !== 'used';
     let lanes = used, laneOf = {};
     function setLanes() {
       lanes = allLanes() ? K.DRUMS.slice() : used;
@@ -54,7 +54,7 @@
       type: 'button', class: 'hw-all', title: 'Every pad: show all eight lanes, even the ones this groove doesn’t play',
       'aria-label': 'Show every pad', 'aria-pressed': String(allLanes()),
       onclick: (e) => {
-        window.Store.update((s) => { s.settings.allLanes = !s.settings.allLanes; });
+        window.Store.update((s) => { s.settings.lanes = s.settings.lanes === 'used' ? 'all' : 'used'; });
         e.currentTarget.blur();
         setLanes();
         if (mode !== 'idle' && hooks.target) hooks.target(lanes.map((d) => d.id));
