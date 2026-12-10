@@ -21,6 +21,7 @@
   --sky-t: rgba(76, 201, 240, .1);   /* a selected block's tint */
   --violet: #4cc9f0;          /* old accent, now the right hand's blue */
   --paper-ink: #1c1d1f;
+  --logo: 'Syncopate', 'Archivo', sans-serif;
   --display: 'Archivo', 'Arial Black', system-ui, sans-serif;
   --body: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --cut: 18px;                /* the cut corner on cards */
@@ -156,7 +157,9 @@ button.chip:hover { background: var(--card-2); border-color: var(--line-3); }
 
 /* ---------- the on-screen pad and the logo: a black board, the pads in their colours ---------- */
 .kit-body { fill: var(--board); stroke: var(--line-2); stroke-width: 2; }
-.kit-mark { fill: rgba(255, 255, 255, .13); font-stretch: 120%; }
+/* the board's printed wordmark and the Handrum name in the top bar, in the logo face (Syncopate Bold) */
+.kit-mark { fill: rgba(255, 255, 255, .16); font: 700 21px var(--logo); letter-spacing: .22em; }
+.brand > span { font-family: var(--logo); font-weight: 700; font-stretch: normal; font-size: .78em; letter-spacing: .04em; }
 .pad .n { fill: rgba(10, 10, 12, .78); }
 .pad.dim { opacity: .45; }
 

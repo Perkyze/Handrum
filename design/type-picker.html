@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backbeat type picker</title>
+<meta name="description" content="Fifteen free typefaces to set Backbeat in, each tried live on a practice screen beside the Syncopate Handpad wordmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Unbounded:wght@400..900&family=Archivo:wdth,wght@62..125,400..900&family=Anybody:wdth,wght@50..150,400..900&family=Chakra+Petch:wght@400;600;700&family=Space+Grotesk:wght@400..700&family=Hanken+Grotesk:wght@400..900&family=Manrope:wght@400..800&family=Sora:wght@400..800&family=Inter:opsz,wght@14..32,400..900&family=Fragment+Mono&display=swap" rel="stylesheet">
+<!-- Fontshare drops families from one combined request, so each loads on its own -->
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio sheet for the team: calm, factual, in the app's own colours.
+   IDEA: the type tray of the Handpad itself: each candidate is pressed into a real Backbeat practice card.
+   PICTURE: one large live practice card at the top, re-set in whichever pairing you click.
+   COLOUR and TYPE: the app's charcoal desk, grey plate, orange left hand, blue right hand; Syncopate only for the wordmark.
+   LAYOUT: live card first, then the fifteen as a grid of specimen cards, filters above, sources at the end. */
+:root {
+  --bg: #121314; --bg-2: #1a1b1d; --card: #222326; --card-2: #2b2c30; --edge: #0a0a0b; --line: #33353a;
+  --ink: #f2f0eb; --mute: #9a9ca2; --plate: #8d8f92; --plate-d: #6f7174;
+  --orange: #ff9f43; --orange-d: #c66e17; --sky: #4cc9f0; --sky-d: #2489b0; --yellow: #ffd23f;
+  --logo: 'Syncopate', sans-serif;
+  --h: 'Archivo', sans-serif; --t: 'Archivo', sans-serif; --hw: 800; --hs: 100%;
+  --n: var(--h);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 'Inter', system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: var(--sky); }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.05; text-wrap: balance; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.band { padding: clamp(28px, 4vw, 56px) max(5vw, 16px); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+
+/* ---------- top: the wordmark and the live card ---------- */
+.top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.mark { font: 700 clamp(30px, 5vw, 58px)/1 var(--logo); letter-spacing: .08em; }
+.mark span { color: var(--orange); }
+.mark span + span { color: var(--sky); }
+.lead { margin-top: 18px; color: #cfcdc7; font-size: 17px; max-width: 52ch; }
+.now { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--mute); }
+.now b { color: var(--ink); }
+.pill { padding: 6px 10px; border-radius: 10px; background: var(--card); box-shadow: 0 3px 0 var(--edge); color: var(--ink); font-weight: 600; }
+.toggles { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tg { padding: 8px 12px; border-radius: 11px; background: var(--card); box-shadow: 0 3px 0 var(--edge); font-size: 14px; font-weight: 600; min-height: 40px; }
+.tg[aria-pressed="true"] { background: var(--sky); color: #04222e; box-shadow: 0 3px 0 var(--sky-d); }
+
+/* the practice card, set in the chosen pairing */
+.app { background: var(--card); border-radius: 22px; padding: 22px; box-shadow: 0 8px 0 var(--edge), 0 24px 50px rgba(0, 0, 0, .45); font-family: var(--t); }
+.app .eb { font: 700 12px var(--t); letter-spacing: .06em; color: var(--mute); }
+.app h2 { font: var(--hw) clamp(30px, 4vw, 42px)/1.02 var(--h); font-stretch: var(--hs); margin-top: 6px; letter-spacing: -.01em; }
+.app .sub { margin-top: 8px; color: #c3c1bb; font-size: 15px; }
+.tempo { margin-top: 16px; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: var(--bg-2); }
+.bpm { font: 700 40px/1 var(--n); color: var(--yellow); font-variant-numeric: tabular-nums; }
+.bpm small { display: block; font: 700 10px var(--t); letter-spacing: .14em; color: var(--mute); margin-top: 4px; text-align: center; }
+.meter { flex: 1; height: 8px; border-radius: 6px; background: #34363b; overflow: hidden; }
+.meter i { display: block; width: 62%; height: 100%; background: var(--yellow); border-radius: 6px; }
+.stat { font: 700 13px var(--t); color: var(--mute); white-space: nowrap; }
+.stat b { font-family: var(--n); color: #3ddc97; font-size: 15px; }
+.lanes { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lane { padding: 10px; border-radius: 12px; background: var(--bg-2); border-top: 4px solid var(--c); }
+.lane b { display: block; font: 700 15px var(--h); font-stretch: var(--hs); }
+.lane span { font-size: 12px; color: var(--c); font-weight: 600; }
+.row { margin-top: 16px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.btn { padding: 12px 22px; border-radius: 14px; background: var(--sky); color: #04222e; font: 800 18px var(--h); font-stretch: var(--hs); box-shadow: 0 5px 0 var(--sky-d); }
+.ghost { padding: 12px 18px; border-radius: 14px; background: var(--card-2); font: 700 16px var(--h); font-stretch: var(--hs); box-shadow: 0 5px 0 var(--edge); }
+.plate { margin-top: 16px; border-radius: 16px; background: var(--plate); border: 3px solid var(--plate-d); padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+.plate i { width: 26px; height: 26px; border-radius: 7px; background: var(--c); box-shadow: 0 4px 0 var(--d); flex: none; }
+.plate i:first-child { border-radius: 50%; }
+.plate .w { flex: 1; text-align: center; font: 700 15px var(--logo); letter-spacing: .22em; color: rgba(0, 0, 0, .32); }
+
+/* ---------- the fifteen ---------- */
+.head2 { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+.head2 h2 { font: 800 clamp(26px, 3.4vw, 36px)/1.05 'Inter', sans-serif; }
+.head2 p { color: var(--mute); max-width: 60ch; margin-top: 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.f { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px; background: var(--card); box-shadow: 0 5px 0 var(--edge); text-align: left; }
+.f:hover { background: #26272b; }
+.f.on { outline: 3px solid var(--sky); outline-offset: -3px; }
+.f .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--mute); }
+.f .meta b { color: var(--ink); font-size: 15px; font-family: 'Inter', sans-serif; }
+.f .role { padding: 3px 8px; border-radius: 8px; background: var(--card-2); color: var(--c, var(--ink)); font-weight: 700; font-size: 12px; white-space: nowrap; align-self: start; }
+.f .spec { padding: 14px; border-radius: 12px; background: var(--bg-2); }
+.f .spec .sm { font: 700 11px var(--logo); letter-spacing: .2em; color: var(--mute); }
+.f .spec .big { margin-top: 6px; font-size: 30px; line-height: 1.04; }
+.f .spec .txt { margin-top: 6px; font-size: 15px; color: #cfcdc7; line-height: 1.45; }
+.f .spec .num { margin-top: 8px; font-size: 22px; color: var(--yellow); font-variant-numeric: tabular-nums; }
+.f .why { font-size: 14.5px; color: #d6d4ce; }
+.f .acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: auto; }
+.f .try { padding: 9px 14px; border-radius: 11px; background: var(--sky); color: #04222e; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 var(--sky-d); min-height: 40px; }
+.f .star { padding: 9px 12px; border-radius: 11px; background: var(--card-2); font-weight: 700; font-size: 14px; min-height: 40px; box-shadow: 0 3px 0 var(--edge); }
+.f .star[aria-pressed="true"] { background: var(--orange); color: #2a1300; box-shadow: 0 3px 0 var(--orange-d); }
+.f .src { font-size: 13px; color: var(--mute); margin-left: auto; }
+.empty { color: var(--mute); padding: 24px 0; }
+
+/* ---------- picks and sources ---------- */
+.rec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rec div { padding: 18px; border-radius: 18px; background: var(--bg-2); border-top: 4px solid var(--c); }
+.rec h3 { font: 800 19px 'Inter', sans-serif; }
+.rec p { margin-top: 8px; color: #d6d4ce; font-size: 15px; }
+.notes { margin-top: 28px; color: var(--mute); font-size: 14px; max-width: 80ch; display: grid; gap: 8px; }
+@media (max-width: 860px) { .top { grid-template-columns: 1fr; } .rec { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .lanes { grid-template-columns: 1fr; } .tempo { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: no-preference) { .app h2, .app .lane b, .app .btn { transition: font-size .2s; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1 class="mark">HAND<span>P</span><span>AD</span></h1>
+      <p class="lead">Syncopate stays for the Handpad wordmark. Here are fifteen free faces for the rest of Backbeat. Pick one and the practice card on the right is set in it, next to the Syncopate mark.</p>
+      <p class="now">Showing: <b id="nowName">Archivo (current)</b> <span class="pill" id="nowPair">Archivo + Archivo</span></p>
+      <div class="toggles">
+        <button class="tg" id="tgMono" aria-pressed="false">Numbers in Fragment Mono</button>
+        <button class="tg" id="tgFr" aria-pressed="false">French text</button>
+      </div>
+    </div>
+    <div class="app" id="app" aria-label="Backbeat practice card set in the chosen typefaces">
+      <p class="eb" data-en="PRACTICE · YOUR FIRST BEAT" data-fr="PRATIQUE · TON PREMIER BEAT"></p>
+      <h2 data-en="The rock beat" data-fr="Le beat rock"></h2>
+      <p class="sub" data-en="It loops, with a count-in each round. Score 90% and the next round is 5 BPM faster." data-fr="Ça tourne en boucle, avec un décompte à chaque tour. Fais 90 % et le tour suivant va 5 BPM plus vite."></p>
+      <div class="tempo">
+        <div class="bpm">85<small>BPM</small></div>
+        <div class="meter"><i></i></div>
+        <div class="stat"><b>94%</b> <span data-en="last round" data-fr="dernier tour"></span></div>
+      </div>
+      <div class="lanes">
+        <div class="lane" style="--c: var(--orange)"><b data-en="Snare" data-fr="Caisse claire"></b><span data-en="Left thumb" data-fr="Pouce gauche"></span></div>
+        <div class="lane" style="--c: var(--sky)"><b data-en="Kick" data-fr="Grosse caisse"></b><span data-en="Right thumb" data-fr="Pouce droit"></span></div>
+        <div class="lane" style="--c: var(--sky)"><b data-en="Hi-hat" data-fr="Hi-hat"></b><span data-en="Right middle" data-fr="Majeur droit"></span></div>
+      </div>
+      <div class="row">
+        <button class="ghost" tabindex="-1" data-en="Hear it first" data-fr="Écouter d’abord"></button>
+        <button class="btn" tabindex="-1" data-en="Start" data-fr="Commencer"></button>
+      </div>
+      <div class="plate" aria-hidden="true">
+        <i style="--c: var(--orange); --d: var(--orange-d)"></i><i style="--c: var(--orange); --d: var(--orange-d)"></i>
+        <span class="w">HANDPAD</span>
+        <i style="--c: var(--sky); --d: var(--sky-d)"></i><i style="--c: var(--sky); --d: var(--sky-d)"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top: 8px">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <h2>Fifteen faces that sit well beside Syncopate</h2>
+        <p>Syncopate is wide, geometric and all about capitals. Next to it you want either a calm grotesk that lets it lead, or a wide face that echoes it in headings without copying it. Every one here is free for web and commercial use.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by role">
+        <button class="tg" data-f="all" aria-pressed="true">All 15</button>
+        <button class="tg" data-f="Headings" aria-pressed="false">Headings</button>
+        <button class="tg" data-f="Text" aria-pressed="false">Text</button>
+        <button class="tg" data-f="Numbers" aria-pressed="false">Numbers</button>
+        <button class="tg" data-f="star" aria-pressed="false">Starred</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No starred faces yet. Star the ones you like to compare them with your team.</p>
+  </div>
+</main>
+
+<section class="band" style="background: var(--bg-2)">
+  <div class="wrap">
+    <div class="head2"><div><h2>Where I would start</h2><p>Three sets, from quiet to loud. Each keeps Syncopate as the only face in capitals with wide tracking.</p></div></div>
+    <div class="rec">
+      <div style="--c: var(--sky)"><h3>Quiet: General Sans everywhere</h3><p>One family for headings and text, numbers in Fragment Mono. Syncopate is the only loud thing, so the brand reads clearly. Closest to how Backbeat looks today, but warmer than Archivo.</p></div>
+      <div style="--c: var(--orange)"><h3>Game: Unbounded + Satoshi</h3><p>Unbounded's wide, rounded shapes echo Syncopate and the chunky pads; Satoshi keeps lessons easy to read. Best fit for the rhythm-game side.</p></div>
+      <div style="--c: var(--yellow)"><h3>Hardware: Chakra Petch + Space Grotesk</h3><p>Chakra Petch has cut corners like the Handpad's floor tom, snare and kick. Space Grotesk adds a slight technical feel for body text. Good if the board itself leads the brand.</p></div>
+    </div>
+    <div class="notes">
+      <p>Sources: Awwwards' typography filter and Fontshare's most-used families (Satoshi, Clash Display, General Sans, Cabinet Grotesk, Switzer), 2026 trend round-ups from Made Good Designs and Creative Boom (the softer "bouba" grotesks: General Sans, Switzer, Cabinet Grotesk, Hanken Grotesk), and Google Fonts for the open-source faces.</p>
+      <p>Licences: Google Fonts faces are under the SIL Open Font License. Fontshare faces are under the ITF Free Font License, free for personal and commercial use; check fontshare.com before redistributing the files themselves. Left out on purpose: Michroma and Orbitron (too close to Syncopate), and Pangram Pangram faces such as Neue Montreal (free only for personal use).</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  // role colours: headings orange, text blue, numbers yellow
+  const RC = { Headings: 'var(--orange)', Text: 'var(--sky)', Numbers: 'var(--yellow)' };
+  const G = 'Google Fonts', FS = 'Fontshare';
+  // h: heading face, t: text face shown with it, hw: heading weight, hs: heading width (font-stretch)
+  const FONTS = [
+    { name: 'Unbounded', role: 'Headings', src: G, url: 'https://fonts.google.com/specimen/Unbounded', h: 'Unbounded', t: 'Satoshi', hw: 800, why: 'Wide and rounded: the same stance as Syncopate, but friendlier, like the pads. Strong for lesson titles and scores.' },
+    { name: 'Clash Display', role: 'Headings', src: FS, url: 'https://www.fontshare.com/fonts/clash-display', h: 'Clash Display', t: 'General Sans', hw: 700, why: 'An Awwwards and Fontshare favourite. Sharp, compact and confident; use it only big, with a softer text face under it.' },
+    { name: 'Archivo Expanded', role: 'Headings', src: G, url: 'https://fonts.google.com/specimen/Archivo', h: 'Archivo', t: 'Archivo', hw: 800, hs: '125%', why: 'What Backbeat uses now, pushed to its widest. No new font to load, and the width rhymes with Syncopate.' },
+    { name: 'Anybody', role: 'Headings', src: G, url: 'https://fonts.google.com/specimen/Anybody', h: 'Anybody', t: 'Hanken Grotesk', hw: 800, hs: '130%', why: 'A variable width from narrow to very wide, with a slightly gamey shape. Wide for titles, narrow for tight lane labels.' },
+    { name: 'Chakra Petch', role: 'Headings', src: G, url: 'https://fonts.google.com/specimen/Chakra+Petch', h: 'Chakra Petch', t: 'Space Grotesk', hw: 700, why: 'Square letters with clipped corners, like the floor tom, snare and kick. Reads as hardware without turning sci-fi.' },
+    { name: 'Cabinet Grotesk', role: 'Headings', src: FS, url: 'https://www.fontshare.com/fonts/cabinet-grotesk', h: 'Cabinet Grotesk', t: 'Satoshi', hw: 800, why: 'A grotesk with character and very black weights. Looks great on the chunky buttons.' },
+    { name: 'Satoshi', role: 'Text', src: FS, url: 'https://www.fontshare.com/fonts/satoshi', h: 'Satoshi', t: 'Satoshi', hw: 900, why: 'Fontshare’s most used family. Geometric like Syncopate but easy to read in long lesson text.' },
+    { name: 'General Sans', role: 'Text', src: FS, url: 'https://www.fontshare.com/fonts/general-sans', h: 'General Sans', t: 'General Sans', hw: 700, why: 'A calm, slightly soft grotesk that works from captions to titles. The easiest one family for the whole app.' },
+    { name: 'Switzer', role: 'Text', src: FS, url: 'https://www.fontshare.com/fonts/switzer', h: 'Switzer', t: 'Switzer', hw: 800, why: 'Swiss-style and neutral with friendly curves. Very clean at small sizes, so hints and settings stay readable.' },
+    { name: 'Space Grotesk', role: 'Text', src: G, url: 'https://fonts.google.com/specimen/Space+Grotesk', h: 'Space Grotesk', t: 'Space Grotesk', hw: 700, why: 'Quirky details from its mono origins give a technical, studio-gear feel. Pairs well with the MIDI and DAW screens.' },
+    { name: 'Hanken Grotesk', role: 'Text', src: G, url: 'https://fonts.google.com/specimen/Hanken+Grotesk', h: 'Hanken Grotesk', t: 'Hanken Grotesk', hw: 800, why: 'An open-source take on the soft grotesk trend. Warm and very readable, with weights up to black.' },
+    { name: 'Manrope', role: 'Text', src: G, url: 'https://fonts.google.com/specimen/Manrope', h: 'Manrope', t: 'Manrope', hw: 800, why: 'Rounded geometric shapes with tight, even spacing. Good where text sits on coloured blocks.' },
+    { name: 'Sora', role: 'Text', src: G, url: 'https://fonts.google.com/specimen/Sora', h: 'Sora', t: 'Sora', hw: 700, why: 'Wide-ish geometric forms that echo Syncopate’s circles, but in lowercase. Ties text to the logo.' },
+    { name: 'Inter', role: 'Text', src: G, url: 'https://fonts.google.com/specimen/Inter', h: 'Inter', t: 'Inter', hw: 800, why: 'The text face in the team’s Figma brand. The safe baseline: clear everywhere, but the most common face on the web.' },
+    { name: 'Fragment Mono', role: 'Numbers', src: G, url: 'https://fonts.google.com/specimen/Fragment+Mono', h: 'Fragment Mono', t: 'General Sans', hw: 400, mono: true, why: 'Listed in Awwwards’ type filters. A mono with grotesk shapes, for BPM, scores, timers and key caps that should not jump around.' },
+  ];
+
+  let stars = [];
+  try { stars = JSON.parse(localStorage.getItem('bb-type-stars') || '[]'); } catch (e) { stars = []; }
+  const saveStars = () => { try { localStorage.setItem('bb-type-stars', JSON.stringify(stars)); } catch (e) {} };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ff = (f) => "'" + f + "', sans-serif";
+
+  const root = document.documentElement, grid = document.getElementById('grid'), empty = document.getElementById('empty');
+  let current = null, filter = 'all', mono = false, fr = false;
+
+  function apply(f) {
+    current = f;
+    root.style.setProperty('--h', f ? ff(f.h) : "'Archivo', sans-serif");
+    root.style.setProperty('--t', f ? ff(f.t) : "'Archivo', sans-serif");
+    root.style.setProperty('--hw', f ? f.hw : 800);
+    root.style.setProperty('--hs', f && f.hs ? f.hs : '100%');
+    root.style.setProperty('--n', mono || (f && f.mono) ? "'Fragment Mono', monospace" : 'var(--h)');
+    document.getElementById('nowName').textContent = f ? f.name : 'Archivo (current)';
+    document.getElementById('nowPair').textContent = f ? f.h + (f.hs ? ' wide' : '') + ' + ' + f.t : 'Archivo + Archivo';
+    grid.querySelectorAll('.f').forEach((c) => c.classList.toggle('on', !!f && c.dataset.name === f.name));
+  }
+
+  function render() {
+    const list = FONTS.filter((f) => filter === 'all' || (filter === 'star' ? stars.includes(f.name) : f.role === filter));
+    grid.innerHTML = list.map((f) => {
+      const on = stars.includes(f.name);
+      const big = 'font-family:' + esc(ff(f.h)) + ';font-weight:' + f.hw + (f.hs ? ';font-stretch:' + f.hs : '');
+      return '<article class="f' + (current && current.name === f.name ? ' on' : '') + '" data-name="' + esc(f.name) + '" style="--c:' + RC[f.role] + '">' +
+        '<div class="meta"><div><b>' + esc(f.name) + '</b><br>' + esc(f.role === 'Numbers' ? 'Numbers, with ' + f.t : f.h === f.t ? 'One family' : 'With ' + f.t) + '</div><span class="role">' + f.role + '</span></div>' +
+        '<div class="spec"><div class="sm">HANDPAD</div>' +
+        '<div class="big" style="' + big + '">' + (f.mono ? '85 BPM · 94%' : 'The rock beat') + '</div>' +
+        '<div class="txt" style="font-family:' + esc(ff(f.t)) + '">Hit each gem as it reaches the line. Your left thumb plays the snare.</div>' +
+        '<div class="num" style="font-family:' + esc(ff(f.h)) + ';font-weight:' + Math.min(f.hw, 700) + '">0123456789</div></div>' +
+        '<p class="why">' + esc(f.why) + '</p>' +
+        '<div class="acts"><button class="try" data-try="' + esc(f.name) + '">Try on the card</button>' +
+        '<button class="star" data-star="' + esc(f.name) + '" aria-pressed="' + on + '">' + (on ? '★ Starred' : '☆ Star') + '</button>' +
+        '<a class="src" href="' + esc(f.url) + '">' + esc(f.src) + '</a></div></article>';
+    }).join('');
+    empty.hidden = list.length > 0;
+  }
+
+  grid.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-try]'), s = e.target.closest('[data-star]');
+    if (t) { apply(FONTS.find((f) => f.name === t.dataset.try)); document.getElementById('app').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }
+    if (s) {
+      const n = s.dataset.star;
+      stars = stars.includes(n) ? stars.filter((x) => x !== n) : stars.concat(n);
+      saveStars(); render();
+    }
+  });
+  document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    filter = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  document.getElementById('tgMono').addEventListener('click', (e) => { mono = !mono; e.currentTarget.setAttribute('aria-pressed', String(mono)); apply(current); });
+  const lang = () => document.querySelectorAll('#app [data-en]').forEach((n) => { n.textContent = fr ? n.dataset.fr : n.dataset.en; });
+  document.getElementById('tgFr').addEventListener('click', (e) => { fr = !fr; e.currentTarget.setAttribute('aria-pressed', String(fr)); lang(); });
+
+  lang(); render(); apply(null);
+}
+</script>
+</body>
+</html>
