@@ -149,6 +149,18 @@
     el.target = (ids) => {
       const set = new Set(ids || []);
       el.querySelectorAll('.pad').forEach((p) => { p.classList.toggle('lit', set.has(p.dataset.id)); p.classList.toggle('dim', set.size > 0 && !set.has(p.dataset.id)); });
+      // one drum to find: show the finger for it too
+      el.next(set.size === 1 ? ids : []);
+    };
+    // the drum(s) to play next: their pads glow and the finger that plays each lights up on the hands
+    let nextKey = '';
+    el.next = (ids) => {
+      const set = new Set(ids || []), key = [...set].sort().join();
+      if (key === nextKey) return;
+      nextKey = key;
+      el.classList.toggle('cueing', set.size > 0);
+      el.querySelectorAll('.pad').forEach((p) => p.classList.toggle('next', set.has(p.dataset.id)));
+      el.querySelectorAll('.fg').forEach((f) => f.classList.toggle('on', set.has(f.dataset.id)));
     };
     return el;
   }
@@ -748,7 +760,7 @@
       setCtrls();
       later(() => { const b = ctrls.querySelector('.btn'); if (b) b.focus({ preventScroll: true }); }, 50);
     }
-    const hooks = { done, target: (ids) => kit.target(ids), previewed: () => { phase = 'ready'; setCtrls(); } };
+    const hooks = { done, target: (ids) => kit.target(ids), next: (ids) => kit.next(ids), previewed: () => { phase = 'ready'; setCtrls(); } };
     engine = ex.t === 'find' ? PL.find(ex, hooks) : ex.t === 'ear' ? PL.ear(ex, hooks) : PL.highway(ex, hooks);
 
     function start() { A.unlock(); resBox.className = 'exres'; phase = 'run'; setCtrls(); engine.start(); }
@@ -870,7 +882,7 @@
     }
     function build() {
       if (engine) engine.stop();
-      engine = PL.highway({ pat: ex.pat, bpm, div, loops: bars > 1 ? 1 : 2 }, { done, target: (ids) => kit.target(ids) });
+      engine = PL.highway({ pat: ex.pat, bpm, div, loops: bars > 1 ? 1 : 2 }, { done, target: (ids) => kit.target(ids), next: (ids) => kit.next(ids) });
       holder.replaceChildren(engine.el);
     }
     function go() { clearTimeout(timer); A.unlock(); going = true; build(); engine.start(); setCtrls(); }

@@ -1,6 +1,7 @@
 /* Backbeat — the three kinds of exercise.
    Each returns { el, start(), stop() } and calls hooks.done({ acc, ... }) when finished.
-   hooks.target(ids) tells the screen which kit pads to light up. Hits arrive through Kit.on(). */
+   hooks.target(ids) tells the screen which kit pads to light up, hooks.next(ids) which drums come next (the board
+   lights the finger that plays each). Hits arrive through Kit.on(). */
 (function () {
   'use strict';
   const { h, clamp } = window.Dom;
@@ -176,8 +177,23 @@
           }
         }
       }
+      cue(now);
       draw(now);
       if (now > end + 0.5) finish();
+    }
+
+    // the next drum(s) to hit, for the board to light the finger that plays each: the earliest notes not played yet
+    // (while a bar plays itself, the earliest still to sound)
+    function cue(now) {
+      if (!hooks.next) return;
+      let t = Infinity;
+      const ids = [];
+      for (const n of notes) {
+        if (n.j || (n.demo ? n.t + lat < now : mode !== 'run')) continue;
+        if (n.t > t + 0.01) break;
+        t = n.t; ids.push(n.id);
+      }
+      hooks.next(ids);
     }
 
     function finish() {
@@ -193,6 +209,7 @@
 
     function stop(quiet) {
       cancelAnimationFrame(raf);
+      if (hooks.next) hooks.next([]);
       if (off) { off(); off = null; }
       if (mode !== 'idle') A.stop();
       mode = 'idle';
@@ -205,13 +222,14 @@
     // horizontal: along = x (the future is to the right), across = y, drum names in a column on the left.
     // vertical: along = y (the future is up), across = x, drum names and keys in a strip under the hit line.
     let Wd = 0, Ht = 0, dpr = 1, G = null;
-    const TOP = 24, FOOT = 76, HAND_GAP = 14;
+    const TOP = 24, FOOT = 96, HAND_GAP = 14;
+    const FINGER = { thumb: 'Thumb', index: 'Index', middle: 'Middle', ring: 'Ring' };
     let LABEL = 64;
     // canvas text isn't on the page, so it is translated here
     const T = (str) => (window.I18n ? window.I18n.t(str) : str);
     function layout() {
       const n = lanes.length;
-      LABEL = window.I18n && window.I18n.lang === 'fr' ? 86 : 64;   // French drum names are longer
+      LABEL = window.I18n && window.I18n.lang === 'fr' ? 118 : 96;   // name and finger, then the hand; French names are longer
       if (viewOf() !== 'vertical') {
         const lh = Wd < 420 ? 38 : 44;
         Ht = TOP + n * lh + 8;
@@ -368,20 +386,25 @@
           const y = c[i];
           ctx.fillStyle = d.color; ctx.fillRect(0, y - sz / 2 + 4, 4, sz - 8);
           ctx.textAlign = 'left'; font('700', 12); ctx.fillStyle = '#f2f0eb';
-          ctx.fillText(T(d.short || d.name), 10, y - 4, LABEL - 14);
-          ctx.fillStyle = d.color; ctx.fill(padAt(d.id, 18, y + 10, 7));
+          ctx.fillText(T(d.short || d.name), 10, y - 3, LABEL - 40);
+          font('700', 9); ctx.fillStyle = d.color;
+          ctx.fillText(T(FINGER[d.finger]), 10, y + 11, LABEL - 40);
+          // the hand that plays it, with the finger lit, at the right of the label
+          if (window.Render.drawHand) window.Render.drawHand(ctx, LABEL - 16, y, Math.min(sz - 6, 34), d);
         });
       } else {
-        // under each lane: the drum, then its pad's shape; under each hand's lanes, which hand
+        // under each lane: the drum, then a little hand with the finger that plays it lit and that finger's name;
+        // under each hand's lanes, which hand
         ctx.fillRect(0, a1, Wd, Ht - a1);
         ctx.textAlign = 'center';
         lanes.forEach((d, i) => {
-          const x = c[i], kw = Math.min(sz - 12, 36), kh = 24, ky = a1 + 26;
+          const x = c[i];
           ctx.fillStyle = d.color; ctx.fillRect(x - sz / 2 + 4, a1, sz - 8, 4);
           font('700', sz < 50 ? 10 : 11); ctx.fillStyle = '#f2f0eb';
           ctx.fillText(T(d.short || d.name), x, a1 + 19, sz - 4);
-          const cap = padAt(d.id, x, ky + kh / 2, Math.min(kw, 32) / 2);
-          ctx.fillStyle = d.color; ctx.fill(cap);
+          if (window.Render.drawHand) window.Render.drawHand(ctx, x, a1 + 44, 36, d);
+          font('700', 9); ctx.fillStyle = d.color;
+          ctx.fillText(T(FINGER[d.finger]), x, a1 + 75, sz - 4);
         });
         font('700', 10); ctx.fillStyle = '#9a9ca2';
         ['L', 'R'].forEach((hand) => {

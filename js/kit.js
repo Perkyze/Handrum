@@ -23,19 +23,24 @@
   // the top row left to right (toms 1 2 3, cymbals 4 5 6), then snare 7 and kick 8, same as the firmware.
   // Listed in keyboard order, left hand to right hand: 2 3 4 V | N 8 9 0.
   // That's the lane order in the game: top to bottom when the highway runs sideways, left to right when it runs down.
-  // hand: the hand that plays it on the keyboard. Ring, middle and index fingers rest on the number row, thumbs on V and N.
+  // hand and finger: what plays it, on the board and on the keyboard alike. Each hand rests with its ring, middle and
+  // index fingers on its three top pads (number row 2 3 4 / 8 9 0) and its thumb on the big pad below (V / N).
+  // The pinkies stay free. Mirror images: the left ring finger plays tom 1, the right ring finger the ride.
   // Colours follow the hands, like the board: everything the left hand plays is orange, the right hand blue.
   const L_C = '#ff9f43', L_D = '#c66e17', R_C = '#4cc9f0', R_D = '#2489b0';
   const DRUMS = [
-    { id: 'tom1', ch: 't', pad: 1, hand: 'L', name: 'Tom 1', note: 48, color: L_C, dark: L_D },
-    { id: 'tom2', ch: 'm', pad: 2, hand: 'L', name: 'Tom 2', note: 45, color: L_C, dark: L_D },
-    { id: 'floor', ch: 'f', pad: 3, hand: 'L', name: 'Floor tom', short: 'Floor', note: 43, color: L_C, dark: L_D },
-    { id: 'snare', ch: 's', pad: 7, hand: 'L', name: 'Snare', note: 38, color: L_C, dark: L_D },
-    { id: 'kick', ch: 'k', pad: 8, hand: 'R', name: 'Kick', note: 36, color: R_C, dark: R_D },
-    { id: 'open', ch: 'o', pad: 4, hand: 'R', name: 'Open hi-hat', short: 'Open hat', note: 46, color: R_C, dark: R_D, cym: true },
-    { id: 'hat', ch: 'h', pad: 5, hand: 'R', name: 'Closed hi-hat', short: 'Hi-hat', note: 42, color: R_C, dark: R_D, cym: true },
-    { id: 'ride', ch: 'r', pad: 6, hand: 'R', name: 'Ride', note: 51, color: R_C, dark: R_D, cym: true },
+    { id: 'tom1', finger: 'ring', ch: 't', pad: 1, hand: 'L', name: 'Tom 1', note: 48, color: L_C, dark: L_D },
+    { id: 'tom2', finger: 'middle', ch: 'm', pad: 2, hand: 'L', name: 'Tom 2', note: 45, color: L_C, dark: L_D },
+    { id: 'floor', finger: 'index', ch: 'f', pad: 3, hand: 'L', name: 'Floor tom', short: 'Floor', note: 43, color: L_C, dark: L_D },
+    { id: 'snare', finger: 'thumb', ch: 's', pad: 7, hand: 'L', name: 'Snare', note: 38, color: L_C, dark: L_D },
+    { id: 'kick', finger: 'thumb', ch: 'k', pad: 8, hand: 'R', name: 'Kick', note: 36, color: R_C, dark: R_D },
+    { id: 'open', finger: 'index', ch: 'o', pad: 4, hand: 'R', name: 'Open hi-hat', short: 'Open hat', note: 46, color: R_C, dark: R_D, cym: true },
+    { id: 'hat', finger: 'middle', ch: 'h', pad: 5, hand: 'R', name: 'Closed hi-hat', short: 'Hi-hat', note: 42, color: R_C, dark: R_D, cym: true },
+    { id: 'ride', finger: 'ring', ch: 'r', pad: 6, hand: 'R', name: 'Ride', note: 51, color: R_C, dark: R_D, cym: true },
   ];
+  const FINGERS = { thumb: 'Thumb', index: 'Index finger', middle: 'Middle finger', ring: 'Ring finger' };
+  // "Left ring finger", "Right thumb"
+  const fingerName = (d) => (d.hand === 'L' ? 'Left ' : 'Right ') + FINGERS[d.finger].toLowerCase();
   const byId = (id) => DRUMS.find((d) => d.id === id);
   const byCh = (c) => DRUMS.find((d) => d.ch === c);
   const byPad = () => DRUMS.slice().sort((a, b) => a.pad - b.pad);
@@ -160,7 +165,7 @@
   }
 
   window.Kit = {
-    DRUMS, DAWS, HANDPAD, byId, byCh, byPad, daw, noteName, keyLabel, RESERVED,
+    DRUMS, DAWS, HANDPAD, FINGERS, fingerName, byId, byCh, byPad, daw, noteName, keyLabel, RESERVED,
     use, bind, keyFor, drumForKey, drumForNote,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     onStatus: (f) => { statusListeners.add(f); return () => statusListeners.delete(f); },

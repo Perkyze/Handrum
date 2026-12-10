@@ -84,7 +84,12 @@ Every input ends up in the same place, so they all play the game:
 
 The on-screen pad is the Handpad's real board, drawn from its printed top plate: round tom 1 and ride, square tom 2 and
 closed hat, tall floor tom and open hat, two big snare and kick pads with a corner cut. Everything the left hand plays
-is orange, the right hand blue (pads, notes on the highway, the drum grid). The keys mirror the board too:
+is orange, the right hand blue (pads, notes on the highway, the drum grid).
+
+Two hands rest on the drawn board, one finger per pad, mirrored: ring, middle and index fingers on the three top pads
+of their side, thumbs on snare (left) and kick (right), pinkies free. While a beat plays, the finger for the next note
+lights up on the board (white, with a pulsing ring at its tip), and every highway lane shows a small hand with that
+finger in colour and its name. The keyboard uses the same fingers. The keys mirror the board too:
 
 | # | Pad | Key | Note |
 |---|---|---|---|

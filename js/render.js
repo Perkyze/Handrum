@@ -65,6 +65,73 @@
     return shapes[id];
   }
 
+  // Two hands resting on the board, palm down, coming in from the bottom edge: each palm sits in the empty bottom
+  // corner, its ring, middle and index fingertips on the three top pads of its side and its thumb on the big pad below.
+  // The pinky has nothing to play. Fingers are thick round-capped lines (base → tip); the right hand is the mirror image.
+  // The tips stop just under each pad's name so the name stays readable.
+  const HAND = {
+    palm: { cx: 180, cy: 350, rx: 56, ry: 64 },
+    wrist: { a: [176, 404], b: [150, 540], w: 86 },
+    fingers: {
+      pinky: { a: [132, 302], b: [102, 250], w: 24 },
+      ring: { a: [156, 292], b: [98, 160], w: 28 },
+      middle: { a: [183, 286], b: [226, 142], w: 30 },
+      index: { a: [210, 294], b: [356, 182], w: 28 },
+      thumb: { a: [222, 374], b: [268, 404], w: 32 },
+    },
+  };
+  const mx = (p, side) => [side === 'R' ? 860 - p[0] : p[0], p[1]];
+  const line = (f, side, w, cls) => { const a = mx(f.a, side), b = mx(f.b, side);
+    return '<line' + (cls ? ' class="' + cls + '"' : '') + ' x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke-width="' + w + '"/>'; };
+  let clipN = 0;
+  function hands() {
+    const id = 'kitclip' + (++clipN);
+    let s = '<defs><clipPath id="' + id + '"><rect x="1" y="1" width="858" height="498" rx="36"/></clipPath></defs>' +
+      '<g class="hands" clip-path="url(#' + id + ')" aria-hidden="true">';
+    ['L', 'R'].forEach((side) => {
+      const p = HAND.palm, c = mx([p.cx, p.cy], side), parts = [HAND.wrist, ...Object.values(HAND.fingers)];
+      // the outline first, every part a little wider, then the fill on top: the parts merge into one silhouette
+      s += '<g class="hand">' +
+        '<g class="h-out">' + parts.map((f) => line(f, side, f.w + 8)).join('') + '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="' + (p.rx + 4) + '" ry="' + (p.ry + 4) + '"/></g>' +
+        '<g class="h-in">' + parts.map((f) => line(f, side, f.w)).join('') + '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="' + p.rx + '" ry="' + p.ry + '"/></g></g>';
+    });
+    // one finger per drum, hidden until that drum is next: then it lights up over the ghost hand, with a ring at its tip
+    K.DRUMS.forEach((d) => {
+      const f = HAND.fingers[d.finger], b = mx(f.b, d.hand);
+      s += '<g class="fg" data-id="' + d.id + '" style="--c:' + d.color + '">' + line(f, d.hand, f.w + 10, 'fg-out') + line(f, d.hand, f.w, 'fg-in') +
+        '<circle class="fg-tip" cx="' + b[0] + '" cy="' + b[1] + '" r="' + (f.w / 2 + 9) + '"/></g>';
+    });
+    return s + '</g>';
+  }
+
+  // A small hand for labels (the note highway draws it under each lane): grey, with the finger that plays drum d in d's
+  // colour. Same pose as the hands on the board, in its own units (about 100 tall), centred on x,y and ht pixels tall.
+  const MINI = {
+    palm: { cx: 0, cy: 14, rx: 23, ry: 26 },
+    fingers: {
+      pinky: { a: [-17, -4], b: [-28, -24], w: 9 },
+      ring: { a: [-8, -10], b: [-14, -42], w: 10 },
+      middle: { a: [3, -12], b: [6, -49], w: 11 },
+      index: { a: [14, -8], b: [24, -38], w: 10 },
+      thumb: { a: [20, 16], b: [38, 4], w: 11 },
+    },
+  };
+  function drawHand(ctx, x, y, ht, d, grey) {
+    const k = ht / 96, sx = d.hand === 'R' ? -k : k;
+    ctx.save();
+    ctx.translate(x - 5 * sx, y + 8 * k); ctx.scale(sx, k);
+    ctx.lineCap = 'round';
+    ctx.fillStyle = ctx.strokeStyle = grey || '#5d6066';
+    ctx.beginPath(); ctx.ellipse(MINI.palm.cx, MINI.palm.cy, MINI.palm.rx, MINI.palm.ry, 0, 0, 7); ctx.fill();
+    const seg = (f) => { ctx.lineWidth = f.w; ctx.beginPath(); ctx.moveTo(f.a[0], f.a[1]); ctx.lineTo(f.b[0], f.b[1]); ctx.stroke(); };
+    Object.keys(MINI.fingers).forEach((n) => { if (n !== d.finger) seg(MINI.fingers[n]); });
+    // the finger that plays: in the drum's colour, with a dark edge so it stands off the palm
+    const f = MINI.fingers[d.finger];
+    ctx.strokeStyle = '#18191b'; ctx.lineWidth = f.w + 5; ctx.beginPath(); ctx.moveTo(f.a[0], f.a[1]); ctx.lineTo(f.b[0], f.b[1]); ctx.stroke();
+    ctx.strokeStyle = d.color; seg(f);
+    ctx.restore();
+  }
+
   function kit(on) {
     const lit = on && on.length ? new Set(on) : null;
     let s = '<svg class="kitsvg" viewBox="0 0 860 500" role="group" aria-label="Handpad: tap a pad to play it">' +
@@ -76,7 +143,7 @@
       const cx = x + w / 2 + (P.cut === 'tl' ? 14 : P.cut === 'tr' ? -14 : 0), cy = y + ht / 2;
       const key = K.keyFor(d.id);
       const mark = P.round ? [x + w / 2 + w * 0.3, y + ht / 2 - ht * 0.3] : P.cut === 'tr' ? [x + 22, y + 22] : [x + w - 17, y + 17];
-      s += '<g class="pad' + (big ? ' big' : '') + (lit && !lit.has(d.id) ? ' dim' : '') + (lit && lit.has(d.id) ? ' lit' : '') + '" data-id="' + d.id + '" role="button" tabindex="-1" aria-label="Pad ' + d.pad + ', ' + d.name + ', key ' + key + '" style="--c:' + d.color + ';--cd:' + d.dark + '">' +
+      s += '<g class="pad' + (big ? ' big' : '') + (lit && !lit.has(d.id) ? ' dim' : '') + (lit && lit.has(d.id) ? ' lit' : '') + '" data-id="' + d.id + '" role="button" tabindex="-1" aria-label="Pad ' + d.pad + ', ' + d.name + ', ' + K.fingerName(d).toLowerCase() + ', key ' + key + '" style="--c:' + d.color + ';--cd:' + d.dark + '">' +
         '<path class="glow" d="' + padPath(P, 9) + '"/>' +
         '<path d="' + padPath(P, 0, 7) + '" fill="' + d.dark + '"/>' +
         '<g class="face"><path class="head" d="' + padPath(P, 0) + '" fill="' + d.color + '"/>' +
@@ -86,7 +153,7 @@
         // no key letter or number on the pad, just its shape and the drum's name in the middle
         '<text class="n" x="' + n1(cx) + '" y="' + n1(cy + 6) + '" text-anchor="middle">' + esc(d.short || d.name) + '</text></g></g>';
     });
-    return s + '</svg>';
+    return s + hands() + '</svg>';
   }
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -168,5 +235,5 @@
     return s + '</svg>';
   }
 
-  window.Render = { kit, grid, beats, viewPic, esc, PADS, padShape, padGlyph, groovePic };
+  window.Render = { kit, drawHand, grid, beats, viewPic, esc, PADS, padShape, padGlyph, groovePic };
 })();

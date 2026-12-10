@@ -18,6 +18,7 @@
     'Tom 1': 'Tom 1', 'Tom 2': 'Tom 2', 'Floor tom': 'Tom basse', 'Floor': 'Basse', 'Snare': 'Caisse claire', 'Kick': 'Grosse caisse',
     'Open hi-hat': 'Hi-hat ouvert', 'Open hat': 'Hi-hat ouv.', 'Closed hi-hat': 'Hi-hat fermé', 'Hi-hat': 'Hi-hat', 'Ride': 'Ride',
     'Handpad: tap a pad to play it': 'Handpad : touche un pad pour le jouer',
+    'Thumb': 'Pouce', 'Index': 'Index', 'Middle': 'Majeur', 'Ring': 'Annulaire',
     'LEFT HAND': 'MAIN GAUCHE', 'RIGHT HAND': 'MAIN DROITE', 'LISTEN': 'ÉCOUTE', 'YOUR TURN': 'À TOI',
 
     // ---------- navigation and header ----------
