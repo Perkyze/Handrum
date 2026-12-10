@@ -1,4 +1,4 @@
-/* Backbeat — screens and game flow. Three tabs: Learn (the trail), Jam (free play) and Settings (DAW, binds, pad). */
+/* Backbeat — screens and game flow. Three tabs: Learn (the trail), Jam (free play) and Settings (binds, pad). */
 (function () {
   'use strict';
   const { h, clamp, reduced } = window.Dom;
@@ -170,8 +170,8 @@
   function inputChip() {
     const st = K.status, d = K.daw(S.load().settings.daw);
     const pad = st.serial || st.midi.length;
-    const chip = h('button', { class: 'chip inchip' + (pad ? ' on' : ''), onclick: settings, title: 'Input and DAW settings' },
-      h('i', { class: 'dot' }), pad ? 'Pad' : 'Keys', h('small', null, ' · ' + (d.short || d.name)));
+    const chip = h('button', { class: 'chip inchip' + (pad ? ' on' : ''), onclick: settings, title: 'Input settings' },
+      h('i', { class: 'dot' }), pad ? 'Pad' : 'Keys', h('small', null, ' · ' + d.short));
     return chip;
   }
   function topbar() {
@@ -189,21 +189,6 @@
   }
   K.onStatus(() => { document.querySelectorAll('.inchip').forEach((c) => c.replaceWith(inputChip())); });
 
-  // DAW picker used in onboarding and settings
-  function dawSelect(onchange) {
-    const cur = S.load().settings.daw;
-    const sel = h('select', { class: 'select', id: 'daw', 'aria-label': 'Your DAW' },
-      K.DAWS.map((d) => h('option', { value: d.id, selected: d.id === cur ? true : null }, d.name)));
-    sel.addEventListener('change', () => {
-      S.update((s) => {
-        if (sel.value === 'custom' && !s.settings.custom) s.settings.custom = JSON.parse(JSON.stringify(K.daw(s.settings.daw === 'custom' ? 'handpad' : s.settings.daw).binds));
-        s.settings.daw = sel.value;
-      });
-      applySettings();
-      onchange(sel.value);
-    });
-    return sel;
-  }
   // the keys mirror the pad, so the preview is the pad itself (tap it or press the keys)
   function keyPreview() {
     const k = kitEl([]);
@@ -220,9 +205,7 @@
     const tiers = [[1, 'Never', 'Start from the very first drum'], [3, 'A little', 'Opens the first three chapters'], [8, 'Yes, I play', 'Opens every chapter']];
     const btns = tiers.map(([n, t, sub]) => h('button', { class: 'tier' + (n === 1 ? ' on' : ''), 'aria-pressed': n === 1 ? 'true' : 'false', onclick: () => select(n) }, h('strong', null, t), h('span', null, sub)));
     function select(n) { head = n; btns.forEach((b, i) => { b.classList.toggle('on', tiers[i][0] === n); b.setAttribute('aria-pressed', tiers[i][0] === n ? 'true' : 'false'); }); }
-    const tip = h('p', { class: 'daw-tip' }, K.daw(S.load().settings.daw).tip);
-    let prev = keyPreview();
-    const sel = dawSelect((id) => { tip.textContent = K.daw(id).tip; const n = keyPreview(); prev.replaceWith(n); prev = n; });
+    const prev = keyPreview();
     const go = () => {
       A.unlock();
       S.update((s) => { s.onboarded = true; s.head = head; });
@@ -241,12 +224,10 @@
       h('div', { class: 'tiers' }, btns),
       h('p', { class: 'eyebrow' }, 'No pad yet? The keys sit where the pads are'),
       prev,
-      h('p', { class: 'eyebrow' }, 'Which DAW do you use with your pad?'),
-      h('div', { class: 'dawbox' }, sel, tip),
       h('button', { class: 'btn big', onclick: go }, 'Let’s play'),
       padHint(),
       h('button', { class: 'ghost quick-skip', onclick: () => { A.unlock(); S.update((s) => { s.onboarded = true; s.head = head; }); S.markSeen(); quick(); } }, '⚡ Just try it: pick a groove and play'),
-      h('p', { class: 'fine' }, 'You can change your DAW and every key in Settings. Progress is saved on this device.')));
+      h('p', { class: 'fine' }, 'You can change every key in Settings. Progress is saved on this device.')));
     onKey = (e) => { if (e.key === 'Enter' && !onButton(e)) go(); };
   }
 
@@ -410,7 +391,7 @@
       h('section', { class: 'rcard padcard' + (padOn ? ' on' : '') },
         h('h5', null, 'Your pad'),
         h('p', null, h('i', { class: 'dot' }), padOn ? (padSt.serial ? 'Handpad connected (serial)' : padSt.midi[0]) : 'Keyboard for now'),
-        h('small', null, `Binds follow ${daw.short || daw.name}`),
+        h('small', null, `Binds follow ${daw.short}`),
         h('button', { class: 'ghost small', onclick: settings }, padOn ? 'Pad settings' : 'Connect your pad')));
 
     // right rail: up next, streak, today's goal
@@ -1035,7 +1016,7 @@
   }
 
   // =====================================================================
-  // Settings: DAW, binds, pad connection, timing, sound, progress
+  // Settings: binds, pad connection, timing, sound, progress
   // =====================================================================
   function settings() {
     screenFn = settings;
@@ -1044,8 +1025,6 @@
     const daw = K.daw(st.settings.daw);
     let learning = null;
 
-    const tip = h('p', { class: 'daw-tip' }, daw.tip);
-    const sel = dawSelect(() => settings());
     const table = h('div', { class: 'binds', role: 'table', 'aria-label': 'Drum binds' },
       h('div', { class: 'brow bhead', role: 'row' }, h('span', null, 'Pad'), h('span', null, 'Key'), h('span', null, 'MIDI note'), h('span')),
       K.byPad().map((d) => {
@@ -1086,7 +1065,7 @@
       });
     }
     const resetBinds = h('button', { class: 'ghost small', onclick: () => {
-      S.update((s) => { s.settings.custom = JSON.parse(JSON.stringify(K.daw('handpad').binds)); });
+      S.update((s) => { s.settings.daw = 'handpad'; s.settings.custom = null; });
       applySettings(); settings(); toast('Custom binds reset to the Handpad defaults');
     } }, 'Reset custom binds');
 
@@ -1164,9 +1143,8 @@
       h('section', { class: 'card' },
         h('div', { class: 'row-end' }, h('span', null, h('h3', null, 'Language'), h('span', { class: 'mute small' }, 'English or French, for every screen and lesson.')), langSwitch())),
       h('section', { class: 'card' },
-        h('h3', null, 'Your DAW'),
-        h('p', { class: 'mute small' }, 'The Handpad sends General MIDI notes, which is what most DAW drum kits expect. Pick your DAW to see the notes the way it names them.'),
-        sel, tip,
+        h('h3', null, 'Drum binds'),
+        h('p', { class: 'mute small' }, 'The Handpad sends General MIDI notes, which is what most DAW drum kits expect, so it works in any DAW as is.'),
         table,
         h('div', { class: 'row-end' }, h('span', { class: 'mute small' }, daw.id === 'custom' ? 'Press Learn, then a key or a pad.' : 'Defaults are a starting point. Press Learn on any drum to make your own (switches to Custom).'),
           daw.id === 'custom' ? resetBinds : null)),

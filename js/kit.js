@@ -1,4 +1,4 @@
-/* Backbeat — the drums, the DAW presets and every way to hit them.
+/* Backbeat — the drums, the binds and every way to hit them.
    A "bind" is what triggers a drum: a computer key and/or a MIDI note.
    Every input (Handpad over serial, any MIDI pad, the keyboard, a tap on screen) ends up in Input.emit(drumId). */
 (function () {
@@ -45,31 +45,11 @@
   const KEYS = { tom1: '2', tom2: '3', floor: '4', snare: 'v', kick: 'n', open: '8', hat: '9', ride: '0' };
   const HANDPAD = Object.fromEntries(DRUMS.map((d) => [d.id, { key: KEYS[d.id], note: d.note }]));
 
-  // DAW presets. The keys always follow the pad's layout; what a preset changes is how its DAW names notes
-  // (oct: note name = letter + (floor(note / 12) + oct), so 36 is C1 with -2, C2 with -1, C3 with 0) and the setup tip.
+  // Bind sets: the pad's own map (keys follow the pad's layout, General MIDI notes on channel 10) or the player's
+  // own (Settings → Learn). The setting is still saved as settings.daw; an old saved DAW preset reads as the pad's map.
   const DAWS = [
-    { id: 'handpad', name: 'No DAW — Handpad on its own', short: 'Handpad', oct: -2,
-      tip: 'The pad’s own map: General MIDI notes on channel 10. The keys sit where the pads are: 2 3 4 for the toms, 8 9 0 for the cymbals, V and N for snare and kick.' },
-    { id: 'ableton', name: 'Ableton Live', oct: -2,
-      tip: 'A Drum Rack starts at C1 on the bottom-left pad and its kits follow General MIDI, so every Handpad pad lands on the matching drum.' },
-    { id: 'fl', name: 'FL Studio', oct: 0,
-      tip: 'FPC’s default layout uses General MIDI notes. FL calls note 36 “C3”, so its note names read two octaves higher than most DAWs.' },
-    { id: 'logic', name: 'Logic Pro', oct: -2,
-      tip: 'Drum Kit Designer and Drum Machine Designer follow General MIDI: kick on C1, ride on D♯2.' },
-    { id: 'garageband', name: 'GarageBand', oct: -2,
-      tip: 'Drummer and the drum kits follow General MIDI: kick on C1, ride on D♯2.' },
-    { id: 'protools', name: 'Pro Tools', oct: -2,
-      tip: 'Most drum instruments follow General MIDI (kick on C1). Check the tom notes if your kit has more than three toms.' },
-    { id: 'cubase', name: 'Cubase', oct: -2,
-      tip: 'Groove Agent kits follow General MIDI: kick on C1, ride on D♯2.' },
-    { id: 'studioone', name: 'Studio One', oct: -2,
-      tip: 'Impact XT starts at C1 and its kits follow General MIDI.' },
-    { id: 'bitwig', name: 'Bitwig Studio', oct: -2,
-      tip: 'Drum Machine starts at C1 and its kits follow General MIDI.' },
-    { id: 'reaper', name: 'REAPER', oct: -1,
-      tip: 'Most drum plugins follow General MIDI. REAPER calls note 36 “C2”.' },
-    { id: 'custom', name: 'Custom binds', short: 'Custom', oct: -2,
-      tip: 'Your own map. Press Learn next to a drum, then hit a key or a pad.' },
+    { id: 'handpad', name: 'Handpad', short: 'Handpad', oct: -2 },
+    { id: 'custom', name: 'Custom binds', short: 'Custom', oct: -2 },
   ];
   DAWS.forEach((d) => { d.binds = d.id === 'custom' ? null : HANDPAD; });
   const daw = (id) => DAWS.find((d) => d.id === id) || DAWS[0];

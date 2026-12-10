@@ -96,12 +96,12 @@ is orange, the right hand blue (pads, notes on the highway, the drum grid). The 
 Keys are matched by what they type, then by where they are, so the same physical keys work on AZERTY and
 with Shift held. There's no crash on the Handpad: lessons use kick + open hi-hat together as the big accent.
 
-**Settings → Your DAW** picks a preset. All presets use the General MIDI notes above, which is what those
-DAWs' default drum kits expect; a preset changes how note names are shown (36 is C1 in most DAWs, C2 in
-REAPER, C3 in FL Studio) and the one-line setup tip. The keys stay the pad's layout in every preset.
+The pad sends the General MIDI notes above, which is what most DAWs' default drum kits expect, so it works
+in any DAW without a setting. Note names are shown with 36 as C1.
 
-**Custom binds**: press **Learn** next to any drum, then press a key or hit a pad. It switches to the
-Custom preset (copied from the current one); a key or note already in use swaps with the other drum.
+**Custom binds**: in **Settings → Drum binds**, press **Learn** next to any drum, then press a key or hit a
+pad. It switches to Custom binds (copied from the pad's map); a key or note already in use swaps with the
+other drum. **Reset custom binds** goes back to the pad's map.
 
 **Timing**: Settings → Calibrate plays 16 clicks; hit along and it measures your average offset
 (useful over Bluetooth MIDI).
@@ -110,7 +110,7 @@ Custom preset (copied from the current one); a key or note already in use swaps 
 
 | File | What it does |
 | --- | --- |
-| `js/kit.js` | The Handpad's eight pads, keys, DAW presets, current binds, keyboard / MIDI / serial input |
+| `js/kit.js` | The Handpad's eight pads, keys, current binds, keyboard / MIDI / serial input |
 | `js/audio.js` | The synthesised Handpad kit (recorded samples in `sounds/`, synth fallback; same as `Test/`), metronome click, scheduling on the audio clock |
 | `js/lessons.js` | Lesson cards, exercises, patterns, grooves and chapters |
 | `js/play.js` | The three exercise engines: note highway, find it, ear |

@@ -22,7 +22,7 @@
 
     // ---------- navigation and header ----------
     'Learn': 'Apprendre', 'Quick play': 'Partie rapide', 'Jam': 'Jam', 'Settings': 'Réglages', 'Main': 'Principal',
-    'Input and DAW settings': 'Réglages d’entrée et du DAW', 'Pad': 'Pad', 'Keys': 'Clavier', 'Days in a row': 'Jours de suite',
+    'Input settings': 'Réglages d’entrée', 'Pad': 'Pad', 'Keys': 'Clavier', 'Days in a row': 'Jours de suite',
     'Language': 'Langue', 'English or French, for every screen and lesson.': 'Anglais ou français, pour tous les écrans et toutes les leçons.',
     'Ride (top-right round button)': 'Ride (bouton rond en haut à droite)',
     '· Tom 1 (top-left round button)': '· Tom 1 (bouton rond en haut à gauche)',
@@ -43,9 +43,8 @@
     'Your Handpad, any MIDI pad, the keyboard or a tap on screen.': 'Ton Handpad, n’importe quel pad MIDI, le clavier ou un toucher à l’écran.',
     'Have you played drums before?': 'As-tu déjà joué de la batterie?',
     'No pad yet? The keys sit where the pads are': 'Pas encore de pad? Les touches sont placées comme les pads',
-    'Which DAW do you use with your pad?': 'Quel DAW utilises-tu avec ton pad?',
     'Let’s play': 'C’est parti', '⚡ Just try it: pick a groove and play': '⚡ Essaie tout de suite : choisis un groove et joue',
-    'You can change your DAW and every key in Settings. Progress is saved on this device.': 'Tu peux changer de DAW et chaque touche dans les Réglages. Ta progression est enregistrée sur cet appareil.',
+    'You can change every key in Settings. Progress is saved on this device.': 'Tu peux changer chaque touche dans les Réglages. Ta progression est enregistrée sur cet appareil.',
 
     // ---------- the trail ----------
     'no timer': 'sans chrono', 'listen': 'à l’oreille', 'Trophy won!': 'Trophée gagné!', 'Chapter trophy': 'Trophée du chapitre',
@@ -118,7 +117,7 @@
     'Warm up: tap the pads or use the keys': 'Réchauffement : touche les pads ou utilise le clavier',
 
     // ---------- settings ----------
-    'Your DAW': 'Ton DAW', 'Drum binds': 'Touches des tambours', 'Key': 'Touche', 'MIDI note': 'Note MIDI', 'Cancel': 'Annuler',
+    'Drum binds': 'Touches des tambours', 'Key': 'Touche', 'MIDI note': 'Note MIDI', 'Cancel': 'Annuler',
     'Custom binds reset to the Handpad defaults': 'Touches personnalisées remises aux valeurs du Handpad', 'Reset custom binds': 'Réinitialiser les touches',
     'Handpad connected over serial.': 'Handpad connecté en série.',
     'No pad connected. You can still play with the keyboard or by tapping the kit.': 'Aucun pad connecté. Tu peux quand même jouer au clavier ou en touchant la batterie à l’écran.',
@@ -129,7 +128,7 @@
     'Vertical': 'Vertical', 'Gems fall. Lanes left to right like your hands on the keys: 2 3 4 V, then N 8 9 0.': 'Les notes tombent. Couloirs de gauche à droite comme tes mains sur le clavier : 2 3 4 V, puis N 8 9 0.',
     'Play view': 'Vue de jeu', 'Tap again to erase all progress': 'Touche encore pour tout effacer', 'Reset progress': 'Réinitialiser la progression',
     'Progress erased': 'Progression effacée',
-    'The Handpad sends General MIDI notes, which is what most DAW drum kits expect. Pick your DAW to see the notes the way it names them.': 'Le Handpad envoie des notes General MIDI, ce qu’attendent la plupart des batteries de DAW. Choisis ton DAW pour voir les notes comme il les nomme.',
+    'The Handpad sends General MIDI notes, which is what most DAW drum kits expect, so it works in any DAW as is.': 'Le Handpad envoie des notes General MIDI, ce qu’attendent la plupart des batteries de DAW : il fonctionne tel quel dans n’importe quel DAW.',
     'Press Learn, then a key or a pad.': 'Appuie sur Apprendre, puis sur une touche ou un pad.',
     'Defaults are a starting point. Press Learn on any drum to make your own (switches to Custom).': 'Les valeurs par défaut sont un point de départ. Appuie sur Apprendre sur un tambour pour créer les tiennes (passe en Personnalisé).',
     'Which way the notes travel in play-along steps. You can also switch with the buttons above the lanes while you play.': 'Le sens des notes dans les étapes de jeu. Tu peux aussi changer avec les boutons au-dessus des couloirs pendant que tu joues.',
@@ -137,18 +136,7 @@
     'Timing': 'Synchronisation', 'If the game says “Late” when you feel on time (common over Bluetooth), calibrate once.': 'Si le jeu dit « Tard » alors que tu te sens à temps (fréquent en Bluetooth), calibre une fois.',
     'Offset': 'Décalage', 'Sound': 'Son', 'Drums volume': 'Volume de la batterie', 'Click volume': 'Volume du clic', 'Progress': 'Progression',
     'Saved in this browser only.': 'Enregistrée dans ce navigateur seulement.', 'Learn ': 'Apprendre',
-    'No DAW — Handpad on its own': 'Pas de DAW — le Handpad seul', 'Custom binds': 'Touches personnalisées', 'Custom': 'Personnalisé',
-    'The pad’s own map: General MIDI notes on channel 10. The keys sit where the pads are: 2 3 4 for the toms, 8 9 0 for the cymbals, V and N for snare and kick.': 'La carte du pad : notes General MIDI sur le canal 10. Les touches sont placées comme les pads : 2 3 4 pour les toms, 8 9 0 pour les cymbales, V et N pour la caisse claire et la grosse caisse.',
-    'A Drum Rack starts at C1 on the bottom-left pad and its kits follow General MIDI, so every Handpad pad lands on the matching drum.': 'Un Drum Rack commence à C1 sur le pad en bas à gauche et ses kits suivent le General MIDI : chaque pad du Handpad tombe sur le bon tambour.',
-    'FPC’s default layout uses General MIDI notes. FL calls note 36 “C3”, so its note names read two octaves higher than most DAWs.': 'La disposition par défaut de FPC utilise les notes General MIDI. FL appelle la note 36 « C3 » : ses noms de notes sont deux octaves plus haut que la plupart des DAW.',
-    'Drum Kit Designer and Drum Machine Designer follow General MIDI: kick on C1, ride on D♯2.': 'Drum Kit Designer et Drum Machine Designer suivent le General MIDI : grosse caisse sur C1, ride sur D♯2.',
-    'Drummer and the drum kits follow General MIDI: kick on C1, ride on D♯2.': 'Drummer et les kits de batterie suivent le General MIDI : grosse caisse sur C1, ride sur D♯2.',
-    'Most drum instruments follow General MIDI (kick on C1). Check the tom notes if your kit has more than three toms.': 'La plupart des instruments de batterie suivent le General MIDI (grosse caisse sur C1). Vérifie les notes des toms si ton kit en a plus de trois.',
-    'Groove Agent kits follow General MIDI: kick on C1, ride on D♯2.': 'Les kits Groove Agent suivent le General MIDI : grosse caisse sur C1, ride sur D♯2.',
-    'Impact XT starts at C1 and its kits follow General MIDI.': 'Impact XT commence à C1 et ses kits suivent le General MIDI.',
-    'Drum Machine starts at C1 and its kits follow General MIDI.': 'Drum Machine commence à C1 et ses kits suivent le General MIDI.',
-    'Most drum plugins follow General MIDI. REAPER calls note 36 “C2”.': 'La plupart des plugiciels de batterie suivent le General MIDI. REAPER appelle la note 36 « C2 ».',
-    'Your own map. Press Learn next to a drum, then hit a key or a pad.': 'Ta propre carte. Appuie sur Apprendre à côté d’un tambour, puis frappe une touche ou un pad.',
+    'Custom binds': 'Touches personnalisées', 'Custom': 'Personnalisé',
     'MIDI needs Chrome or Edge.': 'Le MIDI demande Chrome ou Edge.', 'MIDI permission was refused.': 'La permission MIDI a été refusée.',
     'No MIDI device found. Plug in the pad, or use serial for an ESP32 DevKit.': 'Aucun appareil MIDI trouvé. Branche le pad, ou utilise la connexion série pour un ESP32 DevKit.',
     'Serial needs Chrome or Edge.': 'La connexion série demande Chrome ou Edge.', 'Serial not connected.': 'Connexion série non établie.',

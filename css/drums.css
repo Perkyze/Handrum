@@ -18,13 +18,11 @@
 @media (max-width: 440px) { .inchip small, .lvchip .mini { display: none; } .top .brand { font-size: 22px; gap: 8px; } .top .logo { width: 30px; height: 30px; } .chips { gap: 6px; } .chip { padding: 6px 10px; min-height: 36px; font-size: 14px; } }
 @media (max-width: 360px) { .top .brand span { display: none; } }
 
-/* DAW picker */
-.dawbox { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--r); background: var(--card); border: 2px solid var(--line); }
+/* dropdowns */
 .select { width: 100%; padding: 12px 40px 12px 14px; border-radius: 14px; border: 2px solid var(--line); background-color: var(--bg-2); color: var(--ink); font: 700 16px var(--body); appearance: none; -webkit-appearance: none; cursor: pointer;
   background-image: linear-gradient(45deg, transparent 50%, var(--yellow) 50%), linear-gradient(135deg, var(--yellow) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
 .select:hover { border-color: var(--violet); }
 .select option { background: var(--bg-2); color: var(--ink); }
-.daw-tip { font-size: 13.5px; color: var(--mute); line-height: 1.45; }
 .keyprev { display: flex; flex-wrap: wrap; gap: 12px; }
 .keyprev span { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; }
 .keyprev kbd, kbd.bind { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 8px; font: 800 14px var(--display); opacity: 1;
