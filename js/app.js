@@ -449,6 +449,8 @@
     }
     setBanner(0);
     show(h('main', { class: 'lessons' }, topbar(),
+      h('div', { class: 'page-head' }, h('div', { class: 'learn-head' }, h('h1', null, 'Learn'),
+        h('p', { class: 'mute' }, 'Eight stops on the tour, three short lessons each. Finish a chapter to win its trophy.'))),
       h('div', { class: 'learn-grid' }, lrail, h('div', { class: 'trail-col' }, banner, h('div', { class: 'trail' }, secs)), rrail)), 'learn', true);
     // fixed elements live on <body>: the screen's entry animation would otherwise pin them to the screen
     if (upbar) document.body.appendChild(upbar);
@@ -1000,9 +1002,11 @@
         h('span', { class: 'qt-head' },
           h('strong', { class: 'qt-name' }, les.title),
           h('span', { class: 'qt-bpm' }, p && p.dialed ? '✓ ' : '', String(g.bpm), h('small', null, ' BPM'))),
-        h('span', { class: 'qt-pic', html: R.groovePic(g.pat, g.div, 2) }));
+        h('span', { class: 'qt-pic', html: R.groovePic(g.pat, g.div, 4) }));
     };
-    const all = CHAPTERS.flatMap((c, ci) => c.ids.map((id) => L.byId(id)).filter((l) => l && L.grooveOf(l)).map((l) => [l, ci]));
+    // every lesson's groove, then the extra grooves with a break (L.QUICK), each under its level
+    const all = CHAPTERS.flatMap((c, ci) => c.ids.map((id) => L.byId(id)).filter((l) => l && L.grooveOf(l)).map((l) => [l, ci]))
+      .concat(L.QUICK.map((q) => [q, q.ci]));
     const surprise = () => { const [l] = all[Math.floor(Math.random() * all.length)]; playIt(l); };
     show(h('main', { class: 'jam quick' }, topbar(),
       h('div', { class: 'page-head' },

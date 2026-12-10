@@ -183,6 +183,18 @@
     'A classic trick: open the hat on the <b>“&” of 4</b>, right before the bar starts again. It pulls you into the next bar.':
       'Un truc classique : ouvre le hi-hat sur le <b>« et » du 4</b>, juste avant que la mesure recommence. Ça t’entraîne dans la mesure suivante.',
     'Open or closed?': 'Ouvert ou fermé?', 'Add kick and snare': 'Ajoute grosse caisse et caisse claire',
+    'Eight stops on the tour, three short lessons each. Finish a chapter to win its trophy.': 'Huit arrêts sur la tournée, trois courtes leçons chacun. Termine un chapitre pour gagner son trophée.',
+    // Quick play extras: grooves with a break
+    'Tom break': 'Break aux toms', 'Three bars, then the toms': 'Trois mesures, puis les toms',
+    'Hat to ride': 'Du hi-hat à la ride', 'Two bars on each': 'Deux mesures sur chacun',
+    'Floor tom rumble': 'Roulement au tom basse', 'Two bars on the hat, two on the floor tom': 'Deux mesures au hi-hat, deux au tom basse',
+    'Stop and fill': 'Arrêt et fill', 'A stop, then down the toms': 'Un arrêt, puis on descend les toms',
+    'Breakbeat': 'Breakbeat', 'Syncopated, with a 16th fill': 'Syncopé, avec un fill en doubles croches',
+    'Ride funk': 'Funk à la ride', 'Funk on the ride, toms to finish': 'Du funk à la ride, les toms pour finir',
+    'Tom groove': 'Groove aux toms', 'The toms take over, then back to the hat': 'Les toms prennent le relais, puis retour au hi-hat',
+    'Half-time break': 'Break en demi-temps', 'Straight, half-time on the ride, then a 16th fill': 'Droit, demi-temps à la ride, puis un fill en doubles croches',
+    'Stop-time funk': 'Funk en stop-time', 'Hits and gaps, then the groove': 'Des coups et des trous, puis le groove',
+    'Shuffle break': 'Break shuffle', 'Shuffle, ride, then a triplet fill': 'Shuffle, ride, puis un fill en triolets',
     'Rests & stops': 'Silences et arrêts', 'The space between notes is music too': 'L’espace entre les notes, c’est aussi de la musique', 'Silence counts': 'Le silence compte',
     'A <b>rest</b> is a beat where you don’t play, but you still count it. Bands love to <b>stop</b>: everyone hits together, holds the silence, and the groove comes back harder. Your big hit is <b>kick + open hi-hat</b> together.':
       'Un <b>silence</b>, c’est un temps où tu ne joues pas, mais que tu comptes quand même. Les groupes adorent les <b>arrêts</b> : tout le monde frappe ensemble, tient le silence, et le groove revient encore plus fort. Ton gros coup, c’est <b>grosse caisse + hi-hat ouvert</b> ensemble.',

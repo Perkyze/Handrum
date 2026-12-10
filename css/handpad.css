@@ -279,3 +279,31 @@ kbd.bind, .keyprev kbd { box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .22); }
 .up-num { font: 900 26px var(--display); font-stretch: 112%; color: rgba(10, 10, 12, .8); }
 .onboard h1 { text-wrap: balance; }
 .onboard > .btn.big { align-self: center; width: min(100%, 440px); justify-content: center; }
+
+/* the Learn page in the same shapes as the rest: a page title, the chapter banner as an outlined card with the
+   chapter's colour as a stripe, and the trail framed like a card (thin border, outlined cut corner) */
+.lessons .learn-grid { gap: 24px; }
+.lessons .lrail, .lessons .rrail { top: 24px; }
+.trail-col { gap: 14px; }
+.trail-col .tr-banner, .tr-banner {
+  --fill: var(--card); --bd: var(--line);
+  top: 24px; max-width: none; width: 100%; color: var(--ink);
+  border: var(--bw) solid var(--bd); border-radius: 20px; padding: 14px 16px 14px 20px;
+  background: linear-gradient(to bottom left, transparent 50%, var(--bd) 50%, var(--bd) calc(50% + var(--bw)), var(--fill) calc(50% + var(--bw))) right top / var(--cut) var(--cut) no-repeat border-box, var(--fill);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  box-shadow: inset 5px 0 0 var(--c, var(--line-2)); transition: box-shadow .35s;
+}
+.tr-banner .eyebrow { color: color-mix(in srgb, var(--c, #888) 65%, #fff); opacity: 1; }
+.tr-banner strong { text-shadow: none; font-size: 21px; }
+.tr-dots i { background: rgba(255, 255, 255, .14); }
+.tr-dots i.on { background: var(--c, var(--sky)); }
+.tr-score { color: var(--ink); }
+.trail-col .trail {
+  --cut: 18px; margin-top: 0; border: var(--bw) solid var(--line); border-radius: 20px; box-shadow: none;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.trail-col .trail::after {
+  content: ''; position: absolute; z-index: 20; pointer-events: none;
+  top: calc(-1 * var(--bw)); right: calc(-1 * var(--bw)); width: var(--cut); height: var(--cut);
+  background: linear-gradient(to bottom left, transparent 50%, var(--line) 50%, var(--line) calc(50% + var(--bw)), transparent calc(50% + var(--bw)));
+}

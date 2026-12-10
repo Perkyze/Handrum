@@ -324,5 +324,43 @@
     return { steps, div: div || 4, notes };
   }
 
-  window.Lessons = { LESSONS, CHAPTERS, parse, clean, grooveOf, byId: (id) => LESSONS.find((l) => l.id === id) };
+  // ---------- Quick play extras: grooves with a break, around the whole kit ----------
+  // Not lessons: they only show in Quick play, under their level (ci picks the level and the tile's colour:
+  // 0-2 Easy, 3-5 Medium, 6-7 Hard). Each has a groove and a break: a stop, a fill or the toms taking over.
+  const TOMS4 = { k: ONE, t: ONE, m: '.... x... .... ....', f: '.... .... x... x...' };          // a bar of toms, one per beat
+  const STOPFILL = { o: ONE, k: ONE, s: '.... .... x... ....', t: '.... .... ..x. ....', m: '.... .... .... x...', f: '.... .... .... ..x.' };
+  const BR_A = { h: E8, s: '.... x... .x.. x...', k: 'x.x. .... ..x. ....' };
+  const BR_B = { h: 'x.x. x.x. x.x. x...', o: '.... .... .... ..x.', s: '.... x..x .... x...', k: 'x.x. .... ..x. .x..' };
+  const BR_F = { h: 'x.x. x.x. .... ....', s: '.... x... xx.. ....', k: 'x.x. .... .... ....', t: '.... .... ..xx ....', m: '.... .... .... xx..', f: '.... .... .... ..xx' };
+  const RF_1 = { o: ONE, r: '..x. x.x. x.x. x.x.', s: '.... x... .x.. x...', k: 'x.x. .... ..x. .x..' };
+  const RF_2 = { r: E8, s: '.... x..x .... x...', k: 'x... ..x. ..x. ....' };
+  const RF_3 = { r: E8, s: '.... x... .x.. x...', k: 'x.x. .... ..x. .x..' };
+  const RF_F = { r: 'x.x. x.x. .... ....', s: '.... x... x... ....', k: 'x... .... x... ....', t: '.... .... ..xx ....', m: '.... .... .... x...', f: '.... .... .... ..xx' };
+  const TG = { h: E8, s: ON24, k: 'x... ..x. x... ....' };
+  const TG_1 = { f: 'x..x ..x. x..x ..x.', t: '.... x... .... x...', k: 'x... .... x... ....' };
+  const TG_2 = { f: 'x..x ..x. x..x ....', m: '.... x... .... ....', t: '.... .... .... x.x.', k: 'x... .... x... ....', s: '.... .... .... ...x' };
+  const HB_2 = { h: E8, s: ON24, k: 'x... ..x. x.x. ....' };
+  const HB_3 = { r: E8, s: ON3, k: 'x... .... .... ..x.' };
+  const SF_1 = { o: 'x... ..x. .... ....', k: 'x... ..x. .... ....', s: '.... .... .... x...' };
+  const SF_2 = { o: 'x... ..x. .... ....', k: 'x... ..x. .... ....', t: '.... .... x... ....', m: '.... .... ..x. ....', f: '.... .... .... x.x.' };
+  const SF_4 = { h: 'x.x. x.x. x.x. x...', o: '.... .... .... ..x.', s: '.... x..x .x.. x...', k: 'x.x. .... ..x. ....' };
+  const SB_2 = { r: SH, s: '... x.. ... x..', k: 'x.. ..x x.. ...' };
+  const SB_F = { k: 'x.. ... ... ...', s: 'xxx ... ... ...', t: '... xxx ... ...', m: '... ... xxx ...', f: '... ... ... xxx' };
+  const QUICK = [
+    // Easy
+    { id: 'q-tombreak', ci: 0, title: 'Tom break', groove: play('Three bars, then the toms', seq(ROCK, ROCK, ROCK, TOMS4), 85) },
+    { id: 'q-hatride', ci: 1, title: 'Hat to ride', groove: play('Two bars on each', seq(ROCK, OPENROCK, RIDE_IN, RIDE), 85) },
+    { id: 'q-rumble', ci: 1, title: 'Floor tom rumble', groove: play('Two bars on the hat, two on the floor tom',
+      seq(ROCK, ROCK, { f: E8, s: ON24, k: ON13 }, { f: 'x.x. x.x. x.x. ....', s: '.... x... .... ....', k: ON13, t: '.... .... .... x...', m: '.... .... .... ..x.' }), 80) },
+    { id: 'q-stopfill', ci: 2, title: 'Stop and fill', groove: play('A stop, then down the toms', seq(ROCK, ROCK, ROCK, STOPFILL), 80) },
+    // Hard
+    { id: 'q-breakbeat', ci: 6, title: 'Breakbeat', groove: play('Syncopated, with a 16th fill', seq(BR_A, BR_B, BR_A, BR_F), 100) },
+    { id: 'q-ridefunk', ci: 6, title: 'Ride funk', groove: play('Funk on the ride, toms to finish', seq(RF_1, RF_2, RF_3, RF_F), 95) },
+    { id: 'q-tomgroove', ci: 6, title: 'Tom groove', groove: play('The toms take over, then back to the hat', seq(LAND, TG, TG_1, TG_2), 100) },
+    { id: 'q-halfbreak', ci: 7, title: 'Half-time break', groove: play('Straight, half-time on the ride, then a 16th fill', seq(LAND, HB_2, HB_3, add(FILL16, { k: ONE })), 92) },
+    { id: 'q-stopfunk', ci: 7, title: 'Stop-time funk', groove: play('Hits and gaps, then the groove', seq(SF_1, SF_2, FUNK, SF_4), 100) },
+    { id: 'q-shufbreak', ci: 7, title: 'Shuffle break', groove: play('Shuffle, ride, then a triplet fill', seq(SHUF, SHUF, SB_2, SB_F), 85, 2, { div: 3 }) },
+  ];
+
+  window.Lessons = { LESSONS, CHAPTERS, QUICK, parse, clean, grooveOf, byId: (id) => LESSONS.find((l) => l.id === id) || QUICK.find((q) => q.id === id) };
 })();
