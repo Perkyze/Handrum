@@ -137,5 +137,36 @@
     return s + '</svg>';
   }
 
-  window.Render = { kit, grid, beats, viewPic, esc, PADS, padShape, padGlyph };
+  // A small picture of a groove as it looks in play: the same lanes (the drums it uses, in keyboard order), the
+  // pad-shaped gems in each drum's colour and the hit line on the left. Up to maxBars bars; a longer groove fades
+  // out on the right. Always the same height, so the tiles in a row line up.
+  function groovePic(pat, div, maxBars) {
+    const P = window.Lessons.parse(pat, div || 4);
+    const perBar = P.div * 4, bars = Math.max(1, Math.ceil(P.steps / perBar)), shown = Math.min(bars, maxBars || 2);
+    const lanes = K.DRUMS.filter((d) => P.notes.some((n) => n.id === d.id));
+    const W = 320, H = 72, x0 = 16, x1 = W - 8, n = Math.max(lanes.length, 1);
+    const lh = Math.min(16, (H - 8) / n), top = (H - n * lh) / 2, sw = (x1 - x0) / (shown * perBar);
+    const r = Math.min(lh * 0.42, Math.max(sw * 0.5, 3.4));
+    const id = 'gp' + Math.random().toString(36).slice(2, 8);
+    let s = '<svg class="groovepic" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">';
+    lanes.forEach((d, i) => { if (i % 2 === 0) s += '<rect x="0" y="' + n1(top + i * lh) + '" width="' + W + '" height="' + n1(lh) + '" fill="rgba(255,255,255,.035)"/>'; });
+    for (let k = 0; k <= shown * 4; k++) {
+      const x = x0 + k * P.div * sw;
+      s += '<rect x="' + n1(x - 0.5) + '" y="' + n1(top) + '" width="1" height="' + n1(n * lh) + '" fill="rgba(255,255,255,' + (k % 4 === 0 ? '.16' : '.06') + ')"/>';
+    }
+    s += '<rect x="' + (x0 - 6) + '" y="' + n1(top - 3) + '" width="2.5" height="' + n1(n * lh + 6) + '" rx="1" fill="#ffd23f"/>';
+    P.notes.forEach((nt) => {
+      if (nt.step >= shown * perBar) return;
+      const sh = padShape(nt.id), k = (nt.acc ? r * 1.12 : r) / sh.half;
+      const x = x0 + (nt.step + 0.5) * sw, y = top + lanes.findIndex((d) => d.id === nt.id) * lh + lh / 2;
+      s += '<path d="' + sh.d + '" fill="' + K.byId(nt.id).color + '" transform="translate(' + n1(x) + ' ' + n1(y) + ') scale(' + k.toFixed(4) + ')"/>';
+    });
+    if (bars > shown) {
+      s += '<defs><linearGradient id="' + id + '"><stop offset="0" style="stop-color:var(--bg-2, #18191b);stop-opacity:0"/><stop offset="1" style="stop-color:var(--bg-2, #18191b)"/></linearGradient></defs>' +
+        '<rect x="' + (W - 56) + '" y="0" width="56" height="' + H + '" fill="url(#' + id + ')"/>';
+    }
+    return s + '</svg>';
+  }
+
+  window.Render = { kit, grid, beats, viewPic, esc, PADS, padShape, padGlyph, groovePic };
 })();

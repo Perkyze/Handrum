@@ -183,7 +183,7 @@
       h('div', { class: 'chips' },
         langSwitch(),
         inputChip(),
-        h('span', { class: 'chip streak' + (streak ? ' lit' : ''), title: 'Days in a row' }, '🔥 ', String(streak)),
+        h('span', { class: 'chip streak' + (streak ? ' lit' : ''), title: 'Days in a row' }, h('small', null, 'Streak'), h('b', null, String(streak))),
         h('span', { class: 'chip lvchip', title: `Level ${lv.level}, ${lv.title}` },
           h('b', null, 'Lv ' + lv.level), h('span', { class: 'mini' }, h('i', { style: { width: Math.round(lv.pct * 100) + '%' } })))));
   }
@@ -234,6 +234,7 @@
   // =====================================================================
   // Learn trail (same mechanics as Tonic's Learn tab)
   // =====================================================================
+  const CUP_SVG = '<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10V9a5 5 0 0 1-10 0zM7 5.5H4v1.5a3.5 3.5 0 0 0 3.5 3.5M17 5.5h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8 20.5h8M9.5 17.5h5"/></svg>';
   const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
   const chapterColor = (ci) => { const ac = TR.BIOMES[ci].ac; return { '--ac': ac, '--acd': TR.shade(ac, 0.68) }; };
   const starsOf = (rec) => (rec ? rec.stars : 0);
@@ -261,26 +262,25 @@
     if (!les) {
       plain = true;
       const todo = ch.ids.map((id) => L.byId(id)).find((l) => !st.lessons[l.id]);
-      body = [h('span', { class: 'ic', 'aria-hidden': 'true' }, info.complete ? '🏆' : '🎁'),
+      body = [h('span', { class: 'ic cupic' + (info.complete ? ' won' : ''), 'aria-hidden': 'true', html: CUP_SVG }),
         h('span', { class: 'eyebrow' }, `Chapter ${ci + 1} · ${ch.place}`),
         h('h3', null, info.complete ? 'Trophy won!' : 'Chapter trophy'),
         h('p', null, info.complete ? `You finished “${ch.title}”.` : 'Finish the three lessons to win it, plus 60 XP.'),
         h('ul', { class: 'pop-list' }, ch.ids.map((id) => { const l = L.byId(id), r = st.lessons[id];
-          return h('li', { class: r ? 'done' : '' }, h('span', { 'aria-hidden': 'true' }, l.icon), l.title, r ? starRow(r.stars) : h('em', null, 'to do')); })),
+          return h('li', { class: r ? 'done' : '' }, h('span', { class: 'pop-n', 'aria-hidden': 'true' }, String(L.LESSONS.indexOf(l) + 1)), l.title, r ? starRow(r.stars) : h('em', null, 'to do')); })),
         info.complete ? popGo('Replay the chapter', () => lesson(L.byId(ch.ids[0]), 0))
-          : info.open && todo ? popGo(`Next: ${todo.title}`, () => lesson(todo, 0)) : popGo('🔒 Locked', null)];
+          : info.open && todo ? popGo(`Next: ${todo.title}`, () => lesson(todo, 0)) : popGo('Locked', null)];
     } else {
       const rec = st.lessons[les.id], n = L.LESSONS.indexOf(les) + 1;
       const bpms = les.ex.filter((e) => e.t === 'play').map((e) => e.bpm);
       const hear = les.cards.find((c) => c.a);
       plain = !info.open;
-      body = [h('span', { class: 'ic', 'aria-hidden': 'true' }, les.icon),
-        h('span', { class: 'eyebrow' }, `Lesson ${n} · ${ch.place}`),
+      body = [h('span', { class: 'eyebrow' }, `Lesson ${n} · ${ch.place}`),
         h('h3', null, les.title),
         h('div', { class: 'row' }, `${les.ex.length} steps · ${bpms.length ? `up to ${Math.max(...bpms)} BPM` : 'no timer'}`),
         rec ? h('div', { class: 'row best' }, starRow(starsOf(rec)), `Best ${rec.best}%`) : null,
         h('div', { class: 'pop-acts' },
-          !info.open ? popGo(`🔒 Finish chapter ${ci} first`, null)
+          !info.open ? popGo(`Finish chapter ${ci} first`, null)
             : popGo(rec ? `Play again +${20} XP` : `Start +${40} XP`, () => lesson(les, 0)),
           rec && info.open ? h('button', { class: 'pop-hear', 'aria-label': 'Practice the groove', title: 'Practice the groove', onclick: () => { A.unlock(); practiceGroove(les, lessons); } }, loopIcon()) : null,
           hear && info.open ? h('button', { class: 'pop-hear', 'aria-label': 'Hear it', title: 'Hear it', onclick: () => demo(hear.a, document.body) }, speaker()) : null)];
@@ -333,7 +333,7 @@
         const coin = h('button', { class: 'coin', 'aria-haspopup': 'dialog',
           'aria-label': `Lesson ${n}: ${les.title}${rec ? `, completed, ${starsOf(rec)} of 3 stars` : state === 'current' ? ', up next' : state === 'locked' ? ', locked' : ''}`,
           onclick: (e) => { e.stopPropagation(); open(); } },
-          h('span', { class: 'tr-ico', 'aria-hidden': 'true' }, les.icon),
+          h('span', { class: 'tr-ico tr-num', 'aria-hidden': 'true' }, String(n)),
           state === 'locked' ? h('span', { class: 'tr-lock', 'aria-hidden': 'true', html: LOCK_SVG }) : null);
         const node = h('div', { class: 'tr-node ' + state, style: at(x, y) },
           state === 'current' ? [h('span', { class: 'tr-ring', 'aria-hidden': 'true' }), h('span', { class: 'tr-start', 'aria-hidden': 'true' }, 'Start')] : null, coin);
@@ -350,11 +350,11 @@
       const tState = info.complete ? 'done' : info.open ? 'todo' : 'locked';
       const tOpen = () => openPop(ci, null, 't' + ci, tNode);
       const tCoin = h('button', { class: 'coin', 'aria-haspopup': 'dialog', 'aria-label': `Chapter ${ci + 1} trophy${info.complete ? ', won' : ''}`,
-        onclick: (e) => { e.stopPropagation(); tOpen(); } }, h('span', { 'aria-hidden': 'true' }, info.complete ? '🏆' : '🎁'));
+        onclick: (e) => { e.stopPropagation(); tOpen(); } }, h('span', { class: 'tr-cup', 'aria-hidden': 'true', html: CUP_SVG }));
       const tNode = h('div', { class: 'tr-node trophy ' + tState, style: at(tx, ty) }, tCoin);
       nodes.push(tNode);
       nodes.push(chip(tx, ty, 46, tState, info.complete ? 'Trophy won' : 'Chapter trophy', info.complete ? '+60 XP' : null, tOpen));
-      if (ci === CHAPTERS.length - 1) nodes.push(h('p', { class: 'tr-end' }, 'More tour dates coming soon 🤘'));
+      if (ci === CHAPTERS.length - 1) nodes.push(h('p', { class: 'tr-end' }, 'More tour dates coming soon'));
       const sec = h('section', { class: 'tr-biome' + (info.open ? '' : ' locked') + (info.fresh ? ' fresh' : ''), 'data-ci': ci, style: chapterColor(ci),
         'aria-label': `Chapter ${ci + 1}: ${ch.title}. ${info.open ? `${info.done} of ${info.total} lessons done` : 'Locked'}`, html: TR.render(ci, avoid) }, nodes);
       if (info.fresh && !freshSec) freshSec = sec;
@@ -373,10 +373,10 @@
       banner.textContent = '';
       banner.append(
         h('div', { class: 't' },
-          h('span', { class: 'eyebrow' }, `${info.open ? '' : '🔒 '}Chapter ${ci + 1} of ${CHAPTERS.length} · ${ch.place}`),
+          h('span', { class: 'eyebrow' }, `Chapter ${ci + 1} of ${CHAPTERS.length} · ${ch.place}`),
           h('strong', null, ch.title),
           h('div', { class: 'tr-dots', 'aria-label': `${info.done} of ${info.total} lessons done` }, ch.ids.map((id) => h('i', { class: st.lessons[id] ? 'on' : '' })))),
-        h('div', { class: 'tr-score' }, h('span', { 'aria-label': `${stars} of ${L.LESSONS.length * 3} stars` }, `⭐ ${stars}`), h('span', { 'aria-label': `${trophies} of ${CHAPTERS.length} trophies` }, `🏆 ${trophies}`)));
+        h('div', { class: 'tr-score' }, h('span', { 'aria-label': `${stars} of ${L.LESSONS.length * 3} stars` }, h('i', { class: 'star', 'aria-hidden': 'true' }, '★'), ` ${stars}`), h('span', { 'aria-label': `${trophies} of ${CHAPTERS.length} trophies` }, h('i', { 'aria-hidden': 'true', html: CUP_SVG }), ` ${trophies}`)));
       tourRows.forEach((r, i) => r.classList.toggle('here', i === ci));
     }
 
@@ -419,19 +419,19 @@
     const upCard = next
       ? h('section', { class: 'rcard up', style: chapterColor(curCi) },
         h('h5', null, 'Up next', h('span', null, `${next.ex.length} steps`)),
-        h('div', { class: 'up-row' }, h('span', { class: 'up-ic' }, next.icon), h('div', null, h('strong', null, next.title), h('p', null, next.blurb))),
+        h('div', { class: 'up-row' }, h('span', { class: 'up-ic up-num' }, String(L.LESSONS.indexOf(next) + 1)), h('div', null, h('strong', null, next.title), h('p', null, next.blurb))),
         h('div', { class: 'up-acts' },
           h('button', { class: 'btn', onclick: () => { A.unlock(); lesson(next, 0); } }, 'Start lesson', h('kbd', null, '↵'))),
         upMore)
       : h('section', { class: 'rcard up' }, h('h5', null, 'Tour complete'), h('p', null, 'Every lesson done. Replay any stop for 3 stars.'));
     const rrail = h('aside', { class: 'rrail', 'aria-label': 'Your progress' },
       upCard,
-      h('section', { class: 'rcard' }, h('h5', null, 'Streak', h('span', null, `🔥 ${streak} day${streak === 1 ? '' : 's'}`)), h('div', { class: 'week' }, week)),
+      h('section', { class: 'rcard' }, h('h5', null, 'Streak', h('span', null, `${streak} day${streak === 1 ? '' : 's'}`)), h('div', { class: 'week' }, week)),
       h('section', { class: 'rcard goal' }, h('span', { class: 'ring', style: { '--p': Math.min(1, todayN / goal) } }, h('b', null, `${Math.min(todayN, goal)}/${goal}`)),
         h('div', null, h('strong', null, 'Today’s goal'), h('p', null, todayN >= goal ? 'Done for today. Nice drumming!' : todayN ? 'One more lesson to hit your goal' : `${goal} lessons a day. One keeps the streak.`))));
 
     // on smaller windows the right rail folds into this floating bar
-    const upbar = next ? h('div', { class: 'upbar' }, h('span', { class: 'up-ic' }, next.icon), h('div', null, h('small', null, 'Up next'), h('strong', null, next.title)),
+    const upbar = next ? h('div', { class: 'upbar' }, h('span', { class: 'up-ic up-num' }, String(L.LESSONS.indexOf(next) + 1)), h('div', null, h('small', null, 'Up next'), h('strong', null, next.title)),
       h('button', { class: 'btn', onclick: () => { A.unlock(); lesson(next, 0); } }, 'Start', h('kbd', null, '↵'))) : null;
 
     const jump = h('button', { class: 'tr-jump hide', 'aria-label': 'Jump to your next lesson', html: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
@@ -781,7 +781,7 @@
         h('h2', null, ex.title),
         h('p', { class: 'exsub' }, sub),
         engine.el, resBox, ctrls),
-      kit));
+      kit), null, true);
     disposers.push(() => engine.stop());   // after show(), which runs the previous screen's disposers
     padBusy = () => phase === 'run' || phase === 'preview' || (ex.t !== 'play' && phase === 'ready');
     setCtrls();
@@ -913,7 +913,7 @@
             h('div', { class: 'pr-meter', title: `Target ${target} BPM` }, meter),
             h('div', { class: 'pr-meta' }, badge, bestOut, autoBtn))),
         holder, msg, log, ctrls),
-      kit));
+      kit), null, true);
     setBpm(slow ? Math.max(45, round5(target * 0.8)) : target);
     setCtrls();
     disposers.push(() => { clearTimeout(timer); if (engine) engine.stop(); });
@@ -971,10 +971,11 @@
       h('button', { class: 'ghost', onclick: () => { A.unlock(); practiceGroove(L.byId(pick.value), jam); } }, '🔁 Practice'));
     show(h('main', { class: 'jam' }, topbar(),
       h('div', { class: 'learn-head' }, h('h1', null, 'Jam'), h('p', { class: 'mute' }, 'Play anything you like. The keys sit where the pads are.')),
-      kit,
-      mon,
-      h('section', { class: 'card metro' }, h('div', { class: 'metro-top' }, h('strong', null, 'Metronome'), h('span', null, bpmOut, ' BPM')), range, toggle),
-      open.length ? grooves : null), 'jam');
+      h('div', { class: 'jam-grid' },
+        h('div', { class: 'jam-main' }, kit, mon),
+        h('div', { class: 'jam-side' },
+          h('section', { class: 'card metro' }, h('div', { class: 'metro-top' }, h('strong', null, 'Metronome'), h('span', null, bpmOut, ' BPM')), range, toggle),
+          open.length ? grooves : null))), 'jam', true);
     // listeners go in after show(), which clears the previous screen's
     const off = K.on(() => describe());
     let lastNote = null;
@@ -994,25 +995,28 @@
     const playIt = (les) => { A.unlock(); practiceGroove(les, quick); };
     const tile = (les, ci) => {
       const g = L.grooveOf(les), p = S.practiceOf(les.id);
+      // a short title, the tempo, and a picture of the groove as it will look in play
       return h('button', { class: 'qtile', style: chapterColor(ci), onclick: () => playIt(les), title: `Play “${les.title}” at ${g.bpm} BPM` },
-        h('span', { class: 'qt-ico', 'aria-hidden': 'true' }, les.icon),
-        h('span', { class: 'qt-txt' }, h('strong', null, les.title), h('small', null, g.title)),
-        h('span', { class: 'qt-bpm' }, p && p.dialed ? '✓ ' : '', String(g.bpm), h('small', null, ' BPM')));
+        h('span', { class: 'qt-head' },
+          h('strong', { class: 'qt-name' }, les.title),
+          h('span', { class: 'qt-bpm' }, p && p.dialed ? '✓ ' : '', String(g.bpm), h('small', null, ' BPM'))),
+        h('span', { class: 'qt-pic', html: R.groovePic(g.pat, g.div, 2) }));
     };
     const all = CHAPTERS.flatMap((c, ci) => c.ids.map((id) => L.byId(id)).filter((l) => l && L.grooveOf(l)).map((l) => [l, ci]));
     const surprise = () => { const [l] = all[Math.floor(Math.random() * all.length)]; playIt(l); };
     show(h('main', { class: 'jam quick' }, topbar(),
-      h('div', { class: 'learn-head' },
-        h('h1', null, 'Quick play'),
-        h('p', { class: 'mute' }, 'Pick a groove and play along on the Handpad, no lessons needed. A 4-click count-in, then hit each note as it reaches the line. Nail a round and it speeds up.'), padHint()),
-      h('div', { class: 'row' },
-        h('button', { class: 'btn', onclick: () => playIt(L.byId('rock')) }, '🎸 Start with the rock beat'),
-        h('button', { class: 'ghost', onclick: surprise }, '🎲 Surprise me')),
+      h('div', { class: 'page-head' },
+        h('div', { class: 'learn-head' },
+          h('h1', null, 'Quick play'),
+          h('p', { class: 'mute' }, 'Pick a groove and play along on the Handpad, no lessons needed. A 4-click count-in, then hit each note as it reaches the line. Nail a round and it speeds up.'), padHint()),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn', onclick: () => playIt(L.byId('rock')) }, '🎸 Start with the rock beat'),
+          h('button', { class: 'ghost', onclick: surprise }, '🎲 Surprise me'))),
       LEVELS.map(([name, sub, cis]) => h('section', { class: 'qlevel' },
         h('div', { class: 'metro-top' }, h('strong', null, name), h('span', { class: 'mute small' }, sub)),
         h('div', { class: 'qgrid' }, all.filter(([, ci]) => cis.includes(ci)).map(([l, ci]) => tile(l, ci))))),
       h('p', { class: 'eyebrow' }, 'Warm up: tap the pads or use the keys'),
-      kit), 'play');
+      kit), 'play', true);
   }
 
   // =====================================================================
@@ -1140,6 +1144,7 @@
 
     wrap.append(topbar(),
       h('div', { class: 'learn-head' }, h('h1', null, 'Settings')),
+      h('div', { class: 'settings-cols' },
       h('section', { class: 'card' },
         h('div', { class: 'row-end' }, h('span', null, h('h3', null, 'Language'), h('span', { class: 'mute small' }, 'English or French, for every screen and lesson.')), langSwitch())),
       h('section', { class: 'card' },
@@ -1162,8 +1167,8 @@
         h('div', { class: 'srow' }, h('span', null, 'Offset'), offRange, offOut),
         h('div', { class: 'row' }, calBtn), calMsg),
       h('section', { class: 'card' }, h('h3', null, 'Sound'), slider('Drums volume', 'volume'), slider('Click volume', 'click')),
-      h('section', { class: 'card' }, h('h3', null, 'Progress'), h('p', { class: 'mute small' }, 'Saved in this browser only.'), resetBtn));
-    show(wrap, 'settings');
+      h('section', { class: 'card' }, h('h3', null, 'Progress'), h('p', { class: 'mute small' }, 'Saved in this browser only.'), resetBtn)));
+    show(wrap, 'settings', true);
     disposers.push(K.onStatus(padStatus));
     onKey = (e) => { if (e.key === 'Escape' && learning) { K.cancelLearn(); learning.row.classList.remove('learning'); learning.btn.textContent = 'Learn'; learning = null; } };
   }
