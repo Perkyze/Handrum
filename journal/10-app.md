@@ -12,4 +12,4 @@ En ligne : https://perkyze.github.io/Handrum/
 
 ---
 
-[← Rouvrir le Handrum](10-rouvrir.md) · [Journal](../README.md) · [Prototype final et exposition →](12-expo.md)
+[← Flasher le Pico](09-flasher.md) · [Journal](../README.md) · [Prototype final et exposition →](11-expo.md)

@@ -22,12 +22,11 @@ Un drum qu'on joue avec les doigts, et une app qui t'apprend la batterie. Les ph
 - [Entrée 6 : peinture du Handrum](journal/07-peinture.md)
 - [Entrée 7 : les grosses touches](journal/08-stabilisateurs.md)
 - [Entrée 8 : flasher le Pico](journal/09-flasher.md)
-- [Entrée 9 : rouvrir le Handrum](journal/10-rouvrir.md)
 
 ## Résultat
 
-- [L'app Handrum](journal/11-app.md)
-- [Prototype final et exposition](journal/12-expo.md)
+- [L'app Handrum](journal/10-app.md)
+- [Prototype final et exposition](journal/11-expo.md)
 
 <p>
   <img src="journal/images/08-handrum.jpg" width="240">
