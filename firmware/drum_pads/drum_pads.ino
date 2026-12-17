@@ -38,16 +38,16 @@ struct Pad {
 // Only list pads that are wired: an unconnected pin floats and fires random hits.
 //
 // The Handpad kit (pad number on the product -> General MIDI note):
-//   1 tom 1 = 48   2 tom 2 = 45   3 floor tom = 43   4 snare = 38
-//   5 kick = 36    6 open hi-hat = 46   7 closed hi-hat = 42   8 ride = 51
+//   1 tom 1 = 48   2 tom 2 = 45   3 snare = 38   4 open hi-hat = 46
+//   5 closed hi-hat = 42   6 ride = 51   7 floor tom = 43   8 kick = 36
 // One DevKit reads 6 of them; the last two need a mux or a second board.
 Pad pads[] = {
-  { 36, 36, 150 },  // GPIO36 (VP) -> pad 5, kick
-  { 39, 38, 150 },  // GPIO39 (VN) -> pad 4, snare
-  { 34, 42, 150 },  // GPIO34      -> pad 7, closed hi-hat
-  { 35, 46, 150 },  // GPIO35      -> pad 6, open hi-hat
+  { 36, 36, 150 },  // GPIO36 (VP) -> pad 8, kick
+  { 39, 38, 150 },  // GPIO39 (VN) -> pad 3, snare
+  { 34, 42, 150 },  // GPIO34      -> pad 5, closed hi-hat
+  { 35, 46, 150 },  // GPIO35      -> pad 4, open hi-hat
   // { 32, 48, 150 },  // GPIO32   -> pad 1, tom 1
-  // { 33, 51, 150 },  // GPIO33   -> pad 8, ride
+  // { 33, 51, 150 },  // GPIO33   -> pad 6, ride
   // tom 2 (45) and floor tom (43): CD74HC4067 mux or a second board
 };
 const uint8_t NUM_PADS = sizeof(pads) / sizeof(pads[0]);

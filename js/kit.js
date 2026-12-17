@@ -146,7 +146,7 @@
     };
     midiAccess.onstatechange = refresh;
     refresh();
-    return status.midi.length ? null : 'No MIDI device found. Plug in the pad, or use serial for an ESP32 DevKit.';
+    return status.midi.length ? null : 'No MIDI device found. Plug in the pad, or use serial for a board that sends MIDI over serial.';
   }
   async function connectSerial() {
     if (!('serial' in navigator)) return 'Serial needs Chrome or Edge.';

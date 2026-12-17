@@ -78,9 +78,10 @@ a new English line with no French entry simply shows in English. `I18n.missing` 
 
 Every input ends up in the same place, so they all play the game:
 
-- **Handpad over serial** (our ESP32-DevKitC boards, `USE_USB_MIDI 0`): Settings → Connect serial.
-- **Any MIDI pad** (USB or Bluetooth MIDI, or an ESP32-S3 Handpad): Settings → Connect MIDI.
+- **The Handpad** (8 buttons on a Raspberry Pi Pico, `firmware/handpad_pico`): it's a USB keyboard, so just play, nothing to connect.
 - **Computer keyboard**, or **tapping the pad** on screen.
+- **Any MIDI pad** (USB or Bluetooth MIDI): Settings → Connect MIDI.
+- **A board that writes MIDI bytes over a serial port** (115200 baud): Settings → Connect serial.
 
 The on-screen pad is the Handpad's real board, drawn from its printed top plate: round tom 1 and ride, square tom 2 and
 closed hat, tall snare and open hat, two big floor tom and kick pads with a corner cut (the snare and floor tom swapped
@@ -105,8 +106,8 @@ and while a beat plays the pad for the next note glows on the board. The keyboar
 Keys are matched by what they type, then by where they are, so the same physical keys work on AZERTY and
 with Shift held. There's no crash on the Handpad: lessons use kick + open hi-hat together as the big accent.
 
-The pad sends the General MIDI notes above, which is what most DAWs' default drum kits expect, so it works
-in any DAW without a setting. Note names are shown with 36 as C1.
+The Handpad (on a Raspberry Pi Pico) types the keys above. A MIDI pad plays the General MIDI notes above, which is
+what most DAWs' default drum kits expect. Note names are shown with 36 as C1.
 
 **Custom binds**: in **Settings → Drum binds**, press **Learn** next to any drum, then press a key or hit a
 pad. It switches to Custom binds (copied from the pad's map); a key or note already in use swaps with the

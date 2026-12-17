@@ -3,7 +3,7 @@
 //
 // The Pico (RP2040) has native USB, so unlike the ESP32 DevKit it needs no
 // serial bridge: plug it in and it types 2 3 4 V N 8 9 0, the Handpad keys of
-// both web apps (web/ and learn/), in any program. A key stays held while its
+// both web apps (Backbeat at the repo root, and Test/), in any program. A key stays held while its
 // button is held; the apps ignore the OS key repeat.
 //
 // Arduino IDE setup (once):

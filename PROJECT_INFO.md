@@ -1,51 +1,57 @@
 # Handpad: project info
 
-Everything we know so far about the product, the hardware we have, the research, and the design decisions in progress. Last updated: 7 Nov 2026.
+Everything we know so far about the product, the hardware we have, the research, and the design decisions in progress. Last updated: 17 Dec 2026.
 
 ## What we're building
 
 **Handpad** is a drum pad you play with your **hands** (palms and fingers, no sticks). It has two parts:
 
-1. **Hardware**: piezo pads read by an ESP32, sending standard MIDI Note On messages.
-2. **Web app** (`Test/`, now the pad tester; the main app is Backbeat at the repo root): runs in Chrome or Edge, receives the hits over Web MIDI or Web Serial, and plays drum sounds. Plain HTML/JS, no build step.
+1. **Hardware**: 8 tactile buttons on a Raspberry Pi Pico, which shows up as a USB keyboard and types one key per pad.
+2. **Web app**: Backbeat at the repo root (the pad tester is in `Test/`). It runs in Chrome or Edge, reads the keys (or any MIDI pad over Web MIDI or Web Serial), and plays drum sounds. Plain HTML/JS, no build step.
 
 The open product question was: **an advanced pad for producers who use a DAW, or a simpler pad that comes with a rhythm game?**
 
-## Hardware we have
+## Hardware
 
-- **3 × ESP32-DevKitC V4** (ESP32-WROOM-32, about 54.4 × 27.9 mm).
-  - **No native USB.** The USB port goes through a serial chip, so the firmware runs in serial mode (`USE_USB_MIDI 0`) and the app uses **Connect serial**. The board won't show up as a USB MIDI device.
-  - **6 usable analog pins per board while Bluetooth or Wi-Fi is on.** These are the ADC1 pins: GPIO 36 (VP), 39 (VN), 34, 35, 32, 33. So each board can read **6 pads directly**. More pads need a 16-channel multiplexer (CD74HC4067).
-  - **Three boards means three test rigs at once.** The app opens one serial port per browser tab, so use one tab per board.
-- **Per piezo:** a 1 MΩ resistor and a 3.3 V Zener diode, both between the piezo and ground, to protect the pin. Piezos can output tens of volts on a hard hit.
-- **Firmware** (`firmware/drum_pads/drum_pads.ino`):
-  - For each pad, it waits for a threshold, looks for the peak for 2 ms (`SCAN_US`), sends Note On, then ignores that pad for 40 ms (`MASK_MS`).
-  - 4 pads are enabled (GPIO 36, 39, 34, 35: kick, snare, closed and open hi-hat) and 2 are commented out (32, 33: tom 1, ride). Tom 2 and the floor tom need a mux or a second board.
-  - Default threshold is 150, and `PEAK_FULL` is 3000 (12-bit ADC).
-- **For a product**, the ESP32-S3 gives plug-and-play USB MIDI (set `USE_USB_MIDI 1`). Candidates:
+### What we built: buttons on a Raspberry Pi Pico
+
+- **Board:** Raspberry Pi Pico (RP2040). It has native USB, so it acts as a plain USB keyboard: no drivers, no serial bridge, no Connect button in the app.
+- **Buttons:** 8 Omron B3F-4055 tactile switches on GP2 to GP9 (left header), each with its diagonally opposite leg to GND. No resistors: the internal pull-ups are used.
+- **Firmware** (`firmware/handpad_pico/handpad_pico.ino`): a key is held while its button is held (2 3 4 8 9 0 V N), with a 10 ms debounce after the first edge. The green LED lights while any button is held.
+- **No velocity:** buttons are on/off, so every hit plays at the same volume.
+
+### Earlier plan, not used: ESP32-DevKitC V4
+
+The first plan was piezo pads read by ESP32-DevKitC V4 boards. We didn't build it; the notes stay for reference.
+
+- The DevKitC V4 (ESP32-WROOM-32) has **no native USB**: its USB port goes through a serial chip, so its firmware writes MIDI over serial and the app needs **Connect serial**.
+- Only the 6 ADC1 pins (GPIO 36, 39, 34, 35, 32, 33) work while Bluetooth or Wi-Fi is on, so one board reads 6 pads; 8 pads would need a 16-channel multiplexer (CD74HC4067).
+- Each piezo needs a 1 MΩ resistor and a 3.3 V Zener diode to protect the pin: piezos can output tens of volts on a hard hit.
+- `firmware/drum_pads/drum_pads.ino` (piezo hit detection: threshold 150, 2 ms peak scan, 40 ms mask, `PEAK_FULL` 3000) and `firmware/handpad_buttons/handpad_buttons.ino` (the same 8 buttons on a DevKit, MIDI over serial, with `tools/serial-keys.ps1` to turn that into key presses) come from this plan.
+- For a product with velocity, an ESP32-S3 would give plug-and-play USB MIDI (`USE_USB_MIDI 1`). Candidates:
   - Seeed XIAO ESP32S3: 21 × 17.5 mm, native USB-C, battery charging built in.
   - Adafruit Feather ESP32-S3: 52.3 × 22.7 × 7.2 mm, native USB, LiPo charger.
   - ESP32-S3-DevKitC-1: 62.7 × 25.4 mm, native USB, 10 ADC1 channels.
 
 ## The kit and its MIDI map (General MIDI, channel 10)
 
-The product has 8 pads: three toms top left (1 2 3), three cymbals top right (6 7 8), the middle pad of each trio a little higher, and two bigger pads at the bottom (4 snare, 5 kick). The computer keys mirror that layout, in both apps.
+The product has 8 pads: tom 1, tom 2 and the snare top left (1 2 3), three cymbals top right (4 5 6), and two bigger pads at the bottom (7 floor tom, 8 kick). The computer keys mirror that layout, in both apps.
 
 ```
-  [1]  [2]  [3]           [6]  [7]  [8]
-            [ 4 ]   [ 5 ]
+  (1)  [2]  [3]  [4]  [5]  (6)
+           [  7  ]  [  8  ]
 ```
 
 | # | Pad | Note | Key |
 |---|---|---|---|
 | 1 | Tom 1 | 48 | 2 |
 | 2 | Tom 2 | 45 | 3 |
-| 3 | Floor tom | 43 | 4 |
-| 4 | Snare | 38 | V |
-| 5 | Kick | 36 | N |
-| 6 | Open hi-hat | 46 | 8 |
-| 7 | Closed hi-hat | 42 | 9 |
-| 8 | Ride | 51 | 0 |
+| 3 | Snare | 38 | 4 |
+| 4 | Open hi-hat | 46 | 8 |
+| 5 | Closed hi-hat | 42 | 9 |
+| 6 | Ride | 51 | 0 |
+| 7 | Floor tom | 43 | V |
+| 8 | Kick | 36 | N |
 
 There is no crash: a big accent is kick + open hi-hat together. Every pad in the app has **Learn**, so any note can be remapped without reflashing.
 
@@ -124,9 +130,11 @@ In a simple arm model (forearm 26 cm):
 - **The team likes Arc and Kit map**, so both are explored further in Figma:
   - **Arc** keeps pads at an even distance from the shoulders.
   - **Kit map** sizes and places pads like a drum kit.
-  - **Arc 6** and **Kit 6** need exactly 6 analog pins, so each can be built on **one DevKitC V4 today**, with no multiplexer.
+  - **Arc 6** and **Kit 6** need exactly 6 analog pins, so each fit on **one ESP32-DevKitC V4** with no multiplexer (part of the ESP32 plan, not built).
 
-## Prototype plan with our 3 DevKitC V4
+## Prototype plan with 3 ESP32-DevKitC V4 (not carried out)
+
+This was the plan before the build moved to buttons on a Raspberry Pi Pico.
 
 | Board | Rig | Pins (ADC1) | Notes |
 |---|---|---|---|
@@ -161,7 +169,7 @@ The goal is that every hit feels **satisfying**: instant, consistent and multi-s
 
 ### Under-$50 starter kit (cheapest found, Nov 2026)
 
-This kit covers one 6-pad rig (Kit 6 or Arc 6) plus the Feel lab tests, on a DevKitC V4 we already own.
+This kit covers one 6-pad rig (Kit 6 or Arc 6) plus the Feel lab tests, on an ESP32-DevKitC V4 (the earlier plan).
 - **"est."** marks a typical marketplace price that wasn't verified. Check each listing before ordering.
 - **Shipping and tax are extra.** Group orders to save on shipping.
 
@@ -206,11 +214,13 @@ Buy links for every part are also in Figma, on the part cards in the "Buttons, p
 
 ## Running the app
 
-```bash
-python -m http.server 8000 --directory web
+Live at https://perkyze.github.io/Handrum/. Locally, on Windows:
+
+```
+powershell -ExecutionPolicy Bypass -File serve.ps1
 ```
 
-Open http://localhost:8000 in Chrome or Edge, click to start audio, then **Connect serial** (for DevKitC V4) or **Connect MIDI** (for native-USB boards). Close the Arduino Serial Monitor first.
+Open http://localhost:8140 in Chrome or Edge and play with the Handpad or the keyboard. For a MIDI pad, use Settings → Connect MIDI. See README.md and BACKBEAT.md for more.
 
 ## Sources (selection)
 
