@@ -14,4 +14,4 @@ Le boîtier en noir à la canette, dehors. Après, du tape pour masquer et peind
 
 ---
 
-[← Assemblage des pièces](06-assemblage.md) · [Journal](../README.md) · [L'app Handrum →](08-app.md)
+[← Assemblage des pièces](06-assemblage.md) · [Journal](../README.md) · [Les grosses touches →](08-stabilisateurs.md)

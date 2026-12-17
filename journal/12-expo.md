@@ -12,4 +12,4 @@ Le prototype final. À l'expo, le Handrum était sur un socle devant un grand é
 
 ---
 
-[← L'app Handrum](08-app.md) · [Journal](../README.md)
+[← L'app Handrum](11-app.md) · [Journal](../README.md)

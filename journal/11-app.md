@@ -12,4 +12,4 @@ En ligne : https://perkyze.github.io/Handrum/
 
 ---
 
-[← Peinture du Handrum](07-peinture.md) · [Journal](../README.md) · [Prototype final et exposition →](09-expo.md)
+[← Rouvrir le Handrum](10-rouvrir.md) · [Journal](../README.md) · [Prototype final et exposition →](12-expo.md)
