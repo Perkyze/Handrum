@@ -1,4 +1,4 @@
-# Drum Pad Project
+# Handrum Project
 
 Two parts:
 
