@@ -1,4 +1,39 @@
-# Handrum
+# Journal de bord Handrum
+
+Félix Côté · Prototypage pour le design UX, ÉTS, automne 2026
+
+Un drum qu'on joue avec les doigts, et une app qui t'apprend la batterie. Les photos viennent du [board FigJam](https://www.figma.com/board/XoeFfn3lVGreoGQkht6cA0/Documentation-Handrum), en ordre.
+
+## Contexte
+
+- [Contexte : un drum qu'on joue avec les doigts](journal/00-contexte.md)
+
+## Diagrammes
+
+- [Diagrammes : du plan ESP32 au Pico](journal/01-diagrammes.md)
+
+## Fabrication
+
+- [Entrée 1 : premier test avec le Raspberry Pi](journal/02-premier-test.md)
+- [Entrée 2 : première version soudée](journal/03-premiere-soudure.md)
+- [Entrée 3 : première impression](journal/04-premiere-impression.md)
+- [Entrée 4 : deuxième soudure](journal/05-deuxieme-soudure.md)
+- [Entrée 5 : assemblage des pièces](journal/06-assemblage.md)
+- [Entrée 6 : peinture du Handrum](journal/07-peinture.md)
+
+## Résultat
+
+- [L'app Handrum](journal/08-app.md)
+- [Prototype final et exposition](journal/09-expo.md)
+
+<p>
+  <img src="journal/images/08-handrum.jpg" width="240">
+  <img src="journal/images/08-expo.jpg" width="240">
+</p>
+
+---
+
+# Documentation technique
 
 **Handpad** is a drum pad you play with your fingers, and **Backbeat** is the browser app that teaches drums with it.
 
@@ -102,6 +137,7 @@ firmware/handpad_buttons/  earlier sketch, not used in the build: 8 buttons on a
 tools/embed-sounds.js   packs sounds/*.wav into sounds/kit.js
 tools/serial-keys.ps1   turns serial MIDI into key presses (only for the ESP32 handpad_buttons sketch)
 PROJECT_INFO.md         product research, directions and early hardware notes
+journal/                the course logbook (in French): one page per step, photos in journal/images/
 ```
 
 ## Possible next steps
