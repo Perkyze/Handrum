@@ -1,7 +1,5 @@
 # Peinture du Handrum
 
-*Notes de processus*
-
 <p>
   <img src="images/06-peinture-1.jpg" width="240">
   <img src="images/06-peinture-2.jpg" width="240">

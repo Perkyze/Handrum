@@ -1,7 +1,5 @@
 # Prototype final et exposition
 
-*Notes de processus*
-
 <p>
   <img src="images/08-felix.jpg" width="240">
   <img src="images/08-socle.jpg" width="240">

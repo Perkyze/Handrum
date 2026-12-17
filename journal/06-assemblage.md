@@ -1,7 +1,5 @@
 # Assemblage des pièces
 
-*Notes de processus*
-
 <p>
   <img src="images/05-boitier.jpg" width="240">
   <img src="images/05-couvercle.jpg" width="240">

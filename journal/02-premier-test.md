@@ -1,7 +1,5 @@
 # Premier test avec le Raspberry Pi
 
-*Notes de processus*
-
 <p>
   <img src="images/01-test-pico.jpg" width="240">
 </p>

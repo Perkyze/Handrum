@@ -1,7 +1,5 @@
 # Première version soudée
 
-*Notes de processus*
-
 <p>
   <img src="images/02-premiere-soudure.jpg" width="240">
 </p>

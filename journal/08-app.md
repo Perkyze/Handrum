@@ -1,7 +1,5 @@
 # L'app Handrum
 
-*Notes de processus*
-
 <p>
   <img src="images/07-app.jpg" width="240">
 </p>
